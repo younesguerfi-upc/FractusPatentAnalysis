@@ -1,0 +1,199 @@
+{
+    "patent_id": "US9692528B2",
+    "title": "Device, terminal, method and storage medium for improving radio frequency link receiving and transmitting performance",
+    "abstract": "The present document discloses a device for improving receiving and transmitting performance of radio frequency link, comprising a radio frequency transmitting link, a radio frequency receiving link and a test link, wherein a first node is set between a power amplifier and a contact spring of first antenna in the radio frequency transmitting link, the first node is connected to a first on-off port of a radio frequency main switch in the test link; a second node is set between a receiving filter and a contact spring of second antenna in the radio frequency receiving link, the second node is connected to a third on-off port of the radio frequency main switch in the test link; and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor.",
+    "assignee": "ZTE Corp",
+    "inventors": [
+        "Zhenyu Wang",
+        "Chengzan ZHANG",
+        "Yuqiang Lai"
+    ],
+    "priority_date": "2013-12-26",
+    "filing_date": "2014-07-16",
+    "publication_date": "2017-06-27",
+    "source_url": "https://patents.google.com/patent/US9692528B2/en",
+    "claims": [
+        {
+            "claim_number": 1,
+            "raw_claim_text": "1. A device for improving receiving and transmitting performance of a radio frequency link, the device comprising a radio frequency transmitting link configured to transmit a signal, a radio frequency receiving link configured to receive a signal transmitted by a base station and a test link configured to test the radio frequency transmitting link and the radio frequency receiving link, wherein, a first node is set between a power amplifier and a contact spring of a first antenna in the radio frequency transmitting link, and the first node is connected to a first on-off port of a radio frequency main switch in the test link; a second node is set between a receiving filter and a contact spring of a second antenna in the radio frequency receiving link, and the second node is connected to a third on-off port of the radio frequency main switch in the test link; and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor.",
+            "claim_text": "A device for improving receiving and transmitting performance of a radio frequency link, the device comprising a radio frequency transmitting link configured to transmit a signal, a radio frequency receiving link configured to receive a signal transmitted by a base station and a test link configured to test the radio frequency transmitting link and the radio frequency receiving link, wherein, a first node is set between a power amplifier and a contact spring of a first antenna in the radio frequency transmitting link, and the first node is connected to a first on-off port of a radio frequency main switch in the test link; a second node is set between a receiving filter and a contact spring of a second antenna in the radio frequency receiving link, and the second node is connected to a third on-off port of the radio frequency main switch in the test link; and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 2,
+            "raw_claim_text": "2. The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the radio frequency transmitting link further comprises a baseband chip, a radio frequency transmitting and receiving chip, a transmitting filter and a transmitting antenna; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip, an output of the radio frequency transmitting and receiving chip is connected to the transmitting filter and the transmitting filter is connected to the transmitting antenna through the power amplifier.",
+            "claim_text": "The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the radio frequency transmitting link further comprises a baseband chip, a radio frequency transmitting and receiving chip, a transmitting filter and a transmitting antenna; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip, an output of the radio frequency transmitting and receiving chip is connected to the transmitting filter and the transmitting filter is connected to the transmitting antenna through the power amplifier.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 3,
+            "raw_claim_text": "3. The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the radio frequency receiving link further comprises a receiving antenna, a radio frequency transmitting and receiving chip and a baseband chip; the baseband chip is interconnected to the radio frequency transmitting and receiving chip, and an output of the receiving filter is connected to the radio frequency transmitting and receiving chip; and the receiving antenna is connected to the receiving filter.",
+            "claim_text": "The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the radio frequency receiving link further comprises a receiving antenna, a radio frequency transmitting and receiving chip and a baseband chip; the baseband chip is interconnected to the radio frequency transmitting and receiving chip, and an output of the receiving filter is connected to the radio frequency transmitting and receiving chip; and the receiving antenna is connected to the receiving filter.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 4,
+            "raw_claim_text": "4. The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the test link further comprises a baseband chip and a radio frequency test socket; and the radio frequency test socket is set between the radio frequency main switch and the baseband chip.",
+            "claim_text": "The device for improving receiving and transmitting performance of a radio frequency link according to claim 1 , wherein the test link further comprises a baseband chip and a radio frequency test socket; and the radio frequency test socket is set between the radio frequency main switch and the baseband chip.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 5,
+            "raw_claim_text": "5. A mobile terminal for improving receiving and transmitting performance of a radio frequency link, the mobile terminal comprising the device for improving receiving and transmitting performance of a radio frequency link according to claim 1 .",
+            "claim_text": "A mobile terminal for improving receiving and transmitting performance of a radio frequency link, the mobile terminal comprising the device for improving receiving and transmitting performance of a radio frequency link according to claim 1 .",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 6,
+            "raw_claim_text": "6. A test device for improving receiving and transmitting performance of a radio frequency link, the device comprising a radio frequency transmitting link configured to transmit a test signal, a radio frequency receiving link configured to receive the test signal, a test link configured to test the radio frequency transmitting link and the radio frequency receiving link, and a power supply circuit configured to supply power for the test device, wherein a power amplifier in the radio frequency transmitting link is connected to a first on-off port of a radio frequency main switch in the test link; a receiving filter in the radio frequency receiving link is connected to a third on-off port of the radio frequency main switch in the test link; and a second on-off port of the radio frequency main switch in the test link is connected to ground through a resistor.",
+            "claim_text": "A test device for improving receiving and transmitting performance of a radio frequency link, the device comprising a radio frequency transmitting link configured to transmit a test signal, a radio frequency receiving link configured to receive the test signal, a test link configured to test the radio frequency transmitting link and the radio frequency receiving link, and a power supply circuit configured to supply power for the test device, wherein a power amplifier in the radio frequency transmitting link is connected to a first on-off port of a radio frequency main switch in the test link; a receiving filter in the radio frequency receiving link is connected to a third on-off port of the radio frequency main switch in the test link; and a second on-off port of the radio frequency main switch in the test link is connected to ground through a resistor.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 7,
+            "raw_claim_text": "7. The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the radio frequency transmitting link further comprises a baseband chip, a radio frequency transmitting and receiving chip and a transmitting filter; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip, an output of the radio frequency transmitting and receiving chip is connected to the transmitting filter and the transmitting filter is connected to the power amplifier.",
+            "claim_text": "The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the radio frequency transmitting link further comprises a baseband chip, a radio frequency transmitting and receiving chip and a transmitting filter; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip, an output of the radio frequency transmitting and receiving chip is connected to the transmitting filter and the transmitting filter is connected to the power amplifier.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 8,
+            "raw_claim_text": "8. The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the radio frequency receiving link further comprises a radio frequency transmitting and receiving chip and a baseband chip; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip and an output of the receiving filter is connected to the radio frequency transmitting and receiving chip.",
+            "claim_text": "The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the radio frequency receiving link further comprises a radio frequency transmitting and receiving chip and a baseband chip; and the baseband chip is interconnected to the radio frequency transmitting and receiving chip and an output of the receiving filter is connected to the radio frequency transmitting and receiving chip.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 9,
+            "raw_claim_text": "9. The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the test link is used for testing the radio frequency transmitting link and the radio frequency receiving link; the test link further comprises a comprehensive tester, a baseband chip and a radio frequency test socket; and the radio frequency test socket is set between the radio frequency main switch and the baseband chip, and the comprehensive tester is connected to the radio frequency test socket.",
+            "claim_text": "The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the test link is used for testing the radio frequency transmitting link and the radio frequency receiving link; the test link further comprises a comprehensive tester, a baseband chip and a radio frequency test socket; and the radio frequency test socket is set between the radio frequency main switch and the baseband chip, and the comprehensive tester is connected to the radio frequency test socket.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 10,
+            "raw_claim_text": "10. The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the power supply circuit comprises: a base, a test power supply contact and a Micro-USB socket; or a base, a Micro-USB socket and a Micro-USB connecting line.",
+            "claim_text": "The test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 , wherein the power supply circuit comprises: a base, a test power supply contact and a Micro-USB socket; or a base, a Micro-USB socket and a Micro-USB connecting line.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 11,
+            "raw_claim_text": "11. A mobile terminal for improving receiving and transmitting performance of a radio frequency link, the mobile terminal comprising the test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 .",
+            "claim_text": "A mobile terminal for improving receiving and transmitting performance of a radio frequency link, the mobile terminal comprising the test device for improving receiving and transmitting performance of a radio frequency link according to claim 6 .",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 12,
+            "raw_claim_text": "12. A method for improving receiving and transmitting performance of a radio frequency link, a first on-off port of a radio frequency main switch in a test link connected to a first node between a power amplifier and a contact spring of a first antenna in a radio frequency transmitting link, a third on-off port of the radio frequency main switch in the test link connected to a second node between a receiving filter and a contact spring of a second antenna in a radio frequency receiving link, and a second on-off port of the radio frequency main switch in the test link connected to ground via a resistor; during application, the method further comprising: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by a baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, and transmitting the high-frequency carrier signal to a transmitting antenna through a contact spring of a first antenna; and transmitting, by a receiving antenna, a signal transmitted by a base station to the receiving filter through a contact spring of a second antenna, and after the signal is filtered by the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_text": "A method for improving receiving and transmitting performance of a radio frequency link, a first on-off port of a radio frequency main switch in a test link connected to a first node between a power amplifier and a contact spring of a first antenna in a radio frequency transmitting link, a third on-off port of the radio frequency main switch in the test link connected to a second node between a receiving filter and a contact spring of a second antenna in a radio frequency receiving link, and a second on-off port of the radio frequency main switch in the test link connected to ground via a resistor; during application, the method further comprising: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by a baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, and transmitting the high-frequency carrier signal to a transmitting antenna through a contact spring of a first antenna; and transmitting, by a receiving antenna, a signal transmitted by a base station to the receiving filter through a contact spring of a second antenna, and after the signal is filtered by the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 13,
+            "raw_claim_text": "13. A non-transitory computer readable medium, wherein the non-transitory computer readable medium stores a computer executable instruction, and the computer executable instruction is used for executing the method for improving receiving and transmitting performance of a radio frequency link according to claim 12 .",
+            "claim_text": "A non-transitory computer readable medium, wherein the non-transitory computer readable medium stores a computer executable instruction, and the computer executable instruction is used for executing the method for improving receiving and transmitting performance of a radio frequency link according to claim 12 .",
+            "claim_type": "dependent",
+            "depends_on": [
+                12
+            ]
+        },
+        {
+            "claim_number": 14,
+            "raw_claim_text": "14. A test method for improving receiving and transmitting performance of a radio frequency link, wherein a first on-off port of a radio frequency main switch in a test link is connected to a power amplifier in a radio frequency transmitting link, a third on-off port of the radio frequency main switch in the test link is connected to a receiving filter in a radio frequency receiving link, and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor; the method further comprises: transmitting, by a baseband chip, a transmitting link calibration instruction, and controlling the radio frequency main switch to connect a common end with the first on-off port to make the power amplifier to be connected to a radio frequency test socket; and transmitting, by the baseband chip, a receiving link calibration instruction, and controlling the radio frequency main switch to connect the common end with the third on-off port to make the receiving filter to be connected to the radio frequency test socket.",
+            "claim_text": "A test method for improving receiving and transmitting performance of a radio frequency link, wherein a first on-off port of a radio frequency main switch in a test link is connected to a power amplifier in a radio frequency transmitting link, a third on-off port of the radio frequency main switch in the test link is connected to a receiving filter in a radio frequency receiving link, and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor; the method further comprises: transmitting, by a baseband chip, a transmitting link calibration instruction, and controlling the radio frequency main switch to connect a common end with the first on-off port to make the power amplifier to be connected to a radio frequency test socket; and transmitting, by the baseband chip, a receiving link calibration instruction, and controlling the radio frequency main switch to connect the common end with the third on-off port to make the receiving filter to be connected to the radio frequency test socket.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 15,
+            "raw_claim_text": "15. The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein before transmitting, by the baseband chip, the calibration instruction, the method further comprises: judging, by the baseband chip, whether the radio frequency link is in a calibration state; and judging, by the baseband chip, whether the radio frequency link is in the calibration state or not comprising: after the radio frequency link completes power supply and self-check, controlling, by the baseband chip, the common end and the second on-off port of the radio frequency main switch to be connected, wherein the radio frequency test socket is connected to the ground through the radio frequency main switch and the resistor, and the baseband chip can detect the existence of the resistor; and after a radio frequency coaxial wire is connected to the radio frequency test socket, connecting the radio frequency coaxial wire with the radio frequency main switch through the radio frequency test socket, when the baseband chip cannot detect the existence of the resistor, determining that the radio frequency link is in the calibration state.",
+            "claim_text": "The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein before transmitting, by the baseband chip, the calibration instruction, the method further comprises: judging, by the baseband chip, whether the radio frequency link is in a calibration state; and judging, by the baseband chip, whether the radio frequency link is in the calibration state or not comprising: after the radio frequency link completes power supply and self-check, controlling, by the baseband chip, the common end and the second on-off port of the radio frequency main switch to be connected, wherein the radio frequency test socket is connected to the ground through the radio frequency main switch and the resistor, and the baseband chip can detect the existence of the resistor; and after a radio frequency coaxial wire is connected to the radio frequency test socket, connecting the radio frequency coaxial wire with the radio frequency main switch through the radio frequency test socket, when the baseband chip cannot detect the existence of the resistor, determining that the radio frequency link is in the calibration state.",
+            "claim_type": "dependent",
+            "depends_on": [
+                14
+            ]
+        },
+        {
+            "claim_number": 16,
+            "raw_claim_text": "16. The test method for improving receiving and transmitting performance of a radio frequency link according to claim 15 , wherein after the power amplifier is connected to the radio frequency test socket, the method further comprises: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by the baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, transmitting the high-frequency carrier signal to a comprehensive tester through the radio frequency test socket.",
+            "claim_text": "The test method for improving receiving and transmitting performance of a radio frequency link according to claim 15 , wherein after the power amplifier is connected to the radio frequency test socket, the method further comprises: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by the baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, transmitting the high-frequency carrier signal to a comprehensive tester through the radio frequency test socket.",
+            "claim_type": "dependent",
+            "depends_on": [
+                15
+            ]
+        },
+        {
+            "claim_number": 17,
+            "raw_claim_text": "17. The test method for improving receiving and transmitting performance of a radio frequency link according to claim 15 , wherein after the receiving filter is connected to the radio frequency test socket, the method further comprises: transmitting a signal transmitted by the comprehensive tester to the receiving filter through the radio frequency test socket; and after the signal is filtered through the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_text": "The test method for improving receiving and transmitting performance of a radio frequency link according to claim 15 , wherein after the receiving filter is connected to the radio frequency test socket, the method further comprises: transmitting a signal transmitted by the comprehensive tester to the receiving filter through the radio frequency test socket; and after the signal is filtered through the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_type": "dependent",
+            "depends_on": [
+                15
+            ]
+        },
+        {
+            "claim_number": 18,
+            "raw_claim_text": "18. The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein after the power amplifier is connected to the radio frequency test socket, the method further comprises: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by the baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, transmitting the high-frequency carrier signal to a comprehensive tester through the radio frequency test socket.",
+            "claim_text": "The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein after the power amplifier is connected to the radio frequency test socket, the method further comprises: modulating, by a radio frequency transmitting and receiving chip, a baseband signal output by the baseband chip to a high-frequency carrier signal, and after the high-frequency carrier signal is filtered by a transmitting filter and amplified by the power amplifier, transmitting the high-frequency carrier signal to a comprehensive tester through the radio frequency test socket.",
+            "claim_type": "dependent",
+            "depends_on": [
+                14
+            ]
+        },
+        {
+            "claim_number": 19,
+            "raw_claim_text": "19. The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein after the receiving filter is connected to the radio frequency test socket, the method further comprises: transmitting a signal transmitted by the comprehensive tester to the receiving filter through the radio frequency test socket; and after the signal is filtered through the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_text": "The test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 , wherein after the receiving filter is connected to the radio frequency test socket, the method further comprises: transmitting a signal transmitted by the comprehensive tester to the receiving filter through the radio frequency test socket; and after the signal is filtered through the receiving filter and demodulated by the radio frequency transmitting and receiving chip, transmitting the signal to the baseband chip.",
+            "claim_type": "dependent",
+            "depends_on": [
+                14
+            ]
+        },
+        {
+            "claim_number": 20,
+            "raw_claim_text": "20. A non-transitory computer readable medium, wherein the non-transitory computer readable medium stores a computer executable instruction, and the computer executable instruction is used for executing the test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 .",
+            "claim_text": "A non-transitory computer readable medium, wherein the non-transitory computer readable medium stores a computer executable instruction, and the computer executable instruction is used for executing the test method for improving receiving and transmitting performance of a radio frequency link according to claim 14 .",
+            "claim_type": "dependent",
+            "depends_on": [
+                14
+            ]
+        }
+    ],
+    "validation": {
+        "total_claims": 20,
+        "expected_count_matches": true,
+        "independent_claims": 4,
+        "dependent_claims": 16,
+        "duplicate_numbers": false,
+        "sequential_numbering": true,
+        "empty_claims": [],
+        "invalid_dependencies": []
+    }
+}

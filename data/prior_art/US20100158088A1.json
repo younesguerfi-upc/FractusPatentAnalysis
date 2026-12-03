@@ -1,0 +1,169 @@
+{
+    "patent_id": "US20100158088A1",
+    "title": "Portable apparatus and method of measuring wireless channel and multiple antenna correlation",
+    "abstract": "A portable apparatus of measuring a wireless channel and a multiple antenna correlation, the apparatus including: a Radio Frequency (RF) unit to control a frequency of a signal to be measured, to broadcast the signal to be measured through multiple transmission antennas, to control a frequency of a received signal, and to send the received signal to the baseband unit, the received signal being received through multiple receiving antennas; and a baseband unit to generate and transmit, to the RF unit, the signal to be measured, to measure wireless channels for each of the multiple transmission antennas and wireless channels for each of the multiple receiving antennas based on the received signal output from the RF unit, to calculate a correlation for each of the multiple transmission antennas, and to calculate a correlation for each of the multiple receiving antennas based on the wireless channels for each of the multiple transmission and receiving antennas.",
+    "assignee": "Electronics and Telecommunications Research Institute",
+    "inventors": [
+        "Myung Don Kim",
+        "Jae Joon Park",
+        "Won Sop KIM",
+        "Young-Hoon Kim",
+        "Hyun Kyu CHUNG"
+    ],
+    "priority_date": "2008-12-19",
+    "filing_date": "2009-09-10",
+    "publication_date": "2010-06-24",
+    "source_url": "https://patents.google.com/patent/US20100158088A1/en",
+    "claims": [
+        {
+            "claim_number": 1,
+            "raw_claim_text": "1 . A portable apparatus of measuring a wireless channel and a multiple antenna correlation, the apparatus comprising: a Radio Frequency (RF) unit to control a frequency of a signal to be measured, to broadcast the signal to be measured through multiple transmission antennas, to control a frequency of a received signal, and to send the received signal to the baseband unit, the received signal being received through multiple receiving antennas; and a baseband unit to generate and transmit, to the RF unit, the signal to be measured, to measure wireless channels for each of the multiple transmission antennas and wireless channels for each of the multiple receiving antennas based on the received signal output from the RF unit, to calculate a correlation for each of the multiple transmission antennas based on the wireless channels for each of the multiple transmission antennas, and to calculate a correlation for each of the multiple receiving antennas based on the wireless channels for each of the multiple receiving antennas.",
+            "claim_text": "1 . A portable apparatus of measuring a wireless channel and a multiple antenna correlation, the apparatus comprising: a Radio Frequency (RF) unit to control a frequency of a signal to be measured, to broadcast the signal to be measured through multiple transmission antennas, to control a frequency of a received signal, and to send the received signal to the baseband unit, the received signal being received through multiple receiving antennas; and a baseband unit to generate and transmit, to the RF unit, the signal to be measured, to measure wireless channels for each of the multiple transmission antennas and wireless channels for each of the multiple receiving antennas based on the received signal output from the RF unit, to calculate a correlation for each of the multiple transmission antennas based on the wireless channels for each of the multiple transmission antennas, and to calculate a correlation for each of the multiple receiving antennas based on the wireless channels for each of the multiple receiving antennas.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 2,
+            "raw_claim_text": "2 . The apparatus of claim 1 , wherein the baseband unit searches a maximum peak value from a channel impulse response of any one of the wireless channels for each of the multiple receiving antennas, retrieves a delay value corresponding to the maximum peak value, gathers channel coefficients having an identical delay value in each of the wireless channels, and calculates a receiving antenna correlation value based on the channel coefficients.",
+            "claim_text": "2 . The apparatus of claim 1 , wherein the baseband unit searches a maximum peak value from a channel impulse response of any one of the wireless channels for each of the multiple receiving antennas, retrieves a delay value corresponding to the maximum peak value, gathers channel coefficients having an identical delay value in each of the wireless channels, and calculates a receiving antenna correlation value based on the channel coefficients.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 3,
+            "raw_claim_text": "3 . The apparatus of claim 2 , wherein the baseband unit searches a maximum peak value from a channel impulse response of any one of the wireless channels for each of the multiple transmission antennas, retrieves a delay value corresponding to the maximum peak value, gathers channel coefficients having an identical delay value in each of the wireless channels, and calculates a transmission antenna correlation value based on the channel coefficients.",
+            "claim_text": "3 . The apparatus of claim 2 , wherein the baseband unit searches a maximum peak value from a channel impulse response of any one of the wireless channels for each of the multiple transmission antennas, retrieves a delay value corresponding to the maximum peak value, gathers channel coefficients having an identical delay value in each of the wireless channels, and calculates a transmission antenna correlation value based on the channel coefficients.",
+            "claim_type": "dependent",
+            "depends_on": [
+                2
+            ]
+        },
+        {
+            "claim_number": 4,
+            "raw_claim_text": "4 . The apparatus of claim 2 , wherein each of the channel coefficients having the identical delay value is a complex number.",
+            "claim_text": "4 . The apparatus of claim 2 , wherein each of the channel coefficients having the identical delay value is a complex number.",
+            "claim_type": "dependent",
+            "depends_on": [
+                2
+            ]
+        },
+        {
+            "claim_number": 5,
+            "raw_claim_text": "5 . The apparatus of claim 1 , wherein the baseband unit comprises: a timer unit to provide a clock and a timing signal; a digital baseband unit to generate probing digital data for measurement, to transmit the probing digital data to a Digital-to-Analog Converter (DAC) according to the clock and the timing signal, and to collect information from a digital-type received signal, the digital-type received signal being received from an Analog-to-Digital Converter (ADC); a storage unit to store the information collected by the digital baseband unit; the DAC to convert the digital-type probing digital data into an analog-type signal to be measured, and transmit the analog-type signal to be measured to the RF unit; the ADC to perform sampling with respect to the analog-type received signal output from the RF unit using a sampling clock, to convert the analog-type received signal into the digital-type received signal, and to transmit the digital-type received signal to the digital baseband unit, the sampling clock being provided from the timer unit; and a processor unit to calculate a correlation for each multi-antenna based on the information stored in the storage unit.",
+            "claim_text": "5 . The apparatus of claim 1 , wherein the baseband unit comprises: a timer unit to provide a clock and a timing signal; a digital baseband unit to generate probing digital data for measurement, to transmit the probing digital data to a Digital-to-Analog Converter (DAC) according to the clock and the timing signal, and to collect information from a digital-type received signal, the digital-type received signal being received from an Analog-to-Digital Converter (ADC); a storage unit to store the information collected by the digital baseband unit; the DAC to convert the digital-type probing digital data into an analog-type signal to be measured, and transmit the analog-type signal to be measured to the RF unit; the ADC to perform sampling with respect to the analog-type received signal output from the RF unit using a sampling clock, to convert the analog-type received signal into the digital-type received signal, and to transmit the digital-type received signal to the digital baseband unit, the sampling clock being provided from the timer unit; and a processor unit to calculate a correlation for each multi-antenna based on the information stored in the storage unit.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 6,
+            "raw_claim_text": "6 . The apparatus of claim 5 , wherein the baseband unit further comprises: an external input/output control unit to be connected to an input device and an output device, the input device being used to input settings in the processor unit, and the output device being used to receive and display information calculated in the processor unit; and an external storage device control unit to be connected to an external storage device storing or backing up mass information.",
+            "claim_text": "6 . The apparatus of claim 5 , wherein the baseband unit further comprises: an external input/output control unit to be connected to an input device and an output device, the input device being used to input settings in the processor unit, and the output device being used to receive and display information calculated in the processor unit; and an external storage device control unit to be connected to an external storage device storing or backing up mass information.",
+            "claim_type": "dependent",
+            "depends_on": [
+                5
+            ]
+        },
+        {
+            "claim_number": 7,
+            "raw_claim_text": "7 . The apparatus of claim 6 , wherein the output device includes at least one external terminal of a Liquid Crystal Display (LCD), a notebook computer, and a Personal Computer (PC) having a sufficient size to displays a graph.",
+            "claim_text": "7 . The apparatus of claim 6 , wherein the output device includes at least one external terminal of a Liquid Crystal Display (LCD), a notebook computer, and a Personal Computer (PC) having a sufficient size to displays a graph.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 8,
+            "raw_claim_text": "8 . The apparatus of claim 6 , wherein the output device receives a measurement result, the correlation calculated by the processor unit, from the external input/output control unit, and displays the measurement result graphically.",
+            "claim_text": "8 . The apparatus of claim 6 , wherein the output device receives a measurement result, the correlation calculated by the processor unit, from the external input/output control unit, and displays the measurement result graphically.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 9,
+            "raw_claim_text": "9 . The apparatus of claim 6 , wherein the processor unit backs up the information, stored in the storage unit, on the external storage device through the external storage device control unit.",
+            "claim_text": "9 . The apparatus of claim 6 , wherein the processor unit backs up the information, stored in the storage unit, on the external storage device through the external storage device control unit.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 10,
+            "raw_claim_text": "10 . The apparatus of claim 6 , wherein the RF unit comprises: an up-conversion unit to up-convert a frequency of the signal to be measured, and to generate an upstream radio frequency measurement signal; a transmission filter to filter the upstream radio frequency measurement signal and generate a radio frequency measurement signal to be transmitted; a receiving filter to filter a frequency of the received radio frequency signal; a down-conversion unit to down-convert a frequency of the received radio frequency signal, filtered through the receiving filter, and send the down-converted signal to the baseband unit; and a switch unit to enable the radio frequency measurement signal to be transmitted from each of the multiple transmission antennas, and to send the received radio frequency signal, received from each of the multiple receiving antennas, to the receiving filter.",
+            "claim_text": "10 . The apparatus of claim 6 , wherein the RF unit comprises: an up-conversion unit to up-convert a frequency of the signal to be measured, and to generate an upstream radio frequency measurement signal; a transmission filter to filter the upstream radio frequency measurement signal and generate a radio frequency measurement signal to be transmitted; a receiving filter to filter a frequency of the received radio frequency signal; a down-conversion unit to down-convert a frequency of the received radio frequency signal, filtered through the receiving filter, and send the down-converted signal to the baseband unit; and a switch unit to enable the radio frequency measurement signal to be transmitted from each of the multiple transmission antennas, and to send the received radio frequency signal, received from each of the multiple receiving antennas, to the receiving filter.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 11,
+            "raw_claim_text": "11 . The apparatus of claim 10 , wherein the up-conversion unit comprises: a local oscillator to self-oscillate based on a standard clock, and generate a reference clock to generate a transmission frequency clock, the standard clock being provided by the timer unit; a transmission multiplexer to up-convert a frequency of the analog-type signal to be measured, transmitted from the DAC, based on the reference clock generated in the local oscillator, and to generate the upstream radio frequency measurement signal; and a transmission variable attenuator to control the power of the upstream radio frequency measurement signal, and adjust an output power level of the upstream radio frequency measurement signal.",
+            "claim_text": "11 . The apparatus of claim 10 , wherein the up-conversion unit comprises: a local oscillator to self-oscillate based on a standard clock, and generate a reference clock to generate a transmission frequency clock, the standard clock being provided by the timer unit; a transmission multiplexer to up-convert a frequency of the analog-type signal to be measured, transmitted from the DAC, based on the reference clock generated in the local oscillator, and to generate the upstream radio frequency measurement signal; and a transmission variable attenuator to control the power of the upstream radio frequency measurement signal, and adjust an output power level of the upstream radio frequency measurement signal.",
+            "claim_type": "dependent",
+            "depends_on": [
+                10
+            ]
+        },
+        {
+            "claim_number": 12,
+            "raw_claim_text": "12 . The apparatus of claim 11 , wherein the down-conversion unit comprises: a receiving multiplexer to down-convert a frequency of the received radio frequency signal, filtered through the receiving filter, based on the reference clock generated in the local oscillator; and a receiving variable attenuator to control the power of the received signal whose frequency is down-converted in the receiving multiplexer, and adjust a input power level of the analog-type received signal.",
+            "claim_text": "12 . The apparatus of claim 11 , wherein the down-conversion unit comprises: a receiving multiplexer to down-convert a frequency of the received radio frequency signal, filtered through the receiving filter, based on the reference clock generated in the local oscillator; and a receiving variable attenuator to control the power of the received signal whose frequency is down-converted in the receiving multiplexer, and adjust a input power level of the analog-type received signal.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        },
+        {
+            "claim_number": 13,
+            "raw_claim_text": "13 . A multiple antenna correlation measurement method, comprising: setting an antenna parameter, a bandwidth, and a measurement frequency of each of a transmitter and a receiver; generating a measurement signal for channel measurement; sequentially broadcasting the measurement signal through transmission antennas; receiving and storing a received signal from receiving antennas, the received signal being the measurement signal changed based on a surrounding environment; measuring wireless channels for each of the transmission antennas and wireless channels for each of the receiving antennas based on the received signal; calculating a correlation for each transmission antenna based on the wireless channels for each of the transmission antennas; and calculating a correlation for each receiving antenna based on the wireless channels for each of the receiving antennas.",
+            "claim_text": "13 . A multiple antenna correlation measurement method, comprising: setting an antenna parameter, a bandwidth, and a measurement frequency of each of a transmitter and a receiver; generating a measurement signal for channel measurement; sequentially broadcasting the measurement signal through transmission antennas; receiving and storing a received signal from receiving antennas, the received signal being the measurement signal changed based on a surrounding environment; measuring wireless channels for each of the transmission antennas and wireless channels for each of the receiving antennas based on the received signal; calculating a correlation for each transmission antenna based on the wireless channels for each of the transmission antennas; and calculating a correlation for each receiving antenna based on the wireless channels for each of the receiving antennas.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 14,
+            "raw_claim_text": "14 . The antenna correlation measurement method of claim 13 , wherein the calculating of the correlation for each of the multiple transmission antennas comprises: searching a maximum peak value from a channel impulse response of any one of the wireless channels for each of the transmission antennas, the channel impulse response being transmitted from an identical transmission antenna; retrieving a delay value corresponding to the maximum peak value; gathering channel coefficients having an identical delay value in each of the wireless channels; and calculating a transmission antenna correlation value based on the channel coefficients.",
+            "claim_text": "14 . The antenna correlation measurement method of claim 13 , wherein the calculating of the correlation for each of the multiple transmission antennas comprises: searching a maximum peak value from a channel impulse response of any one of the wireless channels for each of the transmission antennas, the channel impulse response being transmitted from an identical transmission antenna; retrieving a delay value corresponding to the maximum peak value; gathering channel coefficients having an identical delay value in each of the wireless channels; and calculating a transmission antenna correlation value based on the channel coefficients.",
+            "claim_type": "dependent",
+            "depends_on": [
+                13
+            ]
+        },
+        {
+            "claim_number": 15,
+            "raw_claim_text": "15 . The antenna correlation measurement method of claim 13 , wherein the calculating of the correlation for each of the multiple receiving antennas comprises: searching a maximum peak value from a channel impulse response of any one of the wireless channels for each of the receiving antennas, the channel impulse response being received from an identical receiving antenna; retrieving a delay value corresponding to the maximum peak value; gathering channel coefficients having an identical delay value in each of the wireless channels; and calculating a receiving antenna correlation value based on the channel coefficients.",
+            "claim_text": "15 . The antenna correlation measurement method of claim 13 , wherein the calculating of the correlation for each of the multiple receiving antennas comprises: searching a maximum peak value from a channel impulse response of any one of the wireless channels for each of the receiving antennas, the channel impulse response being received from an identical receiving antenna; retrieving a delay value corresponding to the maximum peak value; gathering channel coefficients having an identical delay value in each of the wireless channels; and calculating a receiving antenna correlation value based on the channel coefficients.",
+            "claim_type": "dependent",
+            "depends_on": [
+                13
+            ]
+        },
+        {
+            "claim_number": 16,
+            "raw_claim_text": "16 . The apparatus of claim 3 , wherein each of the channel coefficients having the identical delay value is a complex number.",
+            "claim_text": "16 . The apparatus of claim 3 , wherein each of the channel coefficients having the identical delay value is a complex number.",
+            "claim_type": "dependent",
+            "depends_on": [
+                3
+            ]
+        }
+    ],
+    "validation": {
+        "total_claims": 16,
+        "expected_count_matches": null,
+        "independent_claims": 2,
+        "dependent_claims": 14,
+        "duplicate_numbers": false,
+        "sequential_numbering": true,
+        "empty_claims": [],
+        "invalid_dependencies": []
+    }
+}

@@ -1,0 +1,165 @@
+{
+    "patent_id": "US20090232251A1",
+    "title": "Apparatus with tunable filter and related adjusting method",
+    "abstract": "The present invention discloses a method for adjusting a tunable compensation filter within a communication device. The method includes the following steps: generating at least a detecting signal according to at least a pole of the tunable compensation filter; generating a transmitted signal according to the detecting signal; receiving the transmitted signal via a loop switch; generating a filtered signal by filtering the transmitted signal; generating a received signal by compensating the filtered signal; generating at least an indicating signal by comparing the detecting signal with the received signal; and determining whether to adjust at least a coefficient of the tunable compensation filter or not according to the indicating signal.",
+    "assignee": "Realtek Semiconductor Corp",
+    "inventors": [
+        "Ming-Chung Huang"
+    ],
+    "priority_date": "2008-03-13",
+    "filing_date": "2009-03-11",
+    "publication_date": "2009-09-17",
+    "source_url": "https://patents.google.com/patent/US20090232251A1/en",
+    "claims": [
+        {
+            "claim_number": 1,
+            "raw_claim_text": "1 . A communication device, comprising: a loop switch, being turned on under a test mode and turned off under a normal mode; a transmitter, coupled to a first end of the loop switch, comprising: a transmitting circuit, for generating at least a detecting signal; and an up converter, for converting the detecting signal to generate a transmitted signal; and a receiver, coupled to a second end of the loop switch, comprising: a low pass filter, for filtering the transmitted signal to generate a filtered signal; a tunable compensation filter, for compensating the filtered signal to generate a received signal; a receiving circuit, for comparing the detecting signal with the received signal to generate at least an indicating signal; and a calibration unit, for adjusting at least a coefficient of the tunable compensation filter according to the detecting signal.",
+            "claim_text": "1 . A communication device, comprising: a loop switch, being turned on under a test mode and turned off under a normal mode; a transmitter, coupled to a first end of the loop switch, comprising: a transmitting circuit, for generating at least a detecting signal; and an up converter, for converting the detecting signal to generate a transmitted signal; and a receiver, coupled to a second end of the loop switch, comprising: a low pass filter, for filtering the transmitted signal to generate a filtered signal; a tunable compensation filter, for compensating the filtered signal to generate a received signal; a receiving circuit, for comparing the detecting signal with the received signal to generate at least an indicating signal; and a calibration unit, for adjusting at least a coefficient of the tunable compensation filter according to the detecting signal.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 2,
+            "raw_claim_text": "2 . The communication device of claim 1 , wherein the transmitting circuit comprises: a first processing circuit, for generating the detecting signal; and a digital-to-analog converter, coupled to the first processing circuit, for converting the detecting signal from a digital format into an analog format; and the receiving circuit comprises: an analog-to-digital converter, coupled to the tunable compensation filter, for converting the filtered signal from an analog format into a digital format; and a second processing circuit, coupled to the tunable compensation filter, for comparing the detecting signal with the received signal to generate the indicating signal.",
+            "claim_text": "2 . The communication device of claim 1 , wherein the transmitting circuit comprises: a first processing circuit, for generating the detecting signal; and a digital-to-analog converter, coupled to the first processing circuit, for converting the detecting signal from a digital format into an analog format; and the receiving circuit comprises: an analog-to-digital converter, coupled to the tunable compensation filter, for converting the filtered signal from an analog format into a digital format; and a second processing circuit, coupled to the tunable compensation filter, for comparing the detecting signal with the received signal to generate the indicating signal.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 3,
+            "raw_claim_text": "3 . The communication device of claim 2 , wherein the communication device receives different kinds of communication signals by adjusting a sampling rate of the analog-to-digital converter.",
+            "claim_text": "3 . The communication device of claim 2 , wherein the communication device receives different kinds of communication signals by adjusting a sampling rate of the analog-to-digital converter.",
+            "claim_type": "dependent",
+            "depends_on": [
+                2
+            ]
+        },
+        {
+            "claim_number": 4,
+            "raw_claim_text": "4 . The communication device of claim 1 , wherein the tunable compensation filter has a plurality of poles; the transmitting circuit generates a plurality of detecting signals according to the poles respectively; the receiving circuit compares a plurality of received signals respectively corresponding to the detecting signals with the detecting signals to generate a plurality of indicating signals; and the calibration unit adjusts corresponding coefficients of the tunable compensation filter respectively according to the indicating signals.",
+            "claim_text": "4 . The communication device of claim 1 , wherein the tunable compensation filter has a plurality of poles; the transmitting circuit generates a plurality of detecting signals according to the poles respectively; the receiving circuit compares a plurality of received signals respectively corresponding to the detecting signals with the detecting signals to generate a plurality of indicating signals; and the calibration unit adjusts corresponding coefficients of the tunable compensation filter respectively according to the indicating signals.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 5,
+            "raw_claim_text": "5 . The communication device of claim 4 , wherein the plurality of detecting signals are a plurality of single tone signals respectively corresponding to frequencies of the poles.",
+            "claim_text": "5 . The communication device of claim 4 , wherein the plurality of detecting signals are a plurality of single tone signals respectively corresponding to frequencies of the poles.",
+            "claim_type": "dependent",
+            "depends_on": [
+                4
+            ]
+        },
+        {
+            "claim_number": 6,
+            "raw_claim_text": "6 . The communication device of claim 1 , complying with a plurality of communication specifications.",
+            "claim_text": "6 . The communication device of claim 1 , complying with a plurality of communication specifications.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 7,
+            "raw_claim_text": "7 . The communication device of claim 6 , being a software defined radio (SDR) communication device.",
+            "claim_text": "7 . The communication device of claim 6 , being a software defined radio (SDR) communication device.",
+            "claim_type": "dependent",
+            "depends_on": [
+                6
+            ]
+        },
+        {
+            "claim_number": 8,
+            "raw_claim_text": "8 . The communication device of claim 1 , wherein the transmitting circuit generates the detecting at least a signal according to at least one pole of the tunable compensation filter.",
+            "claim_text": "8 . The communication device of claim 1 , wherein the transmitting circuit generates the detecting at least a signal according to at least one pole of the tunable compensation filter.",
+            "claim_type": "dependent",
+            "depends_on": [
+                1
+            ]
+        },
+        {
+            "claim_number": 9,
+            "raw_claim_text": "9 . The communication device of claim 8 , wherein the at least a detecting signal comprises a single tone signal.",
+            "claim_text": "9 . The communication device of claim 8 , wherein the at least a detecting signal comprises a single tone signal.",
+            "claim_type": "dependent",
+            "depends_on": [
+                8
+            ]
+        },
+        {
+            "claim_number": 10,
+            "raw_claim_text": "10 . The communication device of claim 8 , wherein the at least a detecting signal comprises a single tone signal having a frequency of Ï/4 and a single tone signal with a frequency of Ï/2.",
+            "claim_text": "10 . The communication device of claim 8 , wherein the at least a detecting signal comprises a single tone signal having a frequency of Ï/4 and a single tone signal with a frequency of Ï/2.",
+            "claim_type": "dependent",
+            "depends_on": [
+                8
+            ]
+        },
+        {
+            "claim_number": 11,
+            "raw_claim_text": "11 . An method for adjusting a tunable compensation filter within a communication device, comprising: under a test mode, generating at least a detecting signal according to at least a pole of the tunable compensation filter; generating a transmitted signal according to the detecting signal; receiving the transmitted signal via a loop switch; generating a filtered signal by filtering the transmitted signal; generating a received signal by compensating the filtered signal; generating at least an indicating signal by comparing the detecting signal with the received signal; and determining whether or not to adjust at least a coefficient of the tunable compensation filter according to the indicating signal; wherein the loop switch is turned off under a normal mode.",
+            "claim_text": "11 . An method for adjusting a tunable compensation filter within a communication device, comprising: under a test mode, generating at least a detecting signal according to at least a pole of the tunable compensation filter; generating a transmitted signal according to the detecting signal; receiving the transmitted signal via a loop switch; generating a filtered signal by filtering the transmitted signal; generating a received signal by compensating the filtered signal; generating at least an indicating signal by comparing the detecting signal with the received signal; and determining whether or not to adjust at least a coefficient of the tunable compensation filter according to the indicating signal; wherein the loop switch is turned off under a normal mode.",
+            "claim_type": "independent",
+            "depends_on": []
+        },
+        {
+            "claim_number": 12,
+            "raw_claim_text": "12 . The method of claim 11 , further comprising: converting the filtered signal from an analog format into a digital format according to a sampling rate; wherein under the normal mode, the communication device receives different kinds of communication signals by adjusting the sampling rate.",
+            "claim_text": "12 . The method of claim 11 , further comprising: converting the filtered signal from an analog format into a digital format according to a sampling rate; wherein under the normal mode, the communication device receives different kinds of communication signals by adjusting the sampling rate.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        },
+        {
+            "claim_number": 13,
+            "raw_claim_text": "13 . The method of claim 11 , wherein the detecting signal is a single tone signal corresponding to a pole of the tunable compensation filter.",
+            "claim_text": "13 . The method of claim 11 , wherein the detecting signal is a single tone signal corresponding to a pole of the tunable compensation filter.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        },
+        {
+            "claim_number": 14,
+            "raw_claim_text": "14 . The method of claim 11 , wherein the communication device complies with a plurality of communication specifications.",
+            "claim_text": "14 . The method of claim 11 , wherein the communication device complies with a plurality of communication specifications.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        },
+        {
+            "claim_number": 15,
+            "raw_claim_text": "15 . The method of claim 11 , wherein the communication device is a software defined radio (SDR) communication device.",
+            "claim_text": "15 . The method of claim 11 , wherein the communication device is a software defined radio (SDR) communication device.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        },
+        {
+            "claim_number": 16,
+            "raw_claim_text": "16 . The method of claim 11 , wherein the detecting signal comprises a single tone signal with a frequency of Ï/4 and a single tone signal with a frequency of Ï/2.",
+            "claim_text": "16 . The method of claim 11 , wherein the detecting signal comprises a single tone signal with a frequency of Ï/4 and a single tone signal with a frequency of Ï/2.",
+            "claim_type": "dependent",
+            "depends_on": [
+                11
+            ]
+        }
+    ],
+    "validation": {
+        "total_claims": 16,
+        "expected_count_matches": null,
+        "independent_claims": 2,
+        "dependent_claims": 14,
+        "duplicate_numbers": false,
+        "sequential_numbering": true,
+        "empty_claims": [],
+        "invalid_dependencies": []
+    }
+}
