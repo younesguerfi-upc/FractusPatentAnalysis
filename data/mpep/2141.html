@@ -1,0 +1,2070 @@
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns:xalan-nodeset="org.apache.xalan.xslt.extensions.Nodeset" xmlns:java="http://xml.apache.org/xslt/java" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:pto="urn:us:gov:doc:uspto:enterprise" xmlns:bf="http://www.uspto.gov/bf" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+   <head>
+      <title>2141-Examination Guidelines for Determining Obviousness Under 35 U.S.C. 103</title>
+      <!-- MPEP Metadata: /includes/general/mpep_metadata.html-->
+<!-- GIT URL - https://prod-cicm.uspto.gov/gitlab/wwwusptogov/infrastructure/-/tree/develop/web-cms-common/var/www/ais/html/includes/general/ -->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="keywords" content="United States Patent and Trademark Office, USPTO, Manual of Patent Examining Procedure, MPEP"/>
+<meta name="dc.title" content="MPEP"/>
+<meta name="dc.description" content="Manual of Patent Examining Procedure"/>
+<meta name="dc.creator" content="MPEP Resources"/>
+<meta name="dc.date.created" scheme="ISO8601" content="2010-11-19"/>
+<meta name="dc.date.reviewed" scheme="ISO8601" content="2010-11-19"/>
+<meta name="dc.language" scheme="DCTERMS.RFC1766" content="EN-US"/>
+
+<!-- End of mpep_metadata.html -->
+
+      <!-- CSS and JavaScript includes: /includes/general/stylesandjs.html -->
+<!-- Used in: MPEP, TMEP -->
+<!-- GIT URL - https://prod-cicm.uspto.gov/gitlab/wwwusptogov/infrastructure/-/tree/develop/web-cms-common/var/www/ais/html/includes/general/ -->
+
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="/includes/c/reset-fonts-grids.css" type="text/css" media="all" charset="utf-8" />
+<link rel="stylesheet" href="/includes/c/base-min.css" type="text/css" media="all" charset="utf-8" />
+<link rel="stylesheet" href="/includes/c/screen.css" type="text/css" media="screen, projection"/>
+<link rel="stylesheet" href="/includes/c/base.css" type="text/css" media="screen" charset="utf-8" />
+<link rel="stylesheet" href="/includes/c/print.css" type="text/css" media="print" charset="utf-8" />
+<link rel="stylesheet" href="/includes/c/style.css" type="text/css"/>
+<link rel="stylesheet" href="/includes/c/slideshows.css" type="text/css"/>
+<link rel="stylesheet" href="/includes/c/rdms.css" type="text/css" media="screen" charset="utf-8" />
+<script type="text/javascript" src="/includes/j/uspto_head_1.js"></script>
+<!--[if lte IE 7]>
+    <link rel="stylesheet" href="/includes/c/base-ie7.css" type="text/css" media="screen" charset="utf-8" />
+    <![endif]-->
+<!--[if lte IE 6]>
+    <link rel="stylesheet" href="/includes/c/base-ie6.css" type="text/css" media="screen" charset="utf-8" />
+    <script type="text/javascript" src="/includes/j/base-ie6.js"></script>
+    <![endif]-->
+<!-- End of stylesandjs.html -->
+
+   </head>
+   <body>
+      <!-- Patents Top Navigation: /includes/general/patent_header.html -->
+<!-- Used in: MPEP and CPC -->
+<!-- GIT URL - https://prod-cicm.uspto.gov/gitlab/wwwusptogov/infrastructure/-/tree/develop/web-cms-common/var/www/ais/html/includes/general/ -->
+
+        <div id="custom-doc" class="yui-t2 custom-template">
+            <div id="hd">
+                <div id="identity"><!-- Begin sites/uspto.gov/includes/general/banner.inc-->
+ 
+    <img src="https://www.uspto.gov/includes/i/logo.png" alt="uspto.gov" usemap="#logo"/>
+      <map name="logo" id="logo">
+        <area shape="rect" coords="0,0,443,93" href="https://www.uspto.gov/" alt="www.uspto.gov" />
+        <area shape="rect" coords="80,89,368,108" href="https://www.doc.gov" alt="www.doc.gov" />
+      </map>
+ 
+<!-- End sites/uspto.gov/includes/general/banner.inc-->
+</div>
+                <a href="#article" class="accessible">Skip over navigation</a>
+                <div id="globals"><!-- Begin sites/uspto.gov/includes/general/global_links.inc -->
+<!-- Empty for New Home-page Design -->
+<!-- End sites/uspto.gov/includes/general/global_links.inc -->
+<!-- Begin sites/uspto.gov/includes/general/search.inc-->
+ 
+<!-- Search box on the top -->
+ 
+<div class="link"><a href="/patents/search">search for patents</a> | <a href="http://tmsearch.uspto.gov">search for trademarks</a></div>
+<form block="block-uspto-search" action="https://www-search.uspto.gov/WWW-search.html" method="GET" id="search-block-form">
+ <div class="input-group">
+     <!-- <label for="headerSearchInput" class="hidden">&nbsp;</label>-->
+     <input id="headerSearchInput" title="Search MPEP" name="q" placeholder="Search MPEP" class="form-control form-search" type="search" size="25" maxlength="128" style="height: 20px;" value/>
+     <input type="hidden" name="op" value="Search">
+     <input type="hidden" name="searchDomain" value="MPEP">
+     <input type="hidden" name="source" value="MPEP">
+     <input type="hidden" name="fresh" value="true">
+     <span class="input-group-btn">
+           <button id="headerSearchButton" class="btn btn-search btn-info btn-block" type="submit">
+             <span class="fas fa-search"></span>
+             <span class="sr-only">Search</span>
+           </button>
+     </span>
+ </div>
+</form>   
+<!-- End sites/uspto.gov/includes/general/search.inc-->
+</div><!-- Begin sites/uspto.gov/includes/general/global_nav.inc-->
+ 
+<div id="menu">
+<ul>
+<li>
+<a href="/patents/index.jsp">PATENTS <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/patents/process/search/index.jsp">Patent Search</a>
+</li>
+<li>
+<a href="/patents/process/index.jsp">Patent Process</a>
+</li>
+<li>
+<a href="/patents/resources/classification/index.jsp">Patent Classification</a>
+</li>
+<li>
+<a href="/forms/index.jsp">Patent Forms</a>
+</li>
+<li>
+<a href="/patents/stats/index.jsp">Statistics</a>
+</li>
+<li>
+<a href="/patents/ebc/about.jsp">Electronic Business Center</a>
+</li>
+<li>
+<a href="/patents/law/index.jsp">Patent Laws, Regulations, Policies &amp; Procedures</a>
+</li>
+<li>
+<a href="/patents/resources/index.jsp">Resources and Guidance</a>
+</li>
+<li>
+<a href="/patents/publications/index.jsp">Office of Data Management</a>
+</li>
+<li>
+<a href="/patents/announce/index.jsp">Announcements</a>
+</li>
+<li>
+<a href="/patents/init_events/index.jsp">Initiatives &amp; Events</a>
+</li>
+<li>
+<a href="/patents/int_protect/index.jsp">International Protection</a>
+</li>
+<li>
+<a href="http://portal.uspto.gov/external/portal/emlocator">Employee Locator</a>
+</li>
+<li>
+<a href="/patents/contact_patents.jsp">Contact Patents</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/trademarks/index.jsp">TRADEMARKS <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="http://tess2.uspto.gov/bin/gate.exe?f=login&amp;p_lang=english&amp;p_d=trmk">Trademark Search</a>
+</li>
+<li>
+<a href="/trademarks/process/index.jsp">Trademarks Process</a>
+</li>
+<li>
+<a href="/trademarks/notices/index.jsp">News &amp; Notices</a>
+</li>
+<li>
+<a href="/trademarks/resources/index.jsp">Manuals, Guides, Official Gazette</a>
+</li>
+<li>
+<a href="/trademarks/law/index.jsp">Laws &amp; Regulations</a>
+</li>
+<li>
+<a href="/trademarks/teas/index.jsp">Online Filing</a>
+</li>
+<li>
+<a href="/trademarks/contact_trademarks.jsp">Contact Trademarks</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/ip/index.jsp">IP LAW &amp; POLICY <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/ip/rules/index.jsp">Rulemaking</a>
+</li>
+<li>
+<a href="/ip/global/index.jsp">IP Policy and Enforcement</a>
+</li>
+<li>
+<a href="/ip/iprtoolkits.jsp">Protecting IP Overseas</a>
+</li>
+<li>
+<a href="/ip/training/index.jsp">Training and Education</a>
+</li>
+<li>
+<a href="/ip/events/index.jsp">Training Programs &amp; Conferences</a>
+</li>
+<li>
+<a href="/ip/officegovaffairs.jsp">Office of Governmental Affairs</a>
+</li>
+<li>
+<a href="/ip/officechiefecon/index.jsp">Office of Chief Economist</a>
+</li>
+<li>
+<a href="/ip/boards/index.jsp">Boards and Counsel</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/products/index.jsp">PRODUCTS &amp; SERVICES <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/products/catalog/index.jsp">Electronic Data Products</a>
+</li>
+<li>
+<a href="/products/xml-resources.jsp">XML Resources</a>
+</li>
+<li>
+<a href="/products/xml-retrospective.jsp">XML Resources - Retrospective</a>
+</li>
+<li>
+<a href="/products/qisorder.jsp">USPTO Contact Center Order Form</a>
+</li>
+<li>
+<a href="/products/services/services.jsp">Services</a>
+</li>
+<li>
+<a href="/products/library/index.jsp">Locate Libraries</a>
+</li>
+<li>
+<a href="/products/events/index.jsp">Training/Events</a>
+</li>
+<li>
+<a href="/products/online-services.jsp">Online Services Hub</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/inventors/index.jsp">INVENTORS <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/inventors/patents.jsp">Patents for Inventors</a>
+</li>
+<li>
+<a href="/inventors/trademarks.jsp">Trademarks for Inventors</a>
+</li>
+<li>
+<a href="/inventors/iac/index.jsp">Inventors Assistance</a>
+</li>
+<li>
+<a href="/inventors/edu-inf/index.jsp">Education and Information</a>
+</li>
+<li>
+<a href="/inventors/scam_prevention/index.jsp">Scam Prevention</a>
+</li>
+<li>
+<a href="/inventors/proseprobono/index.jsp">Pro Se and Pro Bono</a>
+</li>
+<li>
+<a href="/inventors/events/index.jsp">Current Events</a>
+</li>
+<li>
+<a href="/inventors/state_resources/index.jsp">State Resources</a>
+</li>
+<li>
+<a href="/inventors/independent/index.jsp">InventorsEye Newsletter</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/about-us/news-updates">NEWS &amp; NOTICES <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/subscribe">Subscription Center</a>
+</li>
+<li>
+<a href="/about-us/news-updates">Press Releases</a>
+</li>
+<li>
+<a href="/about-us/news-updates">Testimony and Speeches</a>
+</li>
+<li>
+<a href="https://www.uspto.gov/blog/">Director's Forum</a>
+</li>
+<li>
+<a href="https://www.uspto.gov/blog/ebiz">Systems Status</a>
+</li>
+<li>
+<a href="/learning-and-resources/operating-status">Emergency Notices</a>
+</li>
+<li>
+<a href="/learning-and-resources/uspto-videos">USPTO Videos</a>
+</li>
+<li>
+<a href="/learning-and-resources/official-gazette">Official Gazette</a>
+</li>
+<li>
+<a href="/learning-and-resources/federal-register">Federal Register Notices</a>
+</li>
+<li>
+<a href="/about-us/events">Event Calendar</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/faq/index.jsp">FAQs <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/faq/patents.jsp">Patents FAQs</a>
+</li>
+<li>
+<a href="/faq/trademarks.jsp">Trademarks FAQs</a>
+</li>
+<li>
+<a href="/faq/assignments.jsp">Assignments</a>
+</li>
+<li>
+<a href="/faq/security.jsp">Security</a>
+</li>
+<li>
+<a href="/faq/musicart.jsp">Musicians and Artists</a>
+</li>
+<li>
+<a href="/faq/plugins/index.jsp">Browser Plugins</a>
+</li>
+<li>
+<a href="/faq/other.jsp">Other Web Resources</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+<li class="nav_seperator"></li>
+<li>
+<a href="/about/index.jsp">ABOUT US <!--[if IE 7]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]--> <ul>
+<li>
+<a href="/about/bios/index.jsp">USPTO Leadership</a>
+</li>
+<li>
+<a href="/about/offices/index.jsp">USPTO Organization</a>
+</li>
+<li>
+<a href="/about/locations/index.jsp">USPTO Offices</a>
+</li>
+<li>
+<a href="/careers/">Careers</a>
+</li>
+<li>
+<a href="/about/stratplan/index.jsp">Budget, Performance, and Planning</a>
+</li>
+<li>
+<a href="/about/stats/index.jsp">Statistics</a>
+</li>
+<li>
+<a href="/about/vendor_info/index.jsp">Vendor Information</a>
+</li>
+<li>
+<a href="/about/advisory/index.jsp">Public Advisory Committees</a>
+</li>
+<li>
+<a href="/about/nmti/index.jsp">National Medal of Technology and Innovation</a>
+</li>
+<li>
+<a href="/about/ipm/index.jsp">IP in Motion</a>
+</li>
+<li>
+<a href="/about/contacts/index.jsp">Contact Us</a>
+</li>
+</ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
+</ul>
+</div>
+ 
+ 
+<!-- End sites/uspto.gov/includes/general/global_nav.inc-->
+</div>
+
+
+<!-- End of patent_header.html -->
+
+      <!-- MPEP Breadcrumb: /includes/general/mpep_breadcrumb.html -->
+<!-- GIT URL - https://prod-cicm.uspto.gov/gitlab/wwwusptogov/infrastructure/-/tree/develop/web-cms-common/var/www/ais/html/includes/general/ -->
+
+<div id="bd">
+<div xmlns:bf="http://www.uspto.gov/bf" id="breadcrumb-container" class="clear-fix">
+<ul id="breadcrumb">
+<li class="first">
+<a href="/index.jsp"><span>Home Page</span></a>
+</li>
+<li>
+<a href="/patents/index.jsp"><span>Patents</span></a>
+</li>
+<li>
+<a href="/patents/law/index.jsp"><span>Patent Laws, Regulations, Policies & Procedures </span></a>
+</li>
+
+<!-- End of mpep_breadcrumb.html -->
+      <li><a href="index.html">Manual of Patent Examining Procedure</a></li>
+      <li><a href="mpep-2100.html"><span>Chapter 2100</span></a></li>
+      <li><span>Section 2141</span></li>  </ul>  </div>
+      <div id="yui-main">
+         <div class="yui-b">
+            <div class="yui-g">  <div xmlns:bf="http://www.uspto.gov/bf" id="article">
+               <div>
+                  <div xmlns="" class="Section" id="d0e208143">
+                     <h1 class="page-title">2141  Examination Guidelines for Determining Obviousness Under 35 U.S.C.
+                        103 [R-01.2024]
+                     </h1>
+                     <p id="ch2100_d223b3_2308c_105"><i>[Editor Note: This MPEP section is applicable regardless of whether an application
+                           is examined under the AIA or under pre-AIA law. For applications subject to the first
+                           inventor to file (FITF) provisions of the AIA, the relevant time is "before the
+                           effective filing date of the claimed invention". For applications subject to
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C.
+                                 102</a></b>, the relevant time is "at the time of the invention". See
+                           <b><a href="s2150.html#ch2100_d2002f_22805_16e">MPEP §
+                                 2150</a></b> et seq. Many of the court decisions discussed in this
+                           section involved applications or patents subject to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C. 102</a></b>. These court
+                           decisions may be applicable to applications and patents subject to <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">AIA 35 U.S.C.
+                                 102</a></b> but the relevant time is before the effective filing date of
+                           the claimed invention and not at the time of the invention.]</i></p>
+                     <div id="ch2100_d2002e_1d723_19c" class="USC">
+                        <h4 class="USC"><i>35&nbsp;U.S.C.&nbsp;103&nbsp;				
+                              							Conditions for patentability; non-obvious subject matter.</i></h4>
+                        <p id="ch2100_d2002e_1d85b_1c7">A patent for a claimed invention may not be obtained,
+                           notwithstanding that the claimed invention is not identically disclosed as set forth in
+                           <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">section
+                                 102</a></b>, if the differences between the claimed invention and the
+                           prior art are such that the claimed invention as a whole would have been obvious before
+                           the effective filing date of the claimed invention to a person having ordinary skill in
+                           the art to which the claimed invention pertains. Patentability shall not be negated by
+                           the manner in which the invention was made.
+                        </p>
+                     </div>
+                     <div id="ch2100_d2002e_1d8cc_3d9" class="USC">
+                        <h4 class="USC"><i>Pre-AIA 35&nbsp;U.S.C.&nbsp;103&nbsp;				
+                              							Conditions for patentability; nonobvious subject matter.</i></h4>
+                        <ul style="list-style-type: none;">
+                           <li id="ch2100_d2002e_1d93e_f1" class="nobull">(a) A patent may not be obtained though the invention
+                              is not identically disclosed or described as set forth in <b><a href="mpep-9015-appx-l.html#d0e302383">section 102</a></b>,
+                              if the differences between the subject matter sought to be patented and the prior
+                              art are such that the subject matter as a whole would have been obvious at the
+                              time the invention was made to a person having ordinary skill in the art to which
+                              said subject matter pertains. Patentability shall not be negatived by the manner
+                              in which the invention was made. 
+                           </li>
+                        </ul>
+                        <p class="excludedText">*****</p>
+                     </div><b id="">EXAMINATION GUIDELINES FOR DETERMINING OBVIOUSNESS UNDER 35 U.S.C. 103</b><p id="d0e208261">These guidelines are intended to assist Office personnel to make a
+                        proper determination of obviousness under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b>, and to provide an
+                        appropriate supporting rationale in view of the decision by the Supreme Court in
+                        <i>KSR International Co. v. Teleflex Inc. (KSR),</i> 550 U.S. 398, 82
+                        USPQ2d 1385 (2007). The guidelines are based on the Office’s current understanding of
+                        the law, and are believed to be fully consistent with the binding precedent of the
+                        Supreme Court. The <i>KSR</i> decision reinforced earlier decisions that
+                        validated a more flexible approach to providing reasons for obviousness. However, the
+                        Supreme Court’s pronouncement in <i>KSR</i> overruled cases such as
+                        <i>In re Lee,</i> 277 F.3d 1338, 61 USPQ2d 1430 (Fed. Cir. 2002), insofar
+                        as those cases require record evidence of an express reason to modify the prior art. As
+                        the Federal Circuit has explained:
+                     </p>
+                     <blockquote id="ch2100_d24bfd_16fa9_30">
+                        <p id="ch2100_d24bfd_16fac_3b2"> At the time [of the decision in <i>In re
+                              Lee</i>], we required the PTO to identify record evidence of a teaching,
+                           suggestion, or motivation to combine references because “[o]mission of a relevant
+                           factor required by precedent is both legal error and arbitrary agency action.”
+                           However, this did not preclude examiners from employing common sense. More recently
+                           [in <i>DyStar Textilfarben GmbH v. C.H. Patrick Co.,</i> 464 F.3d 1356,
+                           1366 (Fed. Cir. 2006)], we explained that use of common sense does not require a
+                           “specific hint or suggestion in a particular reference,” only a reasoned explanation
+                           that avoids conclusory generalizations.
+                        </p>
+                     </blockquote>
+                     <p id="ch2100_d24bfd_16fb2_149"><i>Perfect Web Technologies, Inc. v. InfoUSA,
+                           Inc.,</i> 587 F.3d 1324, 1329, 92 USPQ2d 1849, 1854 (Fed. Cir. 2009) (citations
+                        omitted). 
+                     </p>
+                     <p id="ch2100_p_299b6_2d56b_1cc">In another case, the Federal Circuit also stated
+                        that:
+                     </p>
+                     <blockquote id="ch2100_d299b6_2d581_39">
+                        <p id="ch2100_p_299b6_2d584_123">“… we conclude that while ‘common sense’ can be
+                           invoked, even potentially to supply a limitation missing from the prior art, it must
+                           still be supported by evidence and a reasoned explanation....[T]his is particularly
+                           true where the missing limitation goes to the heart of an invention.”
+                        </p>
+                     </blockquote>
+                     <p id="ch2100_p_299b6_2d596_2d0"><i>Arendi v. Apple,</i> 832 F.3d 1355, 1363,
+                        119 USPQ2d 1822, 1827 (Fed. Cir. 2016).
+                     </p>
+                     <p id="d0e208273">These guidelines do not constitute substantive rule making and hence do
+                        not have the force and effect of law. They have been developed as a matter of internal
+                        Office management and are not intended to create any right or benefit, substantive or
+                        procedural, enforceable by any party against the Office. Rejections continue to be based
+                        upon the substantive law, and it is these rejections that are appealable. Consequently,
+                        any failure by Office personnel to follow the guidelines is neither appealable nor
+                        petitionable.
+                     </p><b id="">I.</b><b id=""> THE <i>KSR</i> DECISION AND PRINCIPLES OF THE LAW OF
+                        OBVIOUSNESS</b><p id="d0e208281"> The Supreme Court in <i>KSR</i> reaffirmed the familiar
+                        framework for determining obviousness as set forth in <i>Graham v. John Deere
+                           Co</i>., 383 U.S. 1, 148 USPQ 459 (1966), but stated that the Federal
+                        Circuit had erred by applying the teaching-suggestion-motivation (TSM) test in an
+                        overly rigid and formalistic way. <i>KSR,</i> 550 U.S. at 404, 82 USPQ2d
+                        at 1391. Specifically, the Supreme Court stated that the Federal Circuit had erred in
+                        four ways: (1) “by holding that courts and patent examiners should look only to the
+                        problem the patentee was trying to solve ” <i>(Id.</i> at 420, 82 USPQ2d
+                        at 1397); (2) by assuming “that a person of ordinary skill attempting to solve a
+                        problem will be led only to those elements of prior art designed to solve the same
+                        problem” <i>(Id.);</i> (3) by concluding “that a patent claim cannot be
+                        proved obvious merely by showing that the combination of elements was ‘obvious to
+                        try’” <i>(Id.</i> at 421, USPQ2d at 1397); and (4) by overemphasizing
+                        “the risk of courts and patent examiners falling prey to hindsight bias” and as a
+                        result applying “[r]igid preventative rules that deny factfinders recourse to common
+                        sense” <i>(Id.)</i>. See also <i>Novartis Pharms. Corp. v.
+                           West-Ward Pharms. Int'l Ltd.,</i> 923 F.3d 1051, 1059, 2019 USPQ2d 171676
+                        (Fed. Cir. 2019); <i>Apple Inc. v. Samsung Elecs. Co.,</i> 839 F.3d 1034,
+                        1047-48, 120 USPQ2d 1400, 1410 (Fed. Cir. 2016); and <i>Aventis Pharma S.A. v.
+                           Hospira, Inc.,</i> 675 F.3d 1324, 1332, 102 USPQ2d 1445, 1449 (Fed. Cir.
+                        2012).
+                     </p>
+                     <p id="d0e208305"> In <i>KSR,</i> the Supreme Court particularly
+                        emphasized “the need for caution in granting a patent based on the combination of
+                        elements found in the prior art,”<i>Id.</i> at 415, 82 USPQ2d at 1395,
+                        and discussed circumstances in which a patent might be determined to be obvious.
+                        Importantly, the Supreme Court reaffirmed principles based on its precedent that
+                        “[t]he combination of familiar elements according to known methods is likely to be
+                        obvious when it does no more than yield predictable results.”<i>Id.</i>
+                        at 415-16, 82 USPQ2d at 1395. The Supreme Court stated that there are “[t]hree cases
+                        decided after <i>Graham</i> [that] illustrate this doctrine.”
+                        <i>Id.</i> &nbsp;at 416, 82 USPQ2d at 1395. (1) “In <i>United States
+                           v. Adams,</i> .&nbsp;.&nbsp;.&nbsp;[t]he Court recognized that when a patent claims a
+                        structure already known in the prior art that is altered by the mere substitution of
+                        one element for another known in the field, the combination must do more than yield a
+                        predictable result.” <i>Id.</i> (2) “In <i>Anderson’s-Black Rock,
+                           Inc. v. Pavement Salvage Co.,</i> .&nbsp;.&nbsp;.&nbsp;[t]he two [pre-existing elements] in
+                        combination did no more than they would in separate, sequential operation.”
+                        <i>Id.</i> &nbsp;at 416-17, 82 USPQ2d at 1395. (3) “[I]n <i>Sakraida
+                           v. AG Pro, Inc.,</i> the Court derived&nbsp;.&nbsp;.&nbsp;. the conclusion that when a
+                        patent simply arranges old elements with each performing the same function it had
+                        been known to perform and yields no more than one would expect from such an
+                        arrangement, the combination is obvious.” <i>Id.</i> at 417, 82 USPQ2d at
+                        1395-96 (Internal quotations omitted.). The principles underlining these cases are
+                        instructive when the question is whether a patent application claiming the
+                        combination of elements of prior art would have been obvious. The Supreme Court
+                        further stated that:
+                     </p>
+                     <blockquote id="d0e208332">
+                        <p id="d0e208333"> When a work is available in one field of endeavor, design
+                           incentives and other market forces can prompt variations of it, either in the same
+                           field or a different one. If a person of ordinary skill can implement a
+                           predictable variation, <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">§ 103</a></b> likely bars its
+                           patentability. For the same reason, if a technique has been used to improve one
+                           device, and a person of ordinary skill in the art would recognize that it would
+                           improve similar devices in the same way, using the technique is obvious unless its
+                           actual application is beyond his or her skill. <i>Id.</i> at 417, 82
+                           USPQ2d at 1396.
+                        </p>
+                     </blockquote>
+                     <p id="d0e208339"> When considering obviousness of a combination of known elements,
+                        the operative question is thus “whether the improvement is more than the predictable
+                        use of prior art elements according to their established functions.”
+                        <i>Id.</i></p>
+                     <p id="ch2100_d24bfd_1766e_33e">The Supreme Court’s flexible approach to the
+                        obviousness inquiry is reflected in numerous pre-<i>KSR</i> decisions;
+                        see <b><a href="s2144.html#d0e210576">MPEP §
+                              2144</a></b>. That section provides many lines of reasoning to
+                        support a determination of obviousness based upon earlier legal precedent that had
+                        condoned the use of particular examples of what may be considered common sense or
+                        ordinary routine practice (e.g., making integral, changes in shape, making
+                        adjustable). Thus, the type of reasoning sanctioned by the opinion in KSR has long
+                        been part of the patent examination process. 
+                     </p><b id="">II.</b><b id=""> THE BASIC FACTUAL INQUIRIES OF <i>GRAHAM v. JOHN DEERE CO.</i></b><p id="d0e208352"> An invention that would have been obvious to a person of ordinary
+                        skill at the relevant time is not patentable. See <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">35 U.S.C.
+                              103</a></b> or <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C. 103(a)</a></b>.&nbsp; As
+                        reiterated by the Supreme Court in <i>KSR,</i> the framework for the
+                        objective analysis for determining obviousness under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b>
+                        is stated in <i>Graham v. John Deere Co.,</i> 383 U.S. 1, 148 USPQ 459
+                        (1966). Obviousness is a question of law based on underlying factual inquiries. The
+                        factual inquiries enunciated by the Court are as follows:
+                     </p>
+                     <ul style="list-style-type: none;">
+                        <li id="d0e208368" class="nobull">(A) Determining the scope and content of the prior art; </li>
+                        <li id="d0e208372" class="nobull">(B) Ascertaining the differences between the claimed invention and
+                           the prior art; and 
+                        </li>
+                        <li id="d0e208376" class="nobull">(C) Resolving the level of ordinary skill in the pertinent
+                           art.
+                        </li>
+                     </ul>
+                     <p id="d0e208380"> Objective evidence relevant to the issue of obviousness must be
+                        evaluated by Office personnel. <i>Id.</i> at 17-18, 148 USPQ at 467. Such
+                        evidence, sometimes referred to as “secondary considerations,” may include evidence
+                        of commercial success, long-felt but unsolved needs, failure of others, and
+                        unexpected results. The evidence may be included in the specification as filed,
+                        accompany the application on filing, or be provided in a timely manner at some other
+                        point during the prosecution. The weight to be given any objective evidence is
+                        determined on a case-by-case basis. The mere fact that an applicant has presented
+                        evidence does not mean that the evidence is dispositive of the issue of
+                        obviousness.
+                     </p>
+                     <p id="d0e208387">The&nbsp;question of obviousness must be resolved on the basis of the
+                        factual inquiries set forth above. While each case is different and must be decided
+                        on its own facts, these factual inquiries, as well as secondary considerations when
+                        present, must be analyzed. The <i>Graham</i> factors were reaffirmed and
+                        relied upon by the Supreme Court in its consideration and determination of
+                        obviousness in the fact situation presented in <i>KSR,</i> 550 U.S. at
+                        406-07, 82 USPQ2d at 1391 (2007). The Supreme Court has utilized the
+                        <i>Graham</i> factors in each of its obviousness decisions since
+                        <i>Graham.</i> See <i>Sakraida v. Ag Pro, Inc.,</i> 425
+                        U.S. 273, 189 USPQ 449, <i>reh’g denied,</i> 426 U.S. 955 (1976);
+                        <i>Dann v. Johnston,</i> 425 U.S. 219, 189 USPQ 257 (1976); and
+                        <i>Anderson’s-Black Rock, Inc. v. Pavement Salvage Co.,</i> 396 U.S.
+                        57, 163 USPQ 673 (1969). As stated by the Supreme Court in <i>KSR,</i>
+                        “While the sequence of these questions might be reordered in any particular case, the
+                        [<i>Graham</i>] factors continue to define the inquiry that
+                        controls.”<i>KSR,</i> 550 U.S. at 407, 82 USPQ2d at 1391. 
+                     </p><b id=""><i>Office Personnel As Factfinders</i></b><p id="d0e208430"> Office personnel fulfill the critical role of factfinder when
+                        resolving the <i>Graham</i> inquiries. It must be remembered that
+                        while the ultimate determination of obviousness is a legal conclusion, the
+                        underlying <i>Graham</i> inquiries are factual. When making an
+                        obviousness rejection, Office personnel must therefore ensure that the written
+                        record includes findings of fact concerning the state of the art and the teachings
+                        of the references applied. In certain circumstances, it may also be important to
+                        include explicit findings as to how a person of ordinary skill would have
+                        understood prior art teachings, or what a person of ordinary skill would have
+                        known or could have done. Factual findings made by Office personnel are the
+                        necessary underpinnings to establish obviousness. 
+                     </p>
+                     <p id="d0e208439"> Once the findings of fact are articulated, Office personnel must
+                        provide an explanation to support an obviousness rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C.
+                              103</a></b>. <b><a href="mpep-9015-appx-l.html#d0e303187">35 U.S.C. 132</a></b> requires that
+                        the applicant be notified of the reasons for the rejection of the claim so that
+                        the applicant can decide how best to proceed. Clearly setting forth findings of
+                        fact and the rationale(s) to support a rejection in an Office action leads to the
+                        prompt resolution of issues pertinent to patentability. 
+                     </p>
+                     <p id="d0e208448"> In short, the focus when making a determination of obviousness
+                        should be on what a person of ordinary skill in the pertinent art would have known
+                        at the relevant time, and on what such a person would have reasonably expected to
+                        have been able to do in view of that knowledge. This is so regardless of whether
+                        the source of that knowledge and ability was documentary prior art, general
+                        knowledge in the art, or common sense. What follows is a discussion of the
+                        <i>Graham</i> factual inquiries. 
+                     </p><b id=""><i>A.</i></b><b id=""><i>Determining the Scope and Content of the Prior Art</i></b><p id="d0e208458"> In determining the scope and content of the prior art, Office
+                        personnel must first obtain a thorough understanding of the invention disclosed
+                        and claimed in the application under examination by reading the specification,
+                        including the claims, to understand what has been invented. See
+                        <b><a href="s904.html#d0e115569">MPEP §
+                              904</a></b>. The scope of the claimed invention must be
+                        clearly determined by giving the claims the “broadest reasonable interpretation
+                        consistent with the specification.” See <i>Phillips v. AWH
+                           Corp.,</i> 415 F.3d 1303, 1316, 75 USPQ2d 1321, 1329 (Fed. Cir. 2005)
+                        and <b><a href="s2111.html#d0e200352">MPEP
+                              §&nbsp;2111</a></b>. Once the scope of the claimed invention is
+                        determined, Office personnel must then determine what to search for and where
+                        to search.
+                     </p><b id="">1.</b><b id=""> What To Search For:</b><p id="d0e208474"> The search should cover the claimed subject matter and
+                        should also cover the disclosed features which might reasonably be expected
+                        to be claimed. See <b><a href="s904.html#d0e115698">MPEP § 904.02</a></b>. Although a
+                        rejection need not be based on a teaching or suggestion to combine, a
+                        preferred search will be directed to finding references that provide such a
+                        teaching or suggestion if they exist.
+                     </p><b id="">2.</b><b id=""> Where To Search:</b><p id="d0e208484"> Office personnel should continue to follow the general
+                        search guidelines set forth in <b><a href="s904.html#d0e115569">MPEP § 904</a></b> to
+                        <b><a href="s904.html#d0e115840">§&nbsp;904.03</a></b> regarding search of the prior art.
+                        Office personnel are reminded that, for purposes of <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C.
+                              103</a></b>, prior art can be either in the field of the
+                        inventor’s endeavor or be reasonably pertinent to the particular problem
+                        with which the inventor was concerned. See <b><a href="s2141.html#d0e208985">MPEP §
+                              2141.01(a)</a></b> for a discussion of analogous art and
+                        <b><a href="s1504.html#d0e154792">MPEP §
+                              1504.03</a></b> for a discussion of analogous art for
+                        design applications. Furthermore, prior art that is in a field of endeavor
+                        other than that of the inventor (as noted by the Court in
+                        <i>KSR,</i> “[w]hen a work is available in one field of
+                        endeavor, design incentives and other market forces can prompt variations of
+                        it, either in the same field or a <span class="Underline">different one</span>,” 550
+                        U.S. at 417, 82 USPQ2d at 1396 (emphasis added)), or solves a problem which
+                        is different from that which the inventor was trying to solve, may also be
+                        considered for the purposes of <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b>. (The
+                        Court in <i>KSR</i> stated that “[t]he first error…in this case
+                        was…holding that courts and patent examiners should look only to the problem
+                        the patentee was trying to solve. The Court of Appeals failed to recognize
+                        that the problem motivating the patentee may be only one of many addressed
+                        by the patent’s subject matter…The second error [was]…that a person of
+                        ordinary skill attempting to solve a problem will be led only to those
+                        elements of prior art designed to solve the same problem.” 550 U.S. at 420,
+                        82 USPQ2d at 1397. Federal Circuit case law prior to the Supreme Court’s
+                        decision in <i>KSR</i> is generally in accord with these
+                        statements by the <i>KSR</i> Court. See e.g., <i>In re
+                           Dillon,</i> 919 F.2d 688, 693, 16 USPQ2d 1897, 1902 (Fed. Cir.
+                        1990) <i>(en banc)</i> (“[I]t is not necessary in order to
+                        establish a <i>prima facie</i> case of obviousness that both a
+                        structural similarity between a claimed and prior art compound (or a key
+                        component of a composition) be shown and that there be a suggestion in or
+                        expectation from <b id="">the prior art</b> that the claimed compound or
+                        composition will have the same or a similar utility <b id="">as one newly
+                           discovered by applicant</b>”) (emphasis added); <i>In re
+                           Lintner,</i> 458 F.2d 1013, 1016, 173 USPQ 560, 562 (CCPA 1972)
+                        (“The fact that appellant uses sugar for a different purpose does not alter
+                        the conclusion that its use in a prior art composition would be
+                        <i>prima facie</i> obvious from the purpose disclosed in the
+                        references.”). 
+                     </p>
+                     <p id="d0e208537"> For a discussion of what constitutes prior art, see
+                        <b><a href="s901.html#d0e110011">MPEP §
+                              901</a></b> to <b><a href="s901.html#d0e113237">§ 901.06(d)</a></b> and
+                        <b><a href="s2121.html#d0e201731">§
+                              2121</a></b> to <b><a href="s2129.html#d0e202844">§ 2129</a></b>. See
+                        <b><a href="s2141.html#d0e208985">MPEP §
+                              2141.01(a)</a></b> for a discussion of analogous art and
+                        <b><a href="s1504.html#d0e154792">MPEP §
+                              1504.03</a></b> for a discussion of analogous art for
+                        design applications.
+                     </p><b id=""><i>B.</i></b><b id=""><i>Ascertaining the Differences Between the Claimed Invention and the
+                           Prior Art</i></b><p id="d0e208556"> Ascertaining the differences between the claimed invention
+                        and the prior art requires interpreting the claim language, see
+                        <b><a href="s2111.html#d0e200352">MPEP §
+                              2111</a></b>, and considering both the invention and the
+                        prior art as a whole. See <b><a href="s2141.html#d0e209106">MPEP § 2141.02</a></b>. 
+                     </p><b id=""><i>C.</i></b><b id=""><i>Resolving the Level of Ordinary Skill in the Art</i></b><p id="d0e208569"> Any obviousness rejection should include, either explicitly
+                        or implicitly in view of the prior art applied, an indication of the level of
+                        ordinary skill. See <b><a href="s2143.html#d0e210501">MPEP § 2141.03</a></b>, subsection II,
+                        regarding implicit indication of the level of ordinary skill. A finding as to
+                        the level of ordinary skill may be used as a partial basis for a resolution of
+                        the issue of obviousness.
+                     </p>
+                     <p id="d0e208572"> The person of ordinary skill in the art is a hypothetical
+                        person who is presumed to have known the relevant art at the relevant time.
+                        Factors that may be considered in determining the level of ordinary skill in
+                        the art may include: (1) “type of problems encountered in the art;” (2) “prior
+                        art solutions to those problems;” (3) “rapidity with which innovations are
+                        made;” (4) “sophistication of the technology; and” (5) “educational level of
+                        active workers in the field.” <i>In re GPAC,</i> 57 F.3d 1573,
+                        1579, 35 USPQ2d 1116, 1121 (Fed. Cir. 1995). “In a given case, every factor may
+                        not be present, and one or more factors may predominate.”
+                        <i>Id.</i> See also <i>Custom Accessories, Inc. v.
+                           Jeffrey-Allan Indust., Inc.,</i> 807 F.2d 955, 962, 1 USPQ2d 1196,
+                        1201 (Fed. Cir. 1986); <i>Environmental Designs, Ltd. v. Union Oil
+                           Co.,</i> 713 F.2d 693, 696, 218 USPQ 865, 868 (Fed. Cir. 1983). 
+                     </p>
+                     <p id="d0e208585"> “A person of ordinary skill in the art is also a person of
+                        ordinary creativity, not an automaton.”<i>KSR,</i> 550 U.S. at 421,
+                        82 USPQ2d at 1397. “[I]n many cases a person of ordinary skill will be able to
+                        fit the teachings of multiple patents together like pieces of a
+                        puzzle.”<i>Id.</i> at 420, 82 USPQ2d at 1397. Office personnel
+                        may also take into account “the inferences and creative steps that a person of
+                        ordinary skill in the art would employ.”<i>Id.</i> at 418, 82
+                        USPQ2d at 1396. 
+                     </p>
+                     <p id="d0e208597"> In addition to the factors above, Office personnel may rely
+                        on their own technical expertise to describe the knowledge and skills of a
+                        person of ordinary skill in the art. The Federal Circuit has stated that
+                        examiners and administrative patent judges on the Board are “persons of
+                        scientific competence in the fields in which they work” and that their findings
+                        are “informed by their scientific knowledge, as to the meaning of prior art
+                        references to persons of ordinary skill in the art.” <i>In re
+                           Berg,</i> 320 F.3d 1310, 1315, 65 USPQ2d 2003, 2007 (Fed. Cir. 2003).
+                        In addition, examiners “are assumed to have some expertise in interpreting the
+                        references and to be familiar from their work with the level of skill in the
+                        art .” <i>PowerOasis, Inc. v. T-Mobile USA, Inc.,</i> 522 F.3d
+                        1299, 86 USPQ2d 1385 (Fed. Cir. 2008) (quoting <i>Am. Hoist &amp; Derrick
+                           Co. v. Sowa &amp; Sons,</i> 725 F.2d 1350, 1360, 220 USPQ 763, 770
+                        (Fed. Cir. 1984). See <b><a href="s2141.html#d0e209300">MPEP § 2141.03</a></b> for a
+                        discussion of the level of ordinary skill. 
+                     </p><b id="">III.</b><b id=""> RATIONALES TO SUPPORT REJECTIONS UNDER 35&nbsp;U.S.C. 103 </b><p id="d0e208610"> Once the <i>Graham</i> factual inquiries are resolved,
+                        Office personnel must determine whether the claimed invention would have been obvious as
+                        of the relevant time to one of ordinary skill in the art. 
+                     </p>
+                     <blockquote id="d0e208616">
+                        <p id="d0e208617">The obviousness analysis cannot be confined by . . . overemphasis on
+                           the importance of published articles and the explicit content of issued
+                           patents.&nbsp;.&nbsp;.&nbsp;.&nbsp;. In many fields it may be that there is little discussion of obvious
+                           techniques or combinations, and it often may be the case that market demand, rather
+                           than scientific literature, will drive design trends.<i>KSR,</i> 550 U.S.
+                           at 419, 82 USPQ2d at 1396. 
+                        </p>
+                     </blockquote>
+                     <p id="d0e208623"> Prior art is not limited just to the references being applied, but
+                        includes the understanding of one of ordinary skill in the art. The prior art reference
+                        (or references when combined) need not teach or suggest all the claim limitations.
+                        However, Office personnel must explain why the difference(s) between the prior art and
+                        the claimed invention would have been obvious to one of ordinary skill in the art. The
+                        “mere existence of differences between the prior art and an invention does not establish
+                        the invention’s nonobviousness.” <i>Dann v. Johnston,</i> 425 U.S. 219, 230,
+                        189 USPQ 257, 261 (1976). The gap between the prior art and the claimed invention may
+                        not be “so great as to render the [claim] nonobvious to one reasonably skilled in the
+                        art.” <i>Id.</i> In determining obviousness, neither the particular
+                        motivation to make the claimed invention nor the problem the inventor is solving
+                        controls. The proper analysis is whether the claimed invention would have been obvious
+                        as of the relevant time to one of ordinary skill in the art after consideration of all
+                        the facts. See <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">35 U.S.C. 103</a></b> or <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C.
+                              103(a)</a></b>. Factors other than the disclosures of the cited prior art
+                        may provide a basis for concluding that it would have been obvious to one of ordinary
+                        skill in the art to bridge the gap. The rationales discussed below outline reasoning
+                        that may be applied to find obviousness in such cases.
+                     </p>
+                     <p id="d0e208637">If the search of the prior art and the resolution of the
+                        <i>Graham</i> factual inquiries reveal that an obviousness rejection may
+                        be made using the familiar teaching-suggestion-motivation (TSM) rationale, then such a
+                        rejection is appropriate. Although the Supreme Court in <i>KSR</i> cautioned
+                        against an overly rigid application of TSM, it also recognized that TSM was one of a
+                        number of valid rationales that could be used to determine obviousness. (According to
+                        the Supreme Court, establishment of the TSM approach to the question of obviousness
+                        “captured a helpful insight.” 550 U.S. at 418, 82 USPQ2d at 1396 (citing <i>In re
+                           Bergel,</i> 292 F.2d 955, 956-57, 130 USPQ 206, 207-208 (1961)). Furthermore,
+                        the Court explained that “[t]here is no necessary inconsistency between the idea
+                        underlying the TSM test and the <i>Graham</i> analysis.” 550 U.S. at 419, 82
+                        USPQ2d at 1396. The Supreme Court also commented that the Federal Circuit “no doubt has
+                        applied the test in accord with these principles [set forth in <i>KSR</i>]
+                        in many cases.” <i>Id.</i> Office personnel should also consider whether one
+                        or more of the other rationales set forth below supports a conclusion of obviousness.
+                        The Court in <i>KSR</i> identified a number of rationales to support a
+                        conclusion of obviousness which are consistent with the proper “functional approach” to
+                        the determination of obviousness as laid down in <i>Graham</i>.
+                        <i>KSR,</i> 550 U.S. at 415-21, 82 USPQ2d at 1395-97. Note that the list
+                        of rationales provided below is not intended to be an all-inclusive list. Other
+                        rationales to support a conclusion of obviousness may be relied upon by Office
+                        personnel. Consistent with <i>KSR,</i> the Federal Circuit stated that the
+                        obviousness analysis is not “confined by a formalistic conception of the words teaching,
+                        suggestion, and motivation.” <i>Intel Corp. v. Qualcomm Inc.,</i> 21 F.4th
+                        784, 795, 2021 USPQ2d 1259 (Fed. Cir. 2021) (quoting <i>KSR,</i> 550 U.S. at
+                        419, 82 USPQ2d at 1396). See also <i>In re Ethicon, Inc.,</i> 844 F.3d 1344,
+                        1350, 121 USPQ2d 1139, 1143 (Fed. Cir. 2017) (recalling that the Supreme Court has
+                        instructed decisionmakers to “apply ‘an expansive and flexible approach’ to
+                        obviousness”) (quoting <i>KSR,</i> 550 U.S. at 415, 82 USPQ2d at 1395). 
+                     </p>
+                     <p id="d0e208661">The key to supporting any rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b> is
+                        the clear articulation of the reason(s) why the claimed invention would have been
+                        obvious. The Supreme Court in <i>KSR</i> noted that the analysis supporting
+                        a rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">35
+                              U.S.C. 103</a></b> should be made explicit. The Court quoting <i>In
+                           re Kahn, </i>441 F.3d 977, 988, 78 USPQ2d 1329, 1336 (Fed. Cir. 2006), stated
+                        that “‘[R]ejections on obviousness cannot be sustained by mere conclusory statements;
+                        instead, there must be some articulated reasoning with some rational underpinning to
+                        support the legal conclusion of obviousness.’” <i>KSR,</i> 550 U.S. at 418,
+                        82 USPQ2d at 1396. See also <i>Adapt Pharma Operations Ltd. v. Teva Pharms. USA,
+                           Inc.,</i> 25 F.4th 1354, 1365, 2022 USPQ2d 144 (Fed. Cir. 2022) (stating that a
+                        determination of obviousness “requires ‘identify[ing] a reason that would have prompted
+                        a person of ordinary skill in the relevant field to combine the elements in the way the
+                        claimed new invention does’” (quoting <i>KSR,</i> 550 U.S. at 418, 82 USPQ2d
+                        at 1395). Examples of rationales that may support a conclusion of obviousness include: 
+                     </p>
+                     <ul style="list-style-type: none;">
+                        <li id="d0e208682" class="nobull">(A) Combining prior art elements according to known methods to yield
+                           predictable results;
+                        </li>
+                        <li id="d0e208686" class="nobull">(B) Simple substitution of one known element for another to obtain
+                           predictable results;
+                        </li>
+                        <li id="d0e208690" class="nobull">(C) Use of known technique to improve similar devices (methods, or
+                           products) in the same way;
+                        </li>
+                        <li id="d0e208694" class="nobull">(D) Applying a known technique to a known device (method, or product)
+                           ready for improvement to yield predictable results;
+                        </li>
+                        <li id="d0e208698" class="nobull">(E) “Obvious to try” – choosing from a finite number of identified,
+                           predictable solutions, with a reasonable expectation of success;
+                        </li>
+                        <li id="d0e208702" class="nobull">(F) Known work in one field of endeavor may prompt variations of it
+                           for use in either the same field or a different one based on design incentives or
+                           other market forces if the variations are predictable to one of ordinary skill in
+                           the art;
+                        </li>
+                        <li id="d0e208706" class="nobull">(G) Some teaching, suggestion, or motivation in the prior art that
+                           would have led one of ordinary skill to modify the prior art reference or to
+                           combine prior art reference teachings to arrive at the claimed invention.
+                        </li>
+                     </ul>
+                     <p id="d0e208710"> See <b><a href="s2143.html#d0e209516">MPEP § 2143</a></b> for a discussion of the rationales listed above
+                        along with examples illustrating how the cited rationales may be used to support a
+                        finding of obviousness. See also <b><a href="s2144.html#d0e210576">MPEP § 2144</a></b> - <b><a href="s2144.html#d0e212153">§ 2144.09</a></b> for
+                        additional guidance regarding support for obviousness determinations.
+                     </p><b id="">IV.</b><b id=""> APPLICANT’S REPLY</b><p id="d0e208726">Once Office personnel have issued a rejection that establishes the
+                        <i>Graham</i> factual findings and concludes, in view of the relevant
+                        evidence of record at that time, that the claimed invention would have been obvious as
+                        of the relevant time, the burden then shifts to the applicant to (A) show that the
+                        Office erred in these findings or (B) provide other evidence to show that the claimed
+                        subject matter would have been nonobvious. <b><a href="mpep-9020-appx-r.html#d0e322449">37 CFR 1.111(b)</a></b> requires applicant
+                        to distinctly and specifically point out the supposed errors in the Office’s action and
+                        reply to every ground of objection and rejection in the Office action. The reply must
+                        present arguments pointing out the specific distinction believed to render the claims
+                        patentable over any applied references. 
+                     </p>
+                     <p id="d0e208735"> If an applicant disagrees with any factual findings by the Office, an
+                        effective traverse of a rejection based wholly or partially on such findings must
+                        include a reasoned statement explaining why the applicant believes the Office has erred
+                        substantively as to the factual findings. A mere statement or argument that the Office
+                        has not established a <i>prima facie</i> case of obviousness or that the
+                        Office’s reliance on common knowledge is unsupported by documentary evidence will not be
+                        considered substantively adequate to rebut the rejection or an effective traverse of the
+                        rejection under <b><a href="mpep-9020-appx-r.html#d0e322449">37 CFR
+                              1.111(b)</a></b>. Office personnel addressing this situation may repeat
+                        the rejection made in the prior Office action and make the next Office action final. See
+                        <b><a href="s706.html#d0e68889">MPEP §
+                              706.07(a)</a></b>.
+                     </p>
+                     <p id="ch2100_p_3ab82_12266_2df">An applicant’s reply could also establish that a
+                        disclosure relied on in an obviousness rejection is not in fact prior art in view of a
+                        <b><a href="mpep-9015-appx-l.html#al_d1d85b_11e7d_156">35 U.S.C.
+                              102(b)</a></b> exception, or that subject matter, although prior art, is
+                        disqualified for use in an obviousness rejection in view of <b><a href="mpep-9015-appx-l.html#d0e302521">pre-AIA 35 U.S.C.
+                              103(c)</a></b>. See <b><a href="s2146.html#d0e213206">MPEP §§ 2146</a></b>, <b><a href="s2153.html#ch2100_d20033_24caf_cd">2153.01</a></b>
+                        and <b><a href="s2154.html#ch2100_d20034_139ac_31b">2154.02</a></b>. See also <b><a href="s2155.html#ch2100_d20034_16784_56">MPEP §
+                              2155</a></b> regarding affidavits or declarations under
+                        <b><a href="mpep-9020-appx-r.html#d0e323465">37 CFR
+                              1.130</a></b> to overcome prior art rejections.
+                     </p><b id="">V.</b><b id=""> CONSIDERATION OF APPLICANT’S REBUTTAL EVIDENCE </b><p id="d0e208754"> Office personnel should consider all rebuttal evidence that is timely
+                        presented by the applicants when reevaluating any obviousness determination. Rebuttal
+                        evidence may include evidence of “secondary considerations,” such as “commercial
+                        success, long felt but unsolved needs, [and] failure of others” <i>(Graham v. John
+                           Deere Co.,</i> 383 U.S. at 17, 148 USPQ at 467), and may also include evidence
+                        of unexpected results. As set forth above, Office personnel must articulate findings of
+                        fact that support the rationale relied upon in an obviousness rejection. As a result,
+                        applicants are likely to submit evidence to rebut the fact finding made by Office
+                        personnel. For example, in the case of a claim to a combination, applicants may submit
+                        evidence or argument to demonstrate that: 
+                     </p>
+                     <ul style="list-style-type: none;">
+                        <li id="d0e208762" class="nobull">(A) one of ordinary skill in the art could not have combined the
+                           claimed elements by known methods (e.g., due to technological difficulties);
+                        </li>
+                        <li id="d0e208766" class="nobull">(B)  the elements in combination do not merely perform the function
+                           that each element performs separately; or
+                        </li>
+                        <li id="d0e208770" class="nobull">(C) the results of the claimed combination were unexpected.</li>
+                     </ul>
+                     <p id="d0e208774"> Once the applicant has presented rebuttal evidence, Office personnel
+                        should reconsider any initial obviousness determination in view of the entire record.
+                        See, e.g., <i>In re Piasecki,</i> 745 F.2d 1468, 1472, 223 USPQ 785, 788
+                        (Fed. Cir. 1984); <i>In re Eli Lilly &amp; Co.,</i> 902 F.2d 943, 945, 14
+                        USPQ2d 1741, 1743 (Fed. Cir. 1990). All the rejections of record and proposed rejections
+                        and their bases should be reviewed to confirm their continued viability. The Office
+                        action should clearly communicate the Office’s findings and conclusions, articulating
+                        how the conclusions are supported by the findings. The procedures set forth in
+                        <b><a href="s706.html#d0e68889">MPEP §
+                              706.07(a)</a></b> are to be followed in determining whether an action
+                        may be made final. 
+                     </p>
+                     <p id="d0e208788">See <b><a href="s2145.html#d0e212553">MPEP
+                              § 2145</a></b> concerning consideration of applicant’s rebuttal
+                        evidence. See also <b><a href="s716.html#d0e92085">MPEP §
+                              716</a></b> to <b><a href="s716.html#d0e93797">§ 716.10</a></b> regarding affidavits or
+                        declarations filed under <b><a href="mpep-9020-appx-r.html#d0e323552">37 CFR 1.132</a></b> for purposes of
+                        traversing grounds of rejection. 
+                     </p>
+                     <div class="Section">
+                        <h1 class="page-title" id="d0e208803">2141.01  Scope and Content of the Prior Art  [R-01.2024]</h1>
+                        <p id="ch2100_d223b3_2368a_165"><i>[Editor Note: This MPEP section is applicable regardless of whether an
+                              application is examined under the AIA or under pre-AIA law. For applications subject
+                              to the first inventor to file (FITF) provisions of the AIA, the relevant time is
+                              "before the effective filing date of the claimed invention". For applications subject
+                              to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>, the relevant time is "at the time of the
+                              invention". See <b><a href="s2150.html#ch2100_d2002f_22805_16e">MPEP § 2150</a></b> et seq. Many of the
+                              court decisions discussed in this section involved applications or patents subject to
+                              <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>. These court decisions may be applicable to
+                              applications and patents subject to <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">AIA 35 U.S.C. 102</a></b> but the
+                              relevant time is before the effective filing date of the claimed invention and not at
+                              the time of the invention.]</i></p><b id="">I.</b><b id=""> PRIOR ART AVAILABLE UNDER 35 U.S.C. 102 IS AVAILABLE UNDER 35&nbsp;U.S.C.
+                           103</b><p id="d0e208811">“Before answering <i>Graham’s</i> ‘content’ inquiry, it
+                           must be known whether a patent or publication is in the prior art under
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">35 U.S.C. §
+                                 102</a></b>.” <i>Panduit Corp. v. Dennison Mfg. Co.,</i>
+                           810 F.2d 1561, 1568, 1 USPQ2d 1593, 1597 (Fed. Cir.), <i>cert.
+                              denied,</i> 481 U.S. 1052 (1987). Subject matter that is prior art under
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">35&nbsp;U.S.C.
+                                 102</a></b> can be used to support a rejection under <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">section
+                                 103</a></b>. <i>Ex parte Andresen,</i> 212 USPQ 100, 102
+                           (Bd. Pat. App. &amp; Inter. 1981) (“it appears to us that the commentator [of 35
+                           U.S.C.A.] and the [congressional] committee viewed <b><a href="mpep-9015-appx-l.html#d0e302450">section 103</a></b> as
+                           including all of the various bars to a patent as set forth in <b><a href="mpep-9015-appx-l.html#d0e302383">section 102</a></b>.”).
+                           See also <i>In re Wertheim,</i> 646 F.2d 527, 532, 209 USPQ 554, 560
+                           (CCPA 1981) (“Commensurate with the Senate Report and Mr. Federico's commentary, we
+                           have held that the term ‘prior art’ refers ‘to at least the statutory prior art
+                           material named in <b><a href="mpep-9015-appx-l.html#d0e302383">§
+                                 102</a></b>.’”); and <i>In re Hoeksema,</i> 399 F.2d 269,
+                           273, 158 USPQ 596, 600 (CCPA 1968) (“[w]hile <b><a href="mpep-9015-appx-l.html#d0e302383">35&nbsp;U.S.C. 102</a></b> is not directly
+                           involved in the issue on review, the conditions for patentability, novelty and loss
+                           of right to patent, there stated, may have relevance as to the disclosure which must
+                           be found in the prior art to find obviousness of an invention under <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">section
+                                 103</a></b>.”). 
+                        </p>
+                        <p id="d0e208829">Furthermore, admitted prior art can be relied upon for both
+                           anticipation and obviousness determinations, regardless of whether the admitted prior
+                           art would otherwise qualify as prior art under the statutory categories of
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">35 U.S.C.
+                                 102</a></b>. <i>Riverwood Int’l Corp. v. R.A. Jones &amp;
+                              Co.,</i> 324 F.3d 1346, 1354, 66 USPQ2d 1331, 1337 (Fed. Cir. 2003);
+                           <i>Constant v. Advanced Micro-Devices Inc.,</i> 848 F.2d 1560, 1570, 7
+                           USPQ2d 1057, 1063 (Fed. Cir. 1988). See <b><a href="s2129.html#d0e202844">MPEP § 2129</a></b> for discussion of
+                           admissions as prior art.
+                        </p>
+                        <p id="d0e208846">An obviousness rejection is ordinarily based on a disclosure that
+                           qualifies as prior art under <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">35 U.S.C. 102</a></b> or
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                 U.S.C. 102</a></b>. If it is established that a disclosure does not
+                           qualify as prior art under an appropriate section of <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">35 U.S.C.
+                                 102</a></b>, then the disclosure is also not prior art that can be used
+                           in an obviousness rejection. For instance, for a claimed invention subject to
+                           <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">35
+                                 U.S.C. 102</a></b>, a <b><a href="mpep-9015-appx-l.html#al_d1d85b_11e72_315">35 U.S.C. 102(a)(2)</a></b> reference
+                           used in an anticipation rejection but overcome by submitting a declaration under
+                           <b><a href="mpep-9020-appx-r.html#d0e323473">37 CFR
+                                 1.130(a)</a></b> cannot be used in an obviousness rejection. Likewise,
+                           for a claimed invention subject to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C. 102</a></b>, a
+                           <b><a href="mpep-9015-appx-l.html#d0e302391">pre-AIA 35
+                                 U.S.C. 102(a)</a></b> reference used in an anticipation rejection but
+                           overcome by submitting a declaration under <b><a href="mpep-9020-appx-r.html#aia_d0e323504">37 CFR 1.131</a></b> cannot be used in an
+                           obviousness rejection.
+                        </p>
+                        <p id="d0e208858">For an overview of what constitutes prior art under
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">35&nbsp;U.S.C.
+                                 102,</a></b> see <b><a href="s901.html#d0e110011">MPEP § 901</a></b> - <b><a href="s901.html#d0e113539">§ 901.06(d)</a></b>,
+                           <b><a href="s2121.html#d0e201731">§&nbsp;2121</a></b> - <b><a href="s2129.html#d0e202844">§ 2129</a></b> and <b><a href="s2151.html#ch2100_d2002f_22873_3d8">§
+                                 2151</a></b> - <b><a href="s2155.html#ch2100_d20034_16784_56">§ 2155</a></b>.
+                        </p><b id="">II.</b><b id=""> SUBSTANTIVE CONTENT OF THE PRIOR ART</b><p id="d0e208880">See <b><a href="s2121.html#d0e201731">MPEP § 2121</a></b> - <b><a href="s2129.html#d0e202844">§ 2129</a></b> for case law relating to the
+                           substantive content of the prior art (e.g., availability of inoperative devices,
+                           extent to which prior art must be enabling, broad disclosure rather than preferred
+                           embodiments, admissions, etc.).
+                        </p><b id="">III.</b><b id=""> CONTENT OF THE PRIOR ART IS DETERMINED AT THE RELEVANT TIME TO AVOID
+                           HINDSIGHT</b><p id="d0e208893">The purpose of the <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C. 103(a)</a></b>
+                           requirement “at the time the invention was made” is to avoid impermissible hindsight.
+                           Likewise, the <b><a href="mpep-9015-appx-l.html#al_d1fbe1_19797_b0">AIA 35 U.S.C. 103</a></b> requirement
+                           “before the effective filing date of the claimed invention” serves the same purpose.
+                           See <b><a href="s2145.html#d0e212553">MPEP §
+                                 2145</a></b>, subsection X.A. for a discussion of rebutting
+                           applicants’ arguments that a rejection is based on hindsight.
+                        </p>
+                        <p id="d0e208899">In the pre-AIA context, the Federal Circuit stated, “[i]t is
+                           difficult but necessary that the decisionmaker forget what he or she has been taught
+                           . . . about the claimed invention and cast the mind back to the time the invention
+                           was made (often as here many years), to occupy the mind of one skilled in the art.
+                           ...” <i>W.L. Gore &amp; Associates, Inc. v. Garlock, Inc.,</i> 721 F.2d
+                           1540, 1553, 220 USPQ 303, 313 (Fed. Cir. 1983), <i>cert. denied,</i> 469
+                           U.S. 851 (1984). Although the AIA has changed the relevant time focus to “before the
+                           effective filing date of the claimed invention,” the observation expressed by the
+                           Federal Circuit otherwise continues to apply. 
+                        </p><b id="">IV.</b><b id=""> PRE-AIA 35 U.S.C. 103(c) COMMON OWNERSHIP— REQUIRED FOR THE CONDITIONS OF
+                           PRE-AIA 35 U.S.C. 103(c) </b><p id="d0e208918">An applicant subject to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C. 102</a></b> who wants
+                           to rely on <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA
+                                 35 U.S.C. 103(c)</a></b> to overcome an obviousness rejection has the
+                           burden of establishing that subject matter which only qualifies as prior art under
+                           subsection <b><a href="mpep-9015-appx-l.html#d0e302407">(e)</a></b>, <b><a href="mpep-9015-appx-l.html#d0e302420">(f)</a></b> or <b><a href="mpep-9015-appx-l.html#d0e302424">(g)</a></b> of
+                           <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                 U.S.C. 102</a></b> used in a rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C.
+                                 103(a)</a></b> and the claimed invention were, at the time the
+                           invention was made, owned by the same person or subject to an obligation of
+                           assignment to the same person. Likewise, an applicant who wants to rely on the joint
+                           research provisions of <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C. 103(c)</a></b> (for
+                           applications pending on or after December 10, 2004) has the burden of establishing
+                           that:
+                        </p>
+                        <ul style="list-style-type: none;">
+                           <li id="d0e208937" class="nobull">(A) the claimed invention was made by or on behalf of parties to a
+                              joint research agreement that was in effect on or before the date the claimed
+                              invention was made;
+                           </li>
+                           <li id="d0e208941" class="nobull">(B) the claimed invention was made as a result of activities
+                              undertaken within the scope of the joint research agreement; and
+                           </li>
+                           <li id="d0e208945" class="nobull">(C) the application for patent for the claimed invention discloses
+                              or is amended to disclose the names of the parties to the joint research
+                              agreement. 
+                           </li>
+                        </ul>
+                        <p id="d0e208949">These prior art disqualifications under <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C
+                                 103(c)</a></b> are only applicable for subject matter which only
+                           qualifies as prior art under subsection <b><a href="mpep-9015-appx-l.html#d0e302407">(e)</a></b>, <b><a href="mpep-9015-appx-l.html#d0e302420">(f)</a></b> or
+                           <b><a href="mpep-9015-appx-l.html#d0e302424">(g)</a></b> of <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C. 102</a></b> and is used
+                           in a rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C. 103(a)</a></b>.
+                        </p>
+                        <p id="d0e208958">Note that for applications filed prior to November 29, 1999, and
+                           <span class="Underline">granted as patents prior to December 10, 2004</span>,
+                           <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35
+                                 U.S.C. 103(c)</a></b> is limited on its face to subject matter
+                           developed by another person which qualifies as prior art only under subsection
+                           <b><a href="mpep-9015-appx-l.html#d0e302420">(f)</a></b> or <b><a href="mpep-9015-appx-l.html#d0e302424">(g)</a></b> of <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C.
+                                 102</a></b>. See <b><a href="s2146.html#ch2100_d2c184_126fa_f3">MPEP § 2146.01</a></b>. See also <i>In
+                              re Bartfeld,</i> 925 F.2d 1450, 1453-54, 17&nbsp;USPQ2d 1885, 1888 (Fed. Cir.
+                           1991) (Applicant attempted to overcome a <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C.
+                                 102(e)</a></b>/<b><a href="mpep-9015-appx-l.html#d0e302450">103</a></b> rejection with a terminal
+                           disclaimer by alleging that the public policy intent of <b><a href="mpep-9015-appx-l.html#d0e302450">pre-AIA 35 U.S.C
+                                 103(c)</a></b> was to prohibit the use of “secret” prior art in
+                           obviousness determinations. The court rejected this argument, holding “We may not
+                           disregard the unambiguous exclusion of <b><a href="mpep-9015-appx-l.html#d0e302407">§&nbsp;102(e)</a></b> from the statute’s
+                           purview.”).
+                        </p>
+                        <p id="d0e208979">See <b><a href="s2146.html#ch2100_d2c184_12765_27">MPEP § 2146.02</a></b> for the requirements
+                           which must be met to establish common ownership or a joint research agreement.
+                        </p>
+                        <div class="Section">
+                           <h1 class="page-title" id="d0e208985">2141.01(a)  Analogous and Nonanalogous Art  [R-01.2024]</h1>
+                           <p id="ch2100_d223b3_230c3_1a9"><i>[Editor Note: This MPEP section is applicable regardless of whether an
+                                 application is examined under the AIA or under pre-AIA law. For applications
+                                 subject to the first inventor to file (FITF) provisions of the AIA, the relevant
+                                 time is "before the effective filing date of the claimed invention". For
+                                 applications subject to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C. 102</a></b>, the
+                                 relevant time is "at the time of the invention". See <b><a href="s2150.html#ch2100_d2002f_22805_16e">MPEP §
+                                       2150</a></b> et seq. Many of the court decisions discussed in
+                                 this section involved applications or patents subject to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35 U.S.C.
+                                       102</a></b>. These court decisions may be applicable to applications
+                                 and patents subject to <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">AIA 35 U.S.C. 102</a></b> but the
+                                 relevant time is before the effective filing date of the claimed invention and not
+                                 at the time of the invention.]</i></p><b id="">I.</b><b id=""> TO RELY ON A REFERENCE UNDER 35 U.S.C. 103, IT MUST BE ANALOGOUS ART TO THE
+                              CLAIMED INVENTION</b><p id="d0e208993">In order for a reference to be proper for use in an obviousness
+                              rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b> , the reference must be analogous art to the
+                              claimed invention. <i>In re Bigio,</i> 381 F.3d 1320, 1325, 72 USPQ2d
+                              1209, 1212 (Fed. Cir. 2004). A reference is analogous art to the claimed invention
+                              if: (1) the reference is from the same field of endeavor as the claimed invention
+                              (even if it addresses a different problem); or (2) the reference is reasonably
+                              pertinent to the problem faced by the inventor (even if it is not in the same
+                              field of endeavor as the claimed invention). Note that “same field of endeavor”
+                              and “reasonably pertinent” are two separate tests for establishing analogous art;
+                              it is not necessary for a reference to fulfill both tests in order to qualify as
+                              analogous art. See <i>Bigio,</i> 381 F.3d at 1325, 72 USPQ2d at 1212.
+                              The examiner must determine whether a reference is analogous art to the claimed
+                              invention when analyzing the obviousness of the subject matter under examination.
+                              When more than one prior art reference is used as the basis of an obviousness
+                              rejection, it is not required that the references be analogous art to each other.
+                              See <i>Sanofi-Aventis Deutschland GMbH v. Mylan Pharms. Inc.,</i> 66
+                              F.4th 1373, 1380, 2023 USPQ2d 552 (Fed. Cir. 2023) and <i>Corephotonics,
+                                 Ltd. v. Apple Inc.,</i> 84 F.4th 990, 1007, 2023 USPQ2d 1202 (Fed. Cir.
+                              2023). If a reference is not analogous art to the claimed invention, it may not be
+                              used in an obviousness rejection under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b>. However, there
+                              is no analogous art requirement for a reference being applied in an anticipation
+                              rejection under <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">35 U.S.C. 102</a></b>. <i>In re
+                                 Schreiber,</i> 128 F.3d 1473, 1478, 44 USPQ2d 1429, 1432 (Fed. Cir.
+                              1997).
+                           </p>
+                           <p id="ch2100_p_35bcf_14981_14d">When determining whether the “relevant field of
+                              endeavor” test is met, the examiner should consider “explanations of the
+                              invention’s subject matter in the patent application, including the embodiments,
+                              function, and structure of the claimed invention.” <i>Airbus S.A.S. v.
+                                 Firepass Corp.,</i> 941 F.3d 1374, 1380, 2019 USPQ2d 430083 (Fed. Cir.
+                              2019) (quoting <i>Bigio,</i> 381 F.3d at 1325, 72 USPQ2d at 1212).
+                              When determining whether a prior art reference meets the “same field of endeavor”
+                              test for the analogous art, the primary focus is on what the reference discloses.
+                              <i>Airbus,</i> 41 F.3d at 1380. The examiner must consider the
+                              disclosure of each reference “in view of the ‘the reality of the circumstances.’”
+                              <i>Airbus,</i> 41 F.3d at 1380 (quoting <i>Bigio,</i>
+                              381 F.3d at 1326, 72 USPQ2d at 1212). These circumstances are to be weighed “from
+                              the vantage point of the common sense likely to be exerted by one of ordinary
+                              skill in the art in assessing the scope of the endeavor.”
+                              <i>Airbus,</i> 41 F.3d at 1380. See also <i>Donner
+                                 Technology, LLC v. Pro Stage Gear, LLC,</i> 979 F.3d 1353, 2020 USPQ2d
+                              11335 (Fed. Cir. 2020); <i>Sanofi-Aventis,</i> 66 F.4th at 1378; and
+                              <i>Netflix, Inc. v. DivX, LLC,</i> 80 F.4th 1352, 1358-59, 2023
+                              USPQ2d 1057 (Fed. Cir. 2023) (“The field of endeavor is ‘not limited to the
+                              specific point of novelty, the narrowest possible conception of the field, or the
+                              particular focus within a given field.’”) (quoting <i>Unwired Planet, LLC v.
+                                 Google Inc.,</i> 841 F.3d 995, 1001, 120 USPQ2d 1593, 1597 (Fed. Cir.
+                              2016)).
+                           </p>
+                           <p id="ch2100_d1b074_1deb0">As for the “reasonably pertinent” test, the examiner
+                              should consider the problem faced by the inventor, as reflected - either
+                              explicitly or implicitly - in the specification. In order for a reference to be
+                              "reasonably pertinent" to the problem, it must "logically [] have commended itself
+                              to an inventor's attention in considering his problem." <i>In re ICON Health
+                                 and Fitness, Inc.,</i> 496 F.3d 1374, 1379-80 (Fed. Cir. 2007) (quoting
+                              <i>In re Clay,</i> 966 F.2d 656,658, 23 USPQ2d 1058, 1061 (Fed.
+                              Cir. 1992)). See also <i>In re Klein,</i> 647 F.3d 1343, 1348, 98
+                              USPQ2d 1991, 1993 (Fed. Cir. 2011) An inventor is not expected to have been aware
+                              of all prior art outside of the field of endeavor. <i>Airbus,</i> 41
+                              F.3d at 1380-82. A reference outside of the field of endeavor is reasonably
+                              pertinent if a person of ordinary skill would have consulted it and applied its
+                              teachings when faced with the problem that the inventor was trying to solve.
+                              <i>Airbus,</i> 41 F.3d at 1380-82. In order to support a
+                              determination that a reference is reasonably pertinent, it may be appropriate to
+                              include a statement of the examiner's understanding of the problem. The question
+                              of whether a reference is reasonably pertinent often turns on how the problem to
+                              be solved is perceived. If the problem to be solved is viewed in a narrow or
+                              constrained way, and such a view is not consistent with the specification, the
+                              scope of available prior art may be inappropriately limited. It may be necessary
+                              for the examiner to explain why an inventor seeking to solve the identified
+                              problem would have looked to the reference in an attempt to find a solution to the
+                              problem, i.e., factual reasons why the prior art is pertinent to the identified
+                              problem. See <i>Donner Tech., LLC v. Pro Stage Gear, LLC,</i> 979 F.3d
+                              1353, 1359, 2020 USPQ2d 11335 (Fed. Cir. 2020) (“Thus, when addressing whether a
+                              reference is analogous art with respect to the claimed invention under a
+                              reasonable-pertinence theory, the problems to which both relate must be identified
+                              and compared.”). 
+                           </p>
+                           <p id="ch2100_p_35bcf_14bbc_f2">The Supreme Court’s decision in <i>KSR Int'l
+                                 Co. v. Teleflex Inc.,</i> 550 U.S. 398, 82 USPQ2d 1385 (2007), did not
+                              change the test for analogous art as stated in <i>Bigio.</i> Under
+                              <i>Bigio,</i> a reference need not be from the same field of
+                              endeavor as the claimed invention in order to be analogous art.
+                              <i>Bigio,</i> 381 F.3d at 1325, 72 USPQ2d at 1212. This is
+                              consistent with the Supreme Court's instruction in <i>KSR</i> that
+                              "[w]hen a work is available in one field of endeavor, design incentives and other
+                              market forces can prompt variations of it, either in the same field or a different
+                              one." <i>KSR,</i> 550 U.S. at 417, 82 USPQ2d at 1396. The Federal
+                              Circuit reads <i>KSR</i> as “direct[ing] us to construe the scope of
+                              analogous art broadly” because “<i>familiar items may have obvious uses
+                                 beyond their primary purposes,</i> and a person of ordinary skill often
+                              will be able to fit the teachings of multiple patents together like pieces of a
+                              puzzle.” <i>Wyers v. Master Lock Co.,</i> 616 F.3d 1231, 1238, 95
+                              USPQ2d 1525, 1530 (Fed. Cir. 2010) (quoting <i>KSR,</i> 550 U.S. at
+                              402, 127 S. Ct. at 1727).
+                           </p>
+                           <p id="ch2100_d1b074_1df7c">Any argument by the applicant that the examiner has
+                              misconstrued the problem to be solved, and as a result has improperly relied on
+                              nonanalogous art, should be fully considered in light of the specification. In
+                              evaluating the applicant's argument, the examiner should look to the teachings of
+                              the specification and the inferences that would reasonably have been drawn from
+                              the specification by a person of ordinary skill in the art as a guide to
+                              understanding the problem to be solved. A prior art reference not in the same
+                              field of endeavor as the claimed invention must be reasonably pertinent to the
+                              problem to be solved in order to qualify as analogous art and be applied in an
+                              obviousness rejection.
+                           </p><b id="">II.</b><b id=""> CONSIDER SIMILARITIES AND DIFFERENCES IN STRUCTURE AND FUNCTION </b><p id="d0e209013">While Patent Office classification of references and the
+                              cross-references in the official search notes of the class definitions are some
+                              evidence of “nonanalogy” or “analogy” respectively, the court has found “the
+                              similarities and differences in structure and function of the inventions disclosed
+                              in the references to carry far greater weight.” <i>In re Ellis,</i>
+                              476 F.2d 1370, 1372, 177 USPQ 526, 527 (CCPA 1973) (The structural similarities
+                              and functional overlap between the structural gratings shown by one reference and
+                              the shoe scrapers of the type shown by another reference were readily apparent,
+                              and therefore the arts to which the reference patents belonged were reasonably
+                              pertinent to the art with which appellant’s invention dealt (pedestrian floor
+                              gratings).).
+                           </p><b id="">III.</b><b id=""> ANALOGY IN THE CHEMICAL ARTS</b><p id="d0e209024">Examples of analogous art in the chemical arts include:
+                              <i>Ex parte Bland,</i> 3 USPQ2d 1103 (Bd. Pat App. &amp; Inter.
+                              1986) (Claims were drawn to a particulate composition useful as a preservative for
+                              an animal foodstuff (or a method of inhibiting fungus growth in an animal
+                              foodstuff therewith) comprising&nbsp;verxite having absorbed thereon propionic acid.
+                              All references were concerned with absorbing biologically active materials on
+                              carriers, and therefore the teachings in each of the various references would&nbsp;have
+                              been pertinent to the problems in the other references and the invention at
+                              hand.); <i>Stratoflex, Inc. v. Aeroquip Corp.,</i> 713 F.2d 1530, 218
+                              USPQ 871 (Fed. Cir. 1983) (Problem confronting inventor was preventing
+                              electrostatic buildup in PTFE tubing caused by hydrocarbon fuel flow while
+                              precluding leakage of fuel. Two prior art references relied upon were in the
+                              rubber hose art, both referencing the problem of electrostatic buildup caused by
+                              fuel flow. The court found that because PTFE and rubber are used by the same hose
+                              manufacturers and experience the same and similar problems, a solution found for a
+                              problem experienced with either PTFE or rubber hosing would be looked to when
+                              facing a problem with the other.); <i>In re Mlot-Fijalkowski,</i> 676
+                              F.2d 666, 213 USPQ 713 (CCPA 1982) (Problem faced by inventor was enhancement and
+                              immobilization of dye penetrant indications. References which taught the use of
+                              dyes and finely divided developer materials to produce colored images preferably
+                              in, but not limited to, the duplicating paper art were properly relied upon
+                              because the court found that inventor's problem was one of dye chemistry, and a
+                              search for its solution would include the dye arts in general.).
+                           </p><b id="">IV.</b><b id=""> ANALOGY IN THE MECHANICAL ARTS</b><p id="d0e209040">Examples of analogous art in the mechanical arts include:
+                              <i>Stevenson v. Int'l Trade Comm.,</i> 612 F.2d 546, 550, 204 USPQ
+                              276, 280 (CCPA 1979) (“In a simple mechanical invention a broad spectrum of prior
+                              art must be explored and it is reasonable to permit inquiry into other areas where
+                              one of ordinary skill in the art would be aware that similar problems exist.”).
+                              See also <i>In re Bigio,</i> 381&nbsp;F.3d 1320, 1325-26, 72 USPQ2d 1209,
+                              1211-12 (Fed. Cir. 2004). The patent application claimed a "hair brush" having a
+                              specific bristle configuration. The Board affirmed the examiner’s rejection of the
+                              claims as being obvious in view of prior art patents disclosing toothbrushes.
+                              <i>Id.</i> at 1323, 72&nbsp;USPQ2d at 1210. The appellant disputed that
+                              the patent references constituted analogous art. On appeal, the court upheld the
+                              Board’s interpretation of the claim term “hair brush” to encompass any brush that
+                              may be used for any bodily hair, including facial hair. <i>Id.</i> at
+                              1323-24, 72 USPQ2d at 1211. With this claim interpretation, the court applied the
+                              “field of endeavor test” for analogous art and determined that the references were
+                              within the field of the inventor’s endeavor and hence were analogous art because
+                              toothbrushes are structurally similar to small brushes for hair, and a toothbrush
+                              could be used to brush facial hair. <i>Id.</i> at 1326, 72 USPQ2d at
+                              1212.
+                           </p>
+                           <p id="d0e209054">Also see <i>In re Deminski,</i> 796 F.2d 436, 230
+                              USPQ 313 (Fed. Cir. 1986) (Appellent's claims related to double-acting high
+                              pressure gas transmission line compressors in which the valves could be removed
+                              easily for replacement. The Board relied upon references which taught either a
+                              double-acting piston pump or a double-acting piston compressor. The court agreed
+                              that since the cited pumps and compressors have essentially the same function and
+                              structure, the field of endeavor includes both types of double-action piston
+                              devices for moving fluids.); <i>Pentec, Inc. v. Graphic Controls
+                                 Corp.,</i> 776 F.2d 309, 227 USPQ 766 (Fed. Cir. 1985) (Claims at issue
+                              were directed to an instrument marker pen body, the improvement comprising a pen
+                              arm holding means having an integrally molded hinged member for folding over
+                              against the pen body. Although the patent owners argued the hinge and fastener art
+                              was nonanalogous, the court held that the problem confronting the inventor was the
+                              need for a simple holding means to enable frequent, secure attachment and easy
+                              removal of a marker pen to and from a pen arm, and one skilled in the pen art
+                              trying to solve that problem would have looked to the fastener and hinge art.);
+                              and <i>Ex parte Goodyear Tire &amp; Rubber Co.,</i> 230 USPQ 357 (Bd.
+                              Pat. App. &amp; Inter. 1985) (A reference in the clutch art was held reasonably
+                              pertinent to the friction problem faced by the inventor, whose claims were
+                              directed to a braking material, because brakes and clutches utilize interfacing
+                              materials to accomplish their respective purposes.).
+                           </p><b id="">V.</b><b id=""> ANALOGY IN THE ELECTRICAL ARTS</b><p id="d0e209070">See, for example, <i>Medtronic, Inc. v. Cardiac
+                                 Pacemakers,</i> 721 F.2d 1563, 220 USPQ 97 (Fed. Cir. 1983) (Patent
+                              claims were drawn to a cardiac pacemaker which comprised, among other components,
+                              a runaway inhibitor means for preventing a pacemaker malfunction from causing
+                              pulses to be applied at too high a frequency. Two references disclosed circuits
+                              used in high power, high frequency devices which inhibited the runaway of pulses
+                              from a pulse source. The court held that one of ordinary skill in the pacemaker
+                              designer art faced with a rate-limiting problem would look to the solutions of
+                              others faced with rate limiting problems, and therefore the references were in an
+                              analogous art.).
+                           </p><b id="">VI.</b><b id=""> EXAMPLES OF ANALOGY IN THE DESIGN ARTS</b><p id="d0e209082">See <b><a href="s1504.html#d0e154792">MPEP § 1504.03</a></b> for a discussion
+                              of the relevant case law setting forth the general requirements for analogous art
+                              in design applications.
+                           </p>
+                        </div>
+                     </div>
+                     <div class="Section">
+                        <h1 class="page-title" id="d0e209106">2141.02  Differences Between Prior Art and Claimed Invention  [R-01.2024]</h1>
+                        <p id="ch2100_d223b3_23700_3ac"><i>[Editor Note: This MPEP section is applicable regardless of whether an
+                              application is examined under the AIA or under pre-AIA law. For applications subject
+                              to the first inventor to file (FITF) provisions of the AIA, the relevant time is
+                              "before the effective filing date of the claimed invention". For applications subject
+                              to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>, the relevant time is "at the time of the
+                              invention". See <b><a href="s2150.html#ch2100_d2002f_22805_16e">MPEP § 2150</a></b> et seq. Many of the
+                              court decisions discussed in this section involved applications or patents subject to
+                              <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>. These court decisions may be applicable to
+                              applications and patents subject to <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">AIA 35 U.S.C. 102</a></b> but the
+                              relevant time is before the effective filing date of the claimed invention and not at
+                              the time of the invention.]</i></p>
+                        <p id="d0e209114">Ascertaining the differences between the prior art and the claims at
+                           issue requires interpreting the claim language, and considering both the invention and
+                           the prior art references as a whole. See <b><a href="s2111.html#d0e200352">MPEP § 2111</a></b> - <b><a href="s2116.html#d0e201660">§&nbsp;2116.01</a></b> for case
+                           law pertaining to claim interpretation. See also <b><a href="s2143.html#d0e210501">MPEP § 2143.03</a></b> for examples of types of
+                           claim language that may raise a question as to its limiting effect.
+                        </p><b id="">I.</b><b id=""> THE CLAIMED INVENTION AS A WHOLE MUST BE CONSIDERED</b><p id="d0e209127">In determining the differences between the prior art and the claims,
+                           the question under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. 103</a></b> is not whether the differences
+                           <span class="Underline">themselves</span> would have been obvious, but whether the claimed
+                           invention <span class="Underline">as a whole</span> would have been obvious.
+                           <i>Stratoflex, Inc. v. Aeroquip Corp.,</i> 713 F.2d 1530, 218 USPQ 871
+                           (Fed. Cir. 1983); <i>Schenck v. Nortron Corp.,</i> 713 F.2d 782, 218 USPQ
+                           698 (Fed. Cir. 1983) (Claims were directed to a vibratory testing machine (a
+                           hard-bearing wheel balancer) comprising a holding structure, a base structure, and a
+                           supporting means which form “a single integral and gaplessly continuous piece.”
+                           <i>Nortron</i> argued the invention is just making integral what had
+                           been made in four bolted pieces, improperly limiting the focus to a structural
+                           difference from the prior art and failing to consider the invention as a whole. The
+                           prior art perceived a need for mechanisms to dampen resonance, whereas the inventor
+                           eliminated the need for dampening via the one-piece gapless support structure.
+                           “Because that insight was contrary to the understandings and expectations of the art,
+                           the structure effectuating it would not have been obvious to those skilled in the
+                           art.” 713 F.2d at 785, 218 USPQ at 700 (citations omitted).).
+                        </p>
+                        <p id="d0e209148">See also <i>In re Hirao,</i> 535 F.2d 67, 190 USPQ 15
+                           (CCPA 1976) (Claims were directed to a three step process for preparing sweetened
+                           foods and drinks. The first two steps were directed to a process of producing high
+                           purity maltose (the sweetener), and the third was directed to adding the maltose to
+                           foods and drinks. The parties agreed that the first two steps were nonobvious but
+                           formed a known product and the third step was obvious. The Solicitor argued the
+                           preamble was directed to a process for preparing foods and drinks sweetened mildly
+                           and thus the specific method of making the high purity maltose (the first two steps
+                           in the claimed process) should not be given weight, analogizing with
+                           product-by-process claims. The court disagreed and held “due to the admitted
+                           unobviousness of the first two steps of the claimed combination of steps, the subject
+                           matter <span class="Underline">as a whole</span> would not have been obvious to one of
+                           ordinary skill in the art at the time the invention was made.” 535 F.2d at 69, 190
+                           USPQ at 17 (emphasis in original). The preamble only recited the purpose of the
+                           process and did not limit the body of the claim. Therefore, the claimed process was a
+                           three-step process, not the product formed by two steps of the process or the third
+                           step of using that product.). 
+                        </p><b id="">II.</b><b id=""> DISTILLING THE INVENTION DOWN TO A “GIST” OR “THRUST” OF AN INVENTION
+                           DISREGARDS “AS A WHOLE” REQUIREMENT</b><p id="d0e209161">Distilling an invention down to the “gist” or “thrust” of an
+                           invention disregards the requirement of analyzing the subject matter “as a whole.”
+                           <i>W.L. Gore &amp; Assoc., Inc. v. Garlock, Inc.,</i> 721 F.2d 1540,
+                           220 USPQ 303 (Fed. Cir. 1983), <i>cert. denied,</i> 469 U.S. 851 (1984)
+                           (restricting consideration of the claims to a 10% per second rate of stretching of
+                           unsintered PTFE and disregarding other limitations resulted in treating claims as
+                           though they read differently than allowed); <i>Bausch &amp; Lomb v.</i><i>Barnes-Hind/Hydrocurve, Inc.,</i> 796 F.2d 443, 447-49, 230 USPQ 416,
+                           419-20 (Fed. Cir. 1986), <i>cert. denied,</i> 484 U.S. 823 (1987)
+                           (District court focused on the “concept of forming ridgeless depressions having
+                           smooth rounded edges using a laser beam to vaporize the material,” but “disregarded
+                           express limitations that the product be an ophthalmic lens formed of a transparent
+                           cross-linked polymer and that the laser marks be surrounded by a smooth surface of
+                           unsublimated polymer.”). See also <i>Jones v. Hardy,</i> 727 F.2d 1524,
+                           1530, 220 USPQ 1021, 1026 (Fed. Cir. 1984) (“treating the advantage as the invention
+                           disregards the statutory requirement that the invention be viewed ‘as a whole’”);
+                           <i>Panduit Corp. v. Dennison Mfg. Co.,</i> 810 F.2d 1561, 1&nbsp;USPQ2d
+                           1593 (Fed. Cir. 1987), <i>cert. denied,</i> 481 U.S. 1052 (1987)
+                           (district court improperly distilled claims down to a one word solution to a
+                           problem).
+                        </p><b id="">III.</b><b id=""> DISCOVERING SOURCE/CAUSE OF A PROBLEM IS PART OF “AS A WHOLE” INQUIRY</b><p id="d0e209192">“[A] patentable invention may lie in the discovery of the source of
+                           a problem even though the remedy may be obvious once the source of the problem is
+                           identified. This is <span class="Underline">part</span> of the ‘subject matter as a whole’
+                           which should always be considered in determining the obviousness of an invention
+                           under <b><a href="mpep-9015-appx-l.html#d0e302450">35 U.S.C. §
+                                 103</a></b>.” <i>In re Sponnoble,</i> 405 F.2d 578, 585,
+                           160 USPQ 237, 243 (CCPA 1969). However, “discovery of the cause of a problem . . does
+                           not always result in a patentable invention. . . . [A] different situation exists
+                           where the solution is obvious from prior art <span class="Underline">which contains the same
+                              solution for a similar problem</span>.” <i>In re Wiseman,</i> 596
+                           F.2d 1019, 1022, 201 USPQ 658, 661 (CCPA 1979) (emphasis in original). 
+                        </p>
+                        <p id="d0e209207">In <i>In re Sponnoble,</i> the claim was directed to a
+                           plural compartment mixing vial wherein a center seal plug was placed between two
+                           compartments for temporarily isolating a liquid-containing compartment from a
+                           solids-containing compartment. The claim differed from the prior art in the selection
+                           of butyl rubber with a silicone coating as the plug material instead of natural
+                           rubber. The prior art recognized that leakage from the liquid to the solids
+                           compartment was a problem, and considered the problem to be a result of moisture
+                           passing <span class="Underline">around</span> the center plug because of microscopic fissures
+                           inherently present in molded or blown glass. The court found the inventor discovered
+                           the cause of moisture transmission was <span class="Underline">through</span> the center
+                           plug, and there was no teaching in the prior art which would suggest the necessity of
+                           selecting applicant's plug material which was more impervious to liquids than the
+                           natural rubber plug of the prior art.
+                        </p>
+                        <p id="d0e209219">In <i>In re Wiseman,</i> 596 F.2d at 1022, 201 USPQ at
+                           661, claims directed to grooved carbon disc brakes wherein the grooves were provided
+                           to vent steam or vapor during a braking action to minimize fading of the brakes were
+                           rejected as obvious over a reference showing carbon disc brakes without grooves in
+                           combination with a reference showing grooves in noncarbon disc brakes for the purpose
+                           of cooling the faces of the braking members and eliminating dust, thereby reducing
+                           fading of the brakes. The court affirmed the rejection, holding that even if the
+                           inventor discovered the cause of a problem, the solution would have been obvious from
+                           the prior art which contained the same solution (inserting grooves in disc brakes)
+                           for a similar problem.
+                        </p><b id="">IV.</b><b id=""> APPLICANTS ALLEGING DISCOVERY OF A SOURCE OF A PROBLEM MUST PROVIDE
+                           SUBSTANTIATING EVIDENCE</b><p id="d0e209229">Applicants who allege the inventor discovered the source of a
+                           problem must provide evidence substantiating the allegation, either by way of
+                           affidavits or declarations, or by way of a clear and persuasive assertion in the
+                           specification. <i>In re Wiseman,</i> 596 F.2d 1019, 201 USPQ 658 (CCPA
+                           1979) (unsubstantiated statement of counsel was insufficient to show appellants
+                           discovered source of the problem); <i>In re Kaslow,</i> 707 F.2d 1366,
+                           217 USPQ 1089 (Fed. Cir. 1983) (Claims were directed to a method for redeeming
+                           merchandising coupons which contain a UPC “5-by-5” bar code wherein, among other
+                           steps, the memory at each supermarket would identify coupons by manufacturer and
+                           transmit the data to a central computer to provide an audit, thereby eliminating the
+                           need for clearinghouses and preventing retailer fraud. In challenging the propriety
+                           of an obviousness rejection, appellant argued he discovered the source of a problem
+                           (retailer fraud and manual clearinghouse operations) and its solution. The court
+                           found appellant’s specification did not support the argument that he discovered the
+                           source of the problem with respect to retailer fraud, and that the claimed invention
+                           failed to solve the problem of manual clearinghouse operations.).
+                        </p><b id="">V.</b><b id=""> DISCLOSED INHERENT PROPERTIES ARE PART OF “AS A WHOLE” INQUIRY</b><p id="d0e209242">“In determining whether the invention as a whole would have been
+                           obvious under <b><a href="mpep-9015-appx-l.html#d0e302450">35
+                                 U.S.C. 103</a></b>, we must first delineate the invention as a whole.
+                           In delineating the invention as a whole, we look not only to the subject matter which
+                           is literally recited in the claim in question... but also to those properties of the
+                           subject matter which are inherent in the subject matter <i>and</i> are
+                           disclosed in the specification. . . Just as we look to a chemical and its properties
+                           when we examine the obviousness of a composition of matter claim, it is this
+                           invention <i>as a whole,</i> and not some part of it, which must be
+                           obvious under <b><a href="mpep-9015-appx-l.html#d0e302450">35
+                                 U.S.C. 103</a></b>.” <i>In re Antonie,</i> 559 F.2d 618,
+                           620, 195 USPQ 6, 8 (CCPA 1977) (emphasis in original) (citations omitted) (The
+                           claimed wastewater treatment device had a tank volume to contactor area of 0.12
+                           gal./sq. ft. The court found the invention as a whole was the ratio of 0.12 and its
+                           inherent property that the claimed devices maximized treatment capacity regardless of
+                           other variables in the devices. The prior art did not recognize that treatment
+                           capacity was a function of the tank volume to contactor ratio, and therefore the
+                           parameter optimized was not recognized in the art to be a result-effective
+                           variable.). Note, however, that after <i>KSR,</i> the presence of a known
+                           result-effective variable would be one, but not necessarily the only, motivation for
+                           a person of ordinary skill in the art to experiment to reach another workable product
+                           or process. See <b><a href="s2144.html#d0e211255">MPEP §
+                                 2144.05</a></b>, subsection II.B. See also <i>In re
+                              Papesch,</i> 315 F.2d 381, 391, 137 USPQ 43, 51 (CCPA 1963) (“From the
+                           standpoint of patent law, a compound and all its properties are inseparable.”).
+                        </p>
+                        <p id="d0e209263">Obviousness cannot be predicated on what is not known at the
+                           relevant time, even if the inherency of a certain feature is later established. See
+                           <i>In re Rijckaert,</i> 9 F.3d 1531, 28 USPQ2d 1955 (Fed. Cir. 1993).
+                           See <b><a href="s2112.html#d0e201036">MPEP §
+                                 2112</a></b> for the requirements of rejections based on
+                           inherency.
+                        </p><b id="">VI.</b><b id=""> PRIOR ART MUST BE CONSIDERED IN ITS ENTIRETY, INCLUDING DISCLOSURES THAT TEACH
+                           AWAY FROM THE CLAIMS</b><p id="d0e209276">A prior art reference must be considered in its entirety, i.e., as a
+                           <span class="Underline">whole</span>, including portions that would lead away from the
+                           claimed invention. <i>W.L. Gore &amp; Assoc., Inc. v. Garlock, Inc.,</i>
+                           721 F.2d 1540, 220 USPQ 303 (Fed. Cir. 1983), <i>cert. denied,</i> 469
+                           U.S. 851 (1984) (Claims were directed to a process of producing a porous article by
+                           expanding shaped, unsintered, highly crystalline poly(tetrafluoroethylene) (PTFE) by
+                           stretching said PTFE at a 10% per second rate to more than five times the original
+                           length. The prior art teachings with regard to unsintered PTFE indicated the material
+                           does not respond to conventional plastics processing, and the material should be
+                           stretched slowly. A reference teaching rapid stretching of conventional plastic
+                           polypropylene with reduced crystallinity combined with a reference teaching
+                           stretching unsintered PTFE would not suggest rapid stretching of highly crystalline
+                           PTFE, in light of the disclosures in the art that teach away from the invention,
+                           i.e., that the conventional polypropylene should have reduced crystallinity before
+                           stretching, and that PTFE should be stretched slowly). <i>Allied Erecting v.
+                              Genesis Attachments,</i> 825 F.3d 1373, 1381, 119 USPQ2d 1132, 1138 (Fed.
+                           Cir. 2016) (“Although modification of the movable blades may impede the quick change
+                           functionality disclosed by Caterpillar, ‘[a] given course of action often has
+                           simultaneous advantages and disadvantages, and this does not necessarily obviate
+                           motivation to combine.’” (quoting <i>Medichem, S.A. v. Rolabo, S.L.,</i>
+                           437 F.3d 1157, 1165, 77 USPQ2d 1865, 1870 (Fed Cir. 2006) (citation omitted))).
+                        </p>
+                        <p id="d0e209288">However, “the prior art’s mere disclosure of more than one
+                           alternative does not constitute a teaching away from any of these alternatives
+                           because such disclosure does not criticize, discredit, or otherwise discourage the
+                           solution claimed….” <i>In re Fulton,</i> 391&nbsp;F.3d 1195, 1201, 73 USPQ2d
+                           1141, 1146 (Fed. Cir. 2004). See also <b><a href="s2123.html#d0e202024">MPEP § 2123</a></b>.
+                        </p>
+                     </div>
+                     <div class="Section">
+                        <h1 class="page-title" id="d0e209300">2141.03  Level of Ordinary Skill in the Art [R-01.2024]</h1>
+                        <p id="ch2100_d223b3_23105_36d"><i>[Editor Note: This MPEP section is applicable regardless of whether an
+                              application is examined under the AIA or under pre-AIA law. For applications subject
+                              to the first inventor to file (FITF) provisions of the AIA, the relevant time is
+                              "before the effective filing date of the claimed invention". For applications subject
+                              to <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>, the relevant time is "at the time of the
+                              invention". See <b><a href="s2150.html#ch2100_d2002f_22805_16e">MPEP § 2150</a></b> et seq. Many of the
+                              court decisions discussed in this section involved applications or patents subject to
+                              <b><a href="mpep-9015-appx-l.html#d0e302383">pre-AIA 35
+                                    U.S.C. 102</a></b>. These court decisions may be applicable to
+                              applications and patents subject to <b><a href="mpep-9015-appx-l.html#al_d1fbe1_234ed_52">AIA 35 U.S.C. 102</a></b> but the
+                              relevant time is before the effective filing date of the claimed invention and not at
+                              the time of the invention.]</i></p><b id="">I.</b><b id=""> FACTORS TO CONSIDER IN DETERMINING LEVEL OF ORDINARY SKILL</b><p id="d0e209311">The person of ordinary skill in the art is a hypothetical person who
+                           is presumed to have known the relevant art at the relevant time. Factors that may be
+                           considered in determining the level of ordinary skill in the art may include: (A)
+                           “type of problems encountered in the art;” (B) “prior art solutions to those
+                           problems;” (C) “rapidity with which innovations are made;” (D) “sophistication of the
+                           technology; and” (E) “educational level of active workers in the field. In a given
+                           case, every factor may not be present, and one or more factors may predominate.”
+                           <i>In re GPAC,</i> 57 F.3d 1573, 1579, 35 USPQ2d 1116, 1121 (Fed. Cir.
+                           1995); <i>Custom Accessories, Inc. v. Jeffrey-Allan Indus., Inc.,</i> 807
+                           F.2d 955, 962, 1 USPQ2d 1196, 1201 (Fed. Cir. 1986); <i>Environmental Designs,
+                              Ltd. V. Union Oil Co.,</i> 713 F.2d 693, 696, 218 USPQ 865, 868 (Fed. Cir.
+                           1983). 
+                        </p>
+                        <p id="d0e209326"> “A person of ordinary skill in the art is also a person of ordinary
+                           creativity, not an automaton.” <i>KSR Int'l Co. v. Teleflex Inc.,</i> 550
+                           U.S. 398, 421, 82 USPQ2d 1385, 1397 (2007). “[I]n many cases a person of ordinary
+                           skill will be able to fit the teachings of multiple patents together like pieces of a
+                           puzzle.” <i> Id.</i> at 420, 82 USPQ2d 1397. Office personnel may also
+                           take into account “the inferences and creative steps that a person of ordinary skill
+                           in the art would employ.”<i> Id.</i> at 418, 82 USPQ2d at 1396. 
+                        </p>
+                        <p id="ch2100_p_35bcf_14cf3_29b">The level of disclosure in the specification of the
+                           application under examination or in relevant references may also be informative of
+                           the knowledge and skills of a person of ordinary skill in the art. For example, if
+                           the specification is entirely silent on how a certain step or function is achieved,
+                           that silence may suggest that figuring out how to achieve that step or function is
+                           within the ordinary skill in the art, provided that the specification complies with
+                           <b><a href="mpep-9015-appx-l.html#d0e302824912">35 U.S.C.
+                                 112</a></b>. <i>Uber Techs., Inc. v. X One, Inc.,</i> 957
+                           F.3d 1334, 1339, 2020 USPQ2d 10476 (Fed. Cir. 2020) (“The specification of the '593
+                           patent is entirely silent on how to transmit user locations and maps from a server to
+                           a user's mobile device, suggesting that a person of ordinary skill in the art was
+                           more than capable of selecting between the known methods of accomplishing this. The
+                           '593 patent confirms that its invention, including any necessary plotting, ‘utilizes
+                           existing platforms and infrastructure’ and does not ‘require development of new cell
+                           phone or PDA technology, nor do[es it] require development of new cellular
+                           communication infrastructure.’")
+                        </p>
+                        <p id="d0e209340">The “hypothetical ‘person having ordinary skill in the art’ to which
+                           the claimed subject matter pertains would, of necessity have the capability of
+                           understanding the scientific and engineering principles applicable to the pertinent
+                           art.” <i>Ex parte Hiyamizu,</i> 10&nbsp;USPQ2d 1393, 1394 (Bd. Pat. App. &amp;
+                           Inter. 1988) (The Board disagreed with the examiner’s definition of one of ordinary
+                           skill in the art (a doctorate level engineer or scientist working at least 40 hours
+                           per week in semiconductor research or development), finding that the hypothetical
+                           person is not definable by way of credentials, and that the evidence in the
+                           application did not support the conclusion that such a person would require a
+                           doctorate or equivalent knowledge in science or engineering.). 
+                        </p>
+                        <p id="d0e209346">References which are not prior art may be relied upon to demonstrate
+                           the level of ordinary skill in the art at or around the relevant time. See
+                           <i>In re Merck &amp; Co., Inc.,</i> 800 F.2d 1091, 1098, 231 USPQ 375,
+                           380 (Fed. Cir. 1986) (“Evidence of contemporaneous invention is probative of ‘the
+                           level of knowledge in the art at the time the invention was made.’” (citing
+                           <i>In re Farrenkopf,</i> 713 F.2d 714, 720, 219 USPQ 1, 6 (Fed. Cir.
+                           1983))); <i>Ecolochem, Inc. v. S. California Edison Co.,</i> 227 F.3d
+                           1361, 1379, 56 USPQ2d 1065, 1079 (Fed. Cir. 2000) (“The fact of near-simultaneous
+                           invention, though not determinative of statutory obviousness, is strong evidence of
+                           what constitutes the level of ordinary skill in the art.” (quoting <i>The Int’l
+                              Glass Co. v. United States,</i> 408 F.2d 395, 405, 159 USPQ 434, 442 (Ct.
+                           Cl. 1969))). See also <i>Thomas &amp; Betts Corp. v. Litton Sys.,
+                              Inc.,</i> 720 F.2d 1572, 1580-81, 220 USPQ 1, 7 (Fed. Cir. 1983) (“Thus, the
+                           [unpublished internal materials], though not technically prior art, were, in effect,
+                           properly used as indicators of the level of ordinary skill in the art to which the
+                           invention pertained.”). 
+                        </p>
+                        <p id="ch2100_p_3ab82_1619d_1e6">Moreover, references not available as prior art may
+                           be relevant to establishing “a motivation to combine which is implicit in the
+                           knowledge of one of ordinary skill in the art.” <i>Nat'l Steel Car, Ltd. v.
+                              Can. Pac. Ry., Ltd.,</i> 357 F.3d 1319, 1337-38, 69 USPQ2d 1641, 1656 (Fed.
+                           Cir. 2004) (holding that a drawing made by an engineer that was not prior art can,
+                           nonetheless, “... be used to demonstrate a motivation to combine implicit in the
+                           knowledge of one of ordinary skill in the art.”).
+                        </p><b id="">II.</b><b id=""> SPECIFYING A PARTICULAR LEVEL OF SKILL IS NOT NECESSARY WHERE THE PRIOR ART
+                           ITSELF REFLECTS AN APPROPRIATE LEVEL</b><p id="d0e209365">If the only facts of record pertaining to the level of skill in the
+                           art are found within the prior art of record, the court has held that an invention
+                           may be held to have been obvious without a specific finding of a particular level of
+                           skill where the prior art itself reflects an appropriate level. <i>Chore-Time
+                              Equipment, Inc. v. Cumberland Corp.,</i> 713 F.2d 774, 218 USPQ 673 (Fed.
+                           Cir. 1983). See also <i>Okajima v. Bourdeau,</i> 261 F.3d 1350, 1355, 59
+                           USPQ2d 1795, 1797 (Fed. Cir. 2001).
+                        </p><b id="">III.</b><b id=""> ASCERTAINING LEVEL OF ORDINARY SKILL IS NECESSARY TO MAINTAIN
+                           OBJECTIVITY</b><p id="d0e209381">“The importance of resolving the level of ordinary skill in the art
+                           lies in the necessity of maintaining objectivity in the obviousness inquiry.”
+                           <i>Ryko Mfg. Co. v. Nu-Star, Inc.,</i> 950 F.2d 714, 718, 21 USPQ2d
+                           1053, 1057 (Fed. Cir. 1991). The examiner must ascertain what would have been obvious
+                           as of the relevant time to one of ordinary skill in the art, and not to the inventor,
+                           a judge, a layman, those skilled in remote arts, or to geniuses in the art at hand.
+                           <i>Environmental Designs, Ltd. v. Union Oil Co.,</i> 713 F.2d 693, 218
+                           USPQ 865 (Fed. Cir. 1983), <i>cert. denied,</i> 464 U.S. 1043 (1984).
+                           
+                        </p>
+                     </div>
+                     <p align="right"><a href="#top">[top]</a></p>
+                  </div>
+               </div>
+               <div>
+                  <h1 class="page-title">&nbsp;</h1>
+               </div>  </div>
+            </div>
+         </div>
+      </div>
+      <div class="yui-b">
+         <div id="aside">  <div id="rdms-sub-nav-container" xmlns:bf="http://www.uspto.gov/bf">
+            <ul id="sub-nav">
+               <li xmlns=""><a href="s2101-2102.html">2101-2102-[Reserved]</a></li>
+               <li xmlns=""><a href="s2103.html">2103-Patent Examination Process</a></li>
+               <li xmlns=""><a href="s2104.html">2104-Requirements of 35 U.S.C. 101</a><ul>
+                     <li><a href="s2104.html#ch2100_d2c188_18a96_2d4">2104.01-Barred by Atomic Energy Act</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2105.html">2105-Patent Eligible Subject Matter — Living Subject Matter</a></li>
+               <li xmlns=""><a href="s2106.html">2106-Patent Subject Matter Eligibility</a><ul>
+                     <li><a href="s2106.html#ch2100_d24bfd_163f6_130">2106.01-[Reserved]</a></li>
+                     <li><a href="s2106.html#ch2100_d29a1b_13979_36c">2106.02-[Reserved]</a></li>
+                     <li><a href="s2106.html#ch2100_d29a1b_139b2_397">2106.03-Eligibility Step 1: The Four Categories of Statutory Subject Matter</a></li>
+                     <li><a href="s2106.html#ch2100_d29a1b_139db_e0">2106.04-Eligibility Step 2A: Whether a Claim is Directed to a Judicial Exception</a><ul style="list-style-type: none">
+                           <li><a href="s2106.html#ch2100_d29a1b_13a9e_2dc">2106.04(a)-Abstract Ideas</a><ul>
+                                 <li><a href="s2106.html#ch2100_d29a1b_13b3e_21">2106.04(a)(1)-Examples of Claims That Do Not Recite Abstract Ideas</a></li>
+                                 <li><a href="s2106.html#ch2100_d29a1b_13ae3_321">2106.04(a)(2)-Abstract Idea Groupings</a></li>
+                                 <li><a href="s2106.html#ch2100_d2ea80_199c8_1c1">2106.04(a)(3)-Tentative Abstract Ideas</a></li>
+                              </ul>
+                           </li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13b6b_4c">2106.04(b)-Laws of Nature, Natural Phenomena &amp; Products of Nature</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13bc1_b1">2106.04(c)-The Markedly Different Characteristics Analysis</a></li>
+                           <li><a href="s2106.html#ch2100_d2e7df_235a2_338">2106.04(d)-Integration of a Judicial Exception Into A Practical Application</a><ul>
+                                 <li><a href="s2106.html#ch2100_d2e7df_24a6e_1bd">2106.04(d)(1)-Evaluating Improvements in the Functioning of a Computer, or an Improvement to Any Other Technology or Technical Field in
+                                       Step 2A Prong Two</a></li>
+                                 <li><a href="s2106.html#ch2100_d2e827_17196_6c">2106.04(d)(2)-Particular Treatment and Prophylaxis in Step 2A Prong Two</a></li>
+                              </ul>
+                           </li>
+                        </ul>
+                     </li>
+                     <li><a href="s2106.html#ch2100_d29a1b_13c11_1cb">2106.05-Eligibility Step 2B: Whether a Claim Amounts to Significantly More</a><ul style="list-style-type: none">
+                           <li><a href="s2106.html#ch2100_d29a1b_13c69_10">2106.05(a)-Improvements to the Functioning of a Computer or To Any Other Technology or Technical Field</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13ccf_18c">2106.05(b)-Particular Machine</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13cfb_2e">2106.05(c)-Particular Transformation</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13d41_124">2106.05(d)-Well-Understood, Routine, Conventional Activity</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13d61_1a8">2106.05(e)-Other Meaningful Limitations</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13da8_a5">2106.05(f)-Mere Instructions To Apply An Exception</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13df8_3d4">2106.05(g)-Insignificant Extra-Solution Activity</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13e1a_22c">2106.05(h)-Field of Use and Technological Environment</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2106.html#ch2100_d29a1b_13e6a_88">2106.06-Streamlined Analysis</a><ul style="list-style-type: none">
+                           <li><a href="s2106.html#ch2100_d29a1b_13e88_41">2106.06(a)-Eligibility is Self Evident</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_13ecb_2ce">2106.06(b)-Clear Improvement to a Technology or to Computer Functionality</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2106.html#ch2100_d29a1b_13fb7_330">2106.07-Formulating and Supporting Rejections For Lack Of Subject Matter Eligibility</a><ul style="list-style-type: none">
+                           <li><a href="s2106.html#ch2100_d29a1b_14011_176">2106.07(a)-Formulating a Rejection For Lack of Subject Matter Eligibility</a><ul>
+                                 <li><a href="s2106.html#ch2100_d2c183_20b8d_1b9">2106.07(a)(1)-Form Paragraphs for use in Lack of Subject Matter Eligibility Rejections</a></li>
+                              </ul>
+                           </li>
+                           <li><a href="s2106.html#ch2100_d29a1b_14065_2a0">2106.07(b)-Evaluating Applicant’s Response</a></li>
+                           <li><a href="s2106.html#ch2100_d29a1b_1407f_384">2106.07(c)-Clarifying the Record</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2107.html">2107-Guidelines for Examination of Applications for Compliance with the Utility Requirement</a><ul>
+                     <li><a href="s2107.html#d0e198682">2107.01-General Principles Governing Utility Rejections</a></li>
+                     <li><a href="s2107.html#d0e199419">2107.02-Procedural Considerations Related to Rejections for Lack of Utility</a></li>
+                     <li><a href="s2107.html#d0e200058">2107.03-Special Considerations for Asserted Therapeutic or Pharmacological Utilities</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2108.html">2108-[Reserved]</a></li>
+               <li xmlns=""><a href="s2109.html">2109-Inventorship</a></li>
+               <li xmlns=""><a href="s2109.01.html">2109.01-Joint Inventorship</a></li>
+               <li xmlns=""><a href="s2110.html">2110-[Reserved]</a></li>
+               <li xmlns=""><a href="s2111.html">2111-Claim Interpretation; Broadest Reasonable Interpretation</a><ul>
+                     <li><a href="s2111.html#d0e200409">2111.01-Plain Meaning</a></li>
+                     <li><a href="s2111.html#d0e200689">2111.02-Effect of Preamble</a></li>
+                     <li><a href="s2111.html#d0e200824">2111.03-Transitional Phrases</a></li>
+                     <li><a href="s2111.html#d0e201000">2111.04-“Adapted to,” “Adapted for,” “Wherein,” “Whereby,” and Contingent Clauses</a></li>
+                     <li><a href="s2111.html#ch2100_d1b148_1ea0c_2c0">2111.05-Functional and Nonfunctional Descriptive Material</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2112.html">2112-Requirements of Rejection Based on Inherency; Burden of Proof</a><ul>
+                     <li><a href="s2112.html#d0e201273">2112.01-Composition, Product, and&nbsp; Apparatus Claims</a></li>
+                     <li><a href="s2112.html#d0e201360">2112.02-Process Claims</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2113.html">2113-Product-by-Process Claims</a></li>
+               <li xmlns=""><a href="s2114.html">2114-Apparatus and Article Claims — Functional Language</a></li>
+               <li xmlns=""><a href="s2115.html">2115-Material or Article Worked Upon by Apparatus</a></li>
+               <li xmlns=""><a href="s2116.html">2116-Novel, Nonobvious Starting Material or End Product</a><ul>
+                     <li><a href="s2116.html#d0e201660">2116.01-Novel, Nonobvious Starting Material or End Product</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2117.html">2117-Markush Claims</a></li>
+               <li xmlns=""><a href="s2118-2119.html">2118-2119-[Reserved]</a></li>
+               <li xmlns=""><a href="s2120.html">2120-Rejection on Prior Art</a><ul>
+                     <li><a href="s2120.html#ch2100_d2c183_20d9a_21c">2120.01-Rejections Under 35 U.S.C. 102(a)(1) and (a)(2) and Pre-AIA 35 U.S.C. 102(a), (b), or (e): Printed Publication or Patent</a></li>
+                     <li><a href="s2120.html#ch2100_d2c183_20e65_31d">2120.02-Rejections Under 35 U.S.C. 102(a)(1) or Pre-AIA 35 U.S.C. 102(a) or (b): Knowledge by Others, or Public Use, or On Sale</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2121.html">2121-Prior Art; General Level of Operability Required to Make a Prima Facie Case</a><ul>
+                     <li><a href="s2121.html#d0e201800">2121.01-Use of Prior Art in Rejections Where Operability is in Question</a></li>
+                     <li><a href="s2121.html#d0e201868">2121.02-Compounds and Compositions — What Constitutes Enabling Prior Art</a></li>
+                     <li><a href="s2121.html#d0e201937">2121.03-Plant Genetics — What Constitutes Enabling Prior Art</a></li>
+                     <li><a href="s2121.html#d0e201980">2121.04-Apparatus and Articles — What Constitutes Enabling Prior Art</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2122.html">2122-Discussion of Utility in the Prior Art</a></li>
+               <li xmlns=""><a href="s2123.html">2123-Rejection Over Prior Art’s Broad Disclosure Instead of Preferred Embodiments</a></li>
+               <li xmlns=""><a href="s2124.html">2124-Exception to the Rule That the Reference Must be Prior Art</a><ul>
+                     <li><a href="s2124.html#ch2100_d1b13f_20224_b9">2124.01-Tax Strategies Deemed Within the Prior Art</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2125.html">2125-Drawings as Prior Art</a></li>
+               <li xmlns=""><a href="s2126.html">2126-Availability of a Document as a “Patent” for Purposes of Rejection Under 35 U.S.C. 102(a) or Pre-AIA 35 U.S.C. 102(a), (b),
+                     and (d)</a><ul>
+                     <li><a href="s2126.html#d0e202293">2126.01-Date of Availability of a Patent as a Reference</a></li>
+                     <li><a href="s2126.html#d0e202334">2126.02-Scope of Reference’s Disclosure Which Can Be Used to Reject Claims When the Reference Is a “Patent” but Not a “Publication”</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2127.html">2127-Domestic and Foreign Patent Applications as Prior Art</a></li>
+               <li xmlns=""><a href="s2128.html">2128-“Printed Publications” as Prior Art</a><ul>
+                     <li><a href="s2128.html#d0e202706">2128.01-Level of Public Accessibility Required</a></li>
+                     <li><a href="s2128.html#d0e202804">2128.02-Date Publication Is Available as a Reference</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2129.html">2129-Admissions as Prior Art</a></li>
+               <li xmlns=""><a href="s2130.html">2130-[Reserved]</a></li>
+               <li xmlns=""><a href="s2131.html">2131-Anticipation — Application of 35&nbsp;U.S.C. 102</a><ul>
+                     <li><a href="s2131.html#d0e203057">2131.01-Multiple Reference 35 U.S.C. 102 Rejections</a></li>
+                     <li><a href="s2131.html#d0e203166">2131.02-Genus-Species Situations</a></li>
+                     <li><a href="s2131.html#d0e203269">2131.03-Anticipation of Ranges</a></li>
+                     <li><a href="s2131.html#d0e203338">2131.04-Secondary Considerations</a></li>
+                     <li><a href="s2131.html#d0e203351">2131.05-Nonanalogous or Disparaging Prior Art</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2132.html">2132-Pre-AIA 35 U.S.C. 102(a)</a><ul>
+                     <li><a href="s2132.html#d0e203530">2132.01-Overcoming a Pre-AIA 35 U.S.C. 102(a) Rejection based on a Printed Publication or Patent</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2133.html">2133-Pre-AIA 35 U.S.C. 102(b)</a><ul>
+                     <li><a href="s2133.html#d0e203726">2133.01-Rejections of Continuation-In-Part (CIP) Applications</a></li>
+                     <li><a href="s2133.html#d0e203739">2133.02-Rejections Based on Publications and Patents</a><ul style="list-style-type: none">
+                           <li><a href="s2133.html#ch2100_d2c183_21092_1c6">2133.02(a)-Overcoming a Pre-AIA 35 U.S.C. 102(b) Rejection Based on a Printed Publication or Patent</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2133.html#d0e203781">2133.03-Rejections Based on “Public Use” or “On Sale”</a><ul style="list-style-type: none">
+                           <li><a href="s2133.html#d0e203899">2133.03(a)-“Public Use”</a></li>
+                           <li><a href="s2133.html#d0e204201">2133.03(b)-“On Sale”</a></li>
+                           <li><a href="s2133.html#d0e204494">2133.03(c)-The “Invention”</a></li>
+                           <li><a href="s2133.html#d0e204651">2133.03(d)-“In This Country”</a></li>
+                           <li><a href="s2133.html#d0e204670">2133.03(e)-Permitted Activity; Experimental Use</a><ul>
+                                 <li><a href="s2133.html#d0e204712">2133.03(e)(1)-Commercial Exploitation</a></li>
+                                 <li><a href="s2133.html#d0e204884">2133.03(e)(2)-Intent</a></li>
+                                 <li><a href="s2133.html#d0e204900">2133.03(e)(3)-“Completeness” of the Invention</a></li>
+                                 <li><a href="s2133.html#d0e204981">2133.03(e)(4)-Factors Indicative of an Experimental Purpose</a></li>
+                                 <li><a href="s2133.html#d0e205019">2133.03(e)(5)-Experimentation and Degree of Supervision and Control</a></li>
+                                 <li><a href="s2133.html#d0e205061">2133.03(e)(6)-Permitted Experimental Activity and Testing</a></li>
+                                 <li><a href="s2133.html#d0e205133">2133.03(e)(7)-Activity of an Independent Third Party Inventor</a></li>
+                              </ul>
+                           </li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2134.html">2134-Pre-AIA 35 U.S.C. 102(c)</a></li>
+               <li xmlns=""><a href="s2135.html">2135-Pre-AIA 35 U.S.C. 102(d)</a><ul>
+                     <li><a href="s2135.html#d0e205339">2135.01-The Four Requirements of Pre-AIA 35 U.S.C. 102(d)</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2136.html">2136-Pre-AIA 35 U.S.C. 102(e)</a><ul>
+                     <li><a href="s2136.html#d0e205680">2136.01-Status of Unpublished or Published as Redacted U.S. Application as a Reference Under Pre-AIA 35 U.S.C. 102(e)</a></li>
+                     <li><a href="s2136.html#d0e205829">2136.02-Content of the Prior Art Available Against the Claims</a></li>
+                     <li><a href="s2136.html#d0e205924">2136.03-Critical Reference Date</a></li>
+                     <li><a href="s2136.html#d0e206254">2136.04-Different Inventive Entity; Meaning of “By Another”</a></li>
+                     <li><a href="s2136.html#d0e206333">2136.05-Overcoming a Rejection Under Pre-AIA 35&nbsp;U.S.C. 102(e)</a><ul style="list-style-type: none">
+                           <li><a href="s2136.html#ch2100_d2c183_21160_34b">2136.05(a)-Antedating a Pre-AIA 35 U.S.C. 102(e) Reference</a></li>
+                           <li><a href="s2136.html#ch2100_d2c183_211c7_5e">2136.05(b)-Showing The Reference Is Describing An Inventor's Or At Least One Joint Inventor's Own Work</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2137.html">2137-Pre-AIA 35 U.S.C. 102(f)</a><ul>
+                     <li><a href="s2137.html#d0e206713">2137.01-[Reserved]</a></li>
+                     <li><a href="s2137.html#d0e206972">2137.02-[Reserved]</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2138.html">2138-Pre-AIA 35 U.S.C. 102(g)</a><ul>
+                     <li><a href="s2138.html#d0e207148">2138.01-Interference Practice</a></li>
+                     <li><a href="s2138.html#d0e207398">2138.02-“The Invention Was Made in This Country”</a></li>
+                     <li><a href="s2138.html#d0e207478">2138.03-“By Another Who Has Not Abandoned, Suppressed, or Concealed It”</a></li>
+                     <li><a href="s2138.html#d0e207607">2138.04-“Conception”</a></li>
+                     <li><a href="s2138.html#d0e207753">2138.05-“Reduction to Practice”</a></li>
+                     <li><a href="s2138.html#d0e207967">2138.06-“Reasonable Diligence”</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2139.html">2139-Rejections Under Pre-AIA 35 U.S.C. 102</a><ul>
+                     <li><a href="s2139.html#ch2100_d2c184_12530_2b6">2139.01-Effective Filing Date of a Claimed Invention Under Pre-AIA 35 U.S.C. 102</a></li>
+                     <li><a href="s2139.html#ch2100_d2c184_125d3_2ef">2139.02-Determining Whether To Apply Pre-AIA 35 U.S.C. 102(a), (b), or (e)</a></li>
+                     <li><a href="s2139.html#ch2100_d2c184_12640_109">2139.03-Form Paragraphs for Use in Rejections Under Pre-AIA 35 U.S.C. 102</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2140.html">2140-[Reserved]</a></li>
+               <li xmlns=""><a href="s2141.html">2141-Examination Guidelines for Determining Obviousness Under 35 U.S.C. 103</a><ul>
+                     <li><a href="s2141.html#d0e208803">2141.01-Scope and Content of the Prior Art</a><ul style="list-style-type: none">
+                           <li><a href="s2141.html#d0e208985">2141.01(a)-Analogous and Nonanalogous Art</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2141.html#d0e209106">2141.02-Differences Between Prior Art and Claimed Invention</a></li>
+                     <li><a href="s2141.html#d0e209300">2141.03-Level of Ordinary Skill in the Art</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2142.html">2142-Legal Concept of Prima Facie Obviousness</a></li>
+               <li xmlns=""><a href="s2143.html">2143-Examples of Basic Requirements of a Prima Facie Case of Obviousness</a><ul>
+                     <li><a href="s2143.html#d0e210245">2143.01-Suggestion or Motivation To Modify the References</a></li>
+                     <li><a href="s2143.html#d0e210414">2143.02-Reasonable Expectation of Success Is Required</a></li>
+                     <li><a href="s2143.html#d0e210501">2143.03-All Claim Limitations Must Be Considered</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2144.html">2144-Supporting a Rejection Under 35 U.S.C. 103</a><ul>
+                     <li><a href="s2144.html#d0e210719">2144.01-Implicit Disclosure</a></li>
+                     <li><a href="s2144.html#d0e210732">2144.02-Reliance on Scientific Theory</a></li>
+                     <li><a href="s2144.html#d0e210752">2144.03-Reliance on Common Knowledge in the Art or “Well Known” Prior Art</a></li>
+                     <li><a href="s2144.html#d0e210929">2144.04-Legal Precedent as Source of Supporting Rationale</a></li>
+                     <li><a href="s2144.html#d0e211255">2144.05-Obviousness of Similar and Overlapping Ranges, Amounts, and Proportions</a></li>
+                     <li><a href="s2144.html#d0e211480">2144.06-Art Recognized Equivalence for the Same Purpose</a></li>
+                     <li><a href="s2144.html#d0e211558">2144.07-Art Recognized Suitability for an Intended Purpose</a></li>
+                     <li><a href="s2144.html#d0e211596">2144.08-Obviousness of Species When Prior Art Teaches Genus</a></li>
+                     <li><a href="s2144.html#d0e212153">2144.09-Close Structural Similarity Between Chemical Compounds (Homologs, Analogues, Isomers)</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2145.html">2145-Consideration of Applicant’s Rebuttal Arguments and Evidence</a></li>
+               <li xmlns=""><a href="s2146.html">2146-Pre-AIA 35 U.S.C. 103(c)</a><ul>
+                     <li><a href="s2146.html#ch2100_d2c184_126fa_f3">2146.01-Prior Art Disqualification Under Pre-AIA 35 U.S.C. 103(c)</a></li>
+                     <li><a href="s2146.html#ch2100_d2c184_12765_27">2146.02-Establishing Common Ownership or Joint Research Agreement Under Pre-AIA 35 U.S.C. 103(c)</a></li>
+                     <li><a href="s2146.html#ch2100_d2c184_127cc_34b">2146.03-Examination Procedure With Respect to Pre-AIA 35 U.S.C. 103(c)</a><ul style="list-style-type: none">
+                           <li><a href="s2146.html#ch2100_d2c184_12851_21a">2146.03(a)-Provisional Rejection (Obviousness) Under 35 U.S.C. 103(a) Using Provisional Prior Art Under Pre-AIA 35 U.S.C. 102(e)</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2147.html">2147-Biotechnology Process Applications; Pre-AIA 35 U.S.C. 103(b)</a></li>
+               <li xmlns=""><a href="s2148.html">2148-Form Paragraphs for Use in Rejections Under Pre-AIA 35 U.S.C. 103</a></li>
+               <li xmlns=""><a href="s2149.html">2149-[Reserved]</a></li>
+               <li xmlns=""><a href="s2150.html">2150-Examination Guidelines for 35 U.S.C. 102 and 103 as Amended by the First Inventor To File Provisions of the Leahy-Smith America
+                     Invents Act</a></li>
+               <li xmlns=""><a href="s2151.html">2151-Overview of the Changes to 35 U.S.C. 102 and 103 in the AIA</a></li>
+               <li xmlns=""><a href="s2152.html">2152-Detailed Discussion of AIA 35 U.S.C. 102(a) and (b)</a><ul>
+                     <li><a href="s2152.html#ch2100_d20033_1afb3_e6">2152.01-Effective Filing Date of the Claimed Invention</a></li>
+                     <li><a href="s2152.html#ch2100_d20033_1d66c_1e5">2152.02-Prior Art Under AIA 35 U.S.C. 102(a)(1) (Patented, Described in a Printed Publication, or in Public Use, on Sale, or Otherwise
+                           Available to the Public)</a><ul style="list-style-type: none">
+                           <li><a href="s2152.html#ch2100_d20033_1d6c2_3b7">2152.02(a)-Patented</a></li>
+                           <li><a href="s2152.html#ch2100_d20033_1da60_2e9">2152.02(b)-Described in a Printed Publication</a></li>
+                           <li><a href="s2152.html#ch2100_d20033_1e416_252">2152.02(c)-In Public Use</a></li>
+                           <li><a href="s2152.html#ch2100_d20033_2254b_3e0">2152.02(d)-On Sale</a></li>
+                           <li><a href="s2152.html#ch2100_d20033_228c0_21c">2152.02(e)-Otherwise Available to the Public</a></li>
+                           <li><a href="s2152.html#ch2100_d20033_232ba_27c">2152.02(f)-No Requirement of “By Others”</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2152.html#ch2100_d20033_23444_146">2152.03-Admissions</a></li>
+                     <li><a href="s2152.html#ch2100_d20033_236db_f9">2152.04-The Meaning of “Disclosure”</a></li>
+                     <li><a href="s2152.html#ch2100_d2c184_13c9f_236">2152.05-Determining Whether To Apply 35 U.S.C. 102(a)(1) or 102(a)(2)</a></li>
+                     <li><a href="s2152.html#ch2100_d2c184_13ec5_303">2152.06-Overcoming a 35 U.S.C. 102(a)(1) or 102(a)(2) Rejection</a></li>
+                     <li><a href="s2152.html#ch2100_d2c184_13ef2_3e4">2152.07-Form Paragraphs for Use in Rejections Under AIA 35 U.S.C. 102</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2153.html">2153-Prior Art Exceptions Under 35 U.S.C. 102(b)(1) to AIA 35 U.S.C. 102(a)(1)</a><ul>
+                     <li><a href="s2153.html#ch2100_d20033_24caf_cd">2153.01-Prior Art Exception Under AIA 35 U.S.C. 102(b)(1)(A) To AIA 35 U.S.C. 102(a)(1) (Grace Period Inventor-Originated Disclosure
+                           Exception)</a><ul style="list-style-type: none">
+                           <li><a href="s2153.html#ch2100_d20033_24e66_2ac">2153.01(a)-Grace Period Inventor-Originated Disclosure Exception</a></li>
+                           <li><a href="s2153.html#ch2100_d20033_256f4_147">2153.01(b)-[Reserved]</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2153.html#ch2100_d20033_25935_125">2153.02-Prior Art Exception Under AIA 35 U.S.C. 102(b)(1)(B) to AIA 35 U.S.C. 102(a)(1) (Inventor-Originated Prior Public Disclosure
+                           Exception)</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2154.html">2154-Provisions Pertaining to Subject Matter in a U.S. Patent or Application Effectively Filed Before the Effective Filing Date
+                     of the Claimed Invention</a><ul>
+                     <li><a href="s2154.html#ch2100_d20033_27642_39b">2154.01-Prior Art Under AIA 35 U.S.C. 102(a)(2) “U.S. Patent Documents”</a><ul style="list-style-type: none">
+                           <li><a href="s2154.html#ch2100_d20034_11f3b_a0">2154.01(a)-WIPO Published Applications</a></li>
+                           <li><a href="s2154.html#ch2100_d20034_12188_300">2154.01(b)-Determining When Subject Matter Was Effectively Filed Under AIA 35 U.S.C. 102(d)</a></li>
+                           <li><a href="s2154.html#ch2100_d20034_13884_7c">2154.01(c)-Requirement Of “Names Another Inventor”</a></li>
+                           <li><a href="s2154.html#ch2100_d2c184_139ba_236">2154.01(d)-Provisional Rejections Under 35 U.S.C. 102(a)(2); Reference Is a Copending U.S. Patent Application</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2154.html#ch2100_d20034_139ac_31b">2154.02-Prior Art Exceptions Under 35 U.S.C. 102(b)(2) to AIA 35 U.S.C. 102(a)(2)</a><ul style="list-style-type: none">
+                           <li><a href="s2154.html#ch2100_d20034_13f89_241">2154.02(a)-Prior Art Exception Under AIA 35 U.S.C. 102(b)(2)(A) to AIA 35 U.S.C. 102(a)(2) (Inventor-Originated Disclosure Exception)</a></li>
+                           <li><a href="s2154.html#ch2100_d20034_140df_1a6">2154.02(b)-Prior Art Exception Under AIA 35 U.S.C. 102(b)(2)(B) to AIA 35 U.S.C. 102(a)(2) (Inventor-Originated Prior Public Disclosure
+                                 Exception)</a></li>
+                           <li><a href="s2154.html#ch2100_d20034_145f0_210">2154.02(c)-Prior Art Exception Under AIA 35 U.S.C. 102(b)(2)(C) to AIA 35 U.S.C. 102(a)(2) (Common Ownership or Obligation of Assignment)</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2155.html">2155-Use of Affidavits or Declarations Under 37 CFR 1.130 To Overcome Prior Art Rejections</a><ul>
+                     <li><a href="s2155.html#ch2100_d20034_17271_83">2155.01-Showing That the Disclosure Was Made by the Inventor or a Joint Inventor</a></li>
+                     <li><a href="s2155.html#ch2100_d20034_173e3_369">2155.02-Showing That the Subject Matter Disclosed Had Been Previously Publicly Disclosed by the Inventor or a Joint Inventor</a></li>
+                     <li><a href="s2155.html#ch2100_d20034_1891a_11">2155.03-Showing That the Disclosure was Made, or That Subject Matter had Been Previously Publicly Disclosed, by Another Who Obtained
+                           the Subject Matter Disclosed Directly or Indirectly From the Inventor or a Joint Inventor</a></li>
+                     <li><a href="s2155.html#ch2100_d20034_19332_1dd">2155.04-Enablement</a></li>
+                     <li><a href="s2155.html#ch2100_d20034_1b102_307">2155.05-Who May File an Affidavit or Declaration Under 37 CFR 1.130</a></li>
+                     <li><a href="s2155.html#ch2100_d20034_1b27e_391">2155.06-Situations in Which an Affidavit or Declaration Is Not Available</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2156.html">2156-Joint Research Agreements</a></li>
+               <li xmlns=""><a href="s2157.html">2157-Improper Naming of Inventors</a></li>
+               <li xmlns=""><a href="s2158.html">2158-AIA 35 U.S.C. 103</a><ul>
+                     <li><a href="s2158.html#ch2100_d2c184_1417d_3a5">2158.01-Form Paragraphs for Use in Rejections Under AIA 35 U.S.C. 103</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2159.html">2159-Applicability Date Provisions and Determining Whether an Application Is Subject to the First Inventor To File Provisions of
+                     the AIA</a><ul>
+                     <li><a href="s2159.html#ch2100_d20034_1dc9d_3c4">2159.01-Applications Filed Before March 16, 2013</a></li>
+                     <li><a href="s2159.html#ch2100_d20034_1dfd4_279">2159.02-Applications Filed on or After March 16, 2013</a></li>
+                     <li><a href="s2159.html#ch2100_d222e3_13adb_2f9">2159.03-Applications Subject to the AIA but Also Containing a Claimed Invention Having an Effective Filing Date Before March 16, 2013</a></li>
+                     <li><a href="s2159.html#ch2100_d222e3_140d7_1bb">2159.04-Applicant Statement in Transition Applications Containing a Claimed Invention Having an Effective Filing Date on or After
+                           March 16, 2013</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2160.html">2160-[Reserved]</a></li>
+               <li xmlns=""><a href="s2161.html">2161-Three Separate Requirements for Specification Under 35 U.S.C. 112(a) or Pre-AIA 35 U.S.C. 112, First Paragraph</a><ul>
+                     <li><a href="s2161.html#d0e213447">2161.01-Computer Programming, Computer Implemented Inventions, and 35 U.S.C. 112(a) or Pre-AIA 35&nbsp;U.S.C. 112, First Paragraph</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2162.html">2162-Policy Underlying 35 U.S.C. 112(a) or Pre-AIA 35 U.S.C. 112, First Paragraph</a></li>
+               <li xmlns=""><a href="s2163.html">2163-Guidelines for the Examination of Patent Applications Under the 35 U.S.C. 112(a) or Pre-AIA 35&nbsp;U.S.C. 112, first paragraph,
+                     “Written Description” Requirement</a><ul>
+                     <li><a href="s2163.html#d0e214533">2163.01-Support for the Claimed Subject Matter in Disclosure</a></li>
+                     <li><a href="s2163.html#d0e214553">2163.02-Standard for Determining Compliance With the Written Description Requirement</a></li>
+                     <li><a href="s2163.html#d0e214623">2163.03-Typical Circumstances Where Adequate Written Description Issue Arises</a></li>
+                     <li><a href="s2163.html#d0e214731">2163.04-Burden on the Examiner with Regard to the Written Description Requirement</a></li>
+                     <li><a href="s2163.html#d0e214820">2163.05-Changes to the Scope of Claims</a></li>
+                     <li><a href="s2163.html#d0e215023">2163.06-Relationship of Written Description Requirement to New Matter</a></li>
+                     <li><a href="s2163.html#d0e215099">2163.07-Amendments to Application Which Are Supported in the Original Description</a><ul style="list-style-type: none">
+                           <li><a href="s2163.html#d0e215172">2163.07(a)-Inherent Function, Theory, or Advantage</a></li>
+                           <li><a href="s2163.html#d0e215198">2163.07(b)-Incorporation by Reference</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2164.html">2164-The Enablement Requirement</a><ul>
+                     <li><a href="s2164.html#d0e215268">2164.01-Test of Enablement</a><ul style="list-style-type: none">
+                           <li><a href="s2164.html#d0e215360">2164.01(a)-Undue Experimentation Factors</a></li>
+                           <li><a href="s2164.html#d0e215447">2164.01(b)-How to Make the Claimed Invention</a></li>
+                           <li><a href="s2164.html#d0e215491">2164.01(c)-How to Use the Claimed Invention</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2164.html#d0e215531">2164.02-Working and Prophetic Examples</a></li>
+                     <li><a href="s2164.html#d0e215634">2164.03-Relationship of Predictability of the Art and the Enablement Requirement</a></li>
+                     <li><a href="s2164.html#d0e215702">2164.04-Burden on the Examiner Under the Enablement Requirement</a></li>
+                     <li><a href="s2164.html#d0e215797">2164.05-Determination of Enablement Based on Evidence as a Whole</a><ul style="list-style-type: none">
+                           <li><a href="s2164.html#d0e215860">2164.05(a)-Specification Must Be Enabling as of the Filing Date</a></li>
+                           <li><a href="s2164.html#d0e215949">2164.05(b)-Specification Must Be Enabling to Persons Skilled in the Art</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2164.html#d0e215984">2164.06-Quantity of Experimentation</a><ul style="list-style-type: none">
+                           <li><a href="s2164.html#d0e216038">2164.06(a)-Examples of Enablement Issues-Missing Information</a></li>
+                           <li><a href="s2164.html#d0e216163">2164.06(b)-Examples of Enablement Issues — Biological and Chemical Cases</a></li>
+                           <li><a href="s2164.html#d0e216273">2164.06(c)-Examples of Enablement Issues – Computer Programming Cases</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2164.html#d0e216498">2164.07-Relationship of Enablement Requirement to Utility Requirement of 35 U.S.C. 101</a></li>
+                     <li><a href="s2164.html#d0e216700">2164.08-Enablement Commensurate in Scope With the Claims</a><ul style="list-style-type: none">
+                           <li><a href="s2164.html#d0e216855">2164.08(a)-Single Means Claim</a></li>
+                           <li><a href="s2164.html#d0e216871">2164.08(b)-Inoperative Subject Matter</a></li>
+                           <li><a href="s2164.html#d0e216899">2164.08(c)-Critical Feature Not Claimed</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2165.html">2165-The Best Mode Requirement</a><ul>
+                     <li><a href="s2165.html#d0e216999">2165.01-Considerations Relevant to Best Mode</a></li>
+                     <li><a href="s2165.html#d0e217148">2165.02-Best Mode Requirement Compared to Enablement Requirement</a></li>
+                     <li><a href="s2165.html#d0e217195">2165.03-Requirements for Rejection for Lack of Best Mode</a></li>
+                     <li><a href="s2165.html#d0e217264">2165.04-Examples of Evidence of Concealment</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2166.html">2166-Rejections Under 35 U.S.C. 112(a) or Pre-AIA 35 U.S.C. 112, First Paragraph</a></li>
+               <li xmlns=""><a href="s2167-2170.html">2167-2170-[Reserved]</a></li>
+               <li xmlns=""><a href="s2171.html">2171-Two Separate Requirements for Claims Under 35 U.S.C. 112(b) or Pre-AIA 35 U.S.C. 112, Second Paragraph</a></li>
+               <li xmlns=""><a href="s2172.html">2172-Subject Matter Which the Inventor or a Joint Inventor Regards as The Invention</a><ul>
+                     <li><a href="s2172.html#d0e217526">2172.01-Unclaimed Essential Subject Matter</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2173.html">2173-Claims Must Particularly Point Out and Distinctly Claim the Invention</a><ul>
+                     <li><a href="s2173.html#d0e217578">2173.01-Interpreting the Claims</a></li>
+                     <li><a href="s2173.html#d0e217598">2173.02-Determining Whether Claim Language is Definite</a></li>
+                     <li><a href="s2173.html#d0e217747">2173.03-Correspondence Between Specification and Claims</a></li>
+                     <li><a href="s2173.html#d0e217778">2173.04-Breadth Is Not Indefiniteness</a></li>
+                     <li><a href="s2173.html#d0e217809">2173.05-Specific Topics Related to Issues Under 35 U.S.C. 112(b) or Pre-AIA 35 U.S.C. 112, Second Paragraph</a><ul style="list-style-type: none">
+                           <li><a href="s2173.html#d0e217839">2173.05(a)-New Terminology</a></li>
+                           <li><a href="s2173.html#d0e217939">2173.05(b)-Relative Terminology</a></li>
+                           <li><a href="s2173.html#d0e218152">2173.05(c)-Numerical Ranges and Amounts Limitations</a></li>
+                           <li><a href="s2173.html#d0e218251">2173.05(d)-Exemplary Claim Language (“for example,” “such as”)</a></li>
+                           <li><a href="s2173.html#d0e218320">2173.05(e)-Lack of Antecedent Basis</a></li>
+                           <li><a href="s2173.html#d0e218380">2173.05(f)-Reference to Limitations in Another Claim</a></li>
+                           <li><a href="s2173.html#d0e218409">2173.05(g)-Functional Limitations</a></li>
+                           <li><a href="s2173.html#d0e218467">2173.05(h)-Alternative Limitations</a></li>
+                           <li><a href="s2173.html#d0e218588">2173.05(i)-Negative Limitations</a></li>
+                           <li><a href="s2173.html#d0e218640">2173.05(j)-Old Combination</a></li>
+                           <li><a href="s2173.html#d0e218715">2173.05(k)-Aggregation</a></li>
+                           <li><a href="s2173.html#ch2100_d2241d_22b2d_e6">2173.05(l)-[Reserved]</a></li>
+                           <li><a href="s2173.html#d0e218748">2173.05(m)-Prolix</a></li>
+                           <li><a href="s2173.html#d0e218755">2173.05(n)-Multiplicity</a></li>
+                           <li><a href="s2173.html#d0e218827">2173.05(o)-Double Inclusion</a></li>
+                           <li><a href="s2173.html#d0e218855">2173.05(p)-Claim Directed to Product-By- Process or Product and Process</a></li>
+                           <li><a href="s2173.html#d0e218952">2173.05(q)-“Use” Claims</a></li>
+                           <li><a href="s2173.html#d0e219030">2173.05(r)-Omnibus Claim</a></li>
+                           <li><a href="s2173.html#d0e219061">2173.05(s)-Reference to Figures or Tables</a></li>
+                           <li><a href="s2173.html#d0e219080">2173.05(t)-Chemical Formula</a></li>
+                           <li><a href="s2173.html#d0e219126">2173.05(u)-Trademarks or Trade Names in a Claim</a></li>
+                           <li><a href="s2173.html#d0e219164">2173.05(v)-Mere Function of Machine</a></li>
+                        </ul>
+                     </li>
+                     <li><a href="s2173.html#d0e219183">2173.06-Practice Compact Prosecution</a></li>
+                  </ul>
+               </li>
+               <li xmlns=""><a href="s2174.html">2174-Relationship Between the Requirements of 35 U.S.C. 112(a) and (b) or Pre-AIA 35 U.S.C. 112, First and Second Paragraphs</a></li>
+               <li xmlns=""><a href="s2175.html">2175-Form Paragraphs for Use in Rejections Under 35 U.S.C. 112(b) or Pre-AIA 35 U.S.C. 112, Second Paragraph</a></li>
+               <li xmlns=""><a href="s2176-2180.html">2176-2180-[Reserved]</a></li>
+               <li xmlns=""><a href="s2181.html">2181-Identifying and Interpreting a 35 U.S.C. 112(f) or Pre-AIA 35 U.S.C. 112, Sixth Paragraph Limitation</a></li>
+               <li xmlns=""><a href="s2182.html">2182-Search and Identification of the Prior Art</a></li>
+               <li xmlns=""><a href="s2183.html">2183-Making a Prima Facie Case of Equivalence</a></li>
+               <li xmlns=""><a href="s2184.html">2184-Determining Whether an Applicant Has Met the Burden of Proving Nonequivalence After a Prima Facie Case Is Made</a></li>
+               <li xmlns=""><a href="s2185.html">2185-Related Issues Under 35 U.S.C. 112(a) or (b) and Pre-AIA 35 U.S.C. 112, First or Second Paragraphs</a></li>
+               <li xmlns=""><a href="s2186.html">2186-Relationship to the Doctrine of Equivalents</a></li>
+               <li xmlns=""><a href="s2187.html">2187-Form Paragraphs for Use Relating to 35 U.S.C. 112(f) or Pre-AIA 35 U.S.C. 112, Sixth Paragraph</a></li>
+               <li xmlns=""><a href="s2188-2189.html">2188-2189-[Reserved]</a></li>
+               <li xmlns=""><a href="s2190.html">2190-Prosecution Laches and Res Judicata</a></li>
+            </ul>  </div>
+         </div>
+      </div>  </div>
+      <!-- Footer Navigation: /includes/general/footer2.html -->
+<!-- Used in: MPEP, CPC -->
+<!-- GIT URL - https://prod-cicm.uspto.gov/gitlab/wwwusptogov/infrastructure/-/tree/develop/web-cms-common/var/www/ais/html/includes/general/ -->
+
+<div id="ft" class="clear-fix">
+  <div class="colLogos"> <a href="https://www.uspto.gov/" title="United States Patent and Trademark Office"><img src="/includes/i/footer_uspto.png" alt="United States Patent and Trademark Office" border="0" /></a><br/>
+  </div>
+  <div class="col">
+    <ul class="footer">
+      <li><a href="/accessibility.jsp">Accessibility</a></li>
+      <li><a href="/privact.jsp">Privacy Policy</a></li>
+      <li><a href="/termsofuse.jsp">Terms of Use</a></li>
+      <li><a href="/faq/security.jsp">Security</a></li>
+      <li><a href="/news/index_emergency.jsp">Emergencies/Security Alerts</a></li>
+      <li><a href="/products/catalog/infoqualityguide.jsp">Information Quality Guidelines</a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <ul class="footer">
+      <li><a href="/about/stratplan/fair/index.jsp">Federal Activities Inventory Reform (FAIR) Act</a></li>
+      <li><a href="/about/offices/cao/ocr/nofear/index.jsp">Notification and Federal Employee Antidiscrimination and Retaliation (NoFEAR) Act</a></li>
+      <li><a href="/about/stratplan/index.jsp">Budget &amp; Performance</a></li>
+      <li><a href="/ip/boards/foia_rr/index.jsp">Freedom of Information Act (FOIA)</a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <ul class="footer">
+      <li><a href="http://www.osec.doc.gov/ocr/nofear/nofear.htm">Department of Commerce NoFEAR Act Report</a></li>
+      <li><a href="http://www.regulations.gov/">Regulations.gov</a></li>
+      <li><a href="http://www.stopfakes.gov/">STOP!Fakes.gov</a></li>
+      <li><a href="http://www.commerce.gov/">Department of Commerce</a></li>
+      <li><a href="http://www.usa.gov/">USA.gov</a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <ul class="footer">
+      <li><a href="/ip/global/stopfakes.jsp">Strategy Targeting Organized Piracy (STOP!)</a></li>
+      <li><a href="/careers/">Careers</a></li>
+      <li><a href="/siteindex.jsp">Site Index</a></li>
+      <li><a href="/about/contacts/index.jsp">Contact Us</a></li>
+      <li><a href="mailto:MPEPFeedback@uspto.gov">Submit Feedback</a></li>
+    </ul>
+  </div>
+</div>
+<div style="width:100%">
+  <div style="float:left;margin-left:15px"> This page is owned by Patents.</div>
+  <div style="text-align:right"> Last Modified: 
+     
+    03/09/2026 20:50:40 
+  </div>
+</div>
+</div>
+<div id="extra-div-1"> <span/> </div>
+<div id="extra-div-2"> <span/> </div>
+<div id="extra-div-3"> <span/> </div>
+<div id="extra-div-4"> <span/> </div>
+<div id="extra-div-5"> <span/> </div>
+<div id="extra-div-6"> <span/> </div>
+
+<!-- End of footer2.html -->
+
+   </body>
+</html>
