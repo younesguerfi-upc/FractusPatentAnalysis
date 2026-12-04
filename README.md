@@ -1,73 +1,48 @@
-
-# FRACTUS Challenge – AI-Assisted Patent Analysis
+# FRACTUS — AI-Assisted Patent Analysis System
 
 ## 1. Project Overview
 
-This project is developed as part of the FRACTUS Challenge within the Master's program in Artificial Intelligence for the Connected Industry (AI4CI) at Universitat Politècnica de Catalunya (UPC).
+This project is developed in the context of the FRACTUS Challenge, as part of the Master's degree in Artificial Intelligence for the Connected Industry (AI4CI) at Universitat Politècnica de Catalunya (UPC).
 
-The main objective is to develop an AI-assisted system capable of collecting, processing, storing and analyzing US patent documents.
+The main objective is to develop an AI-assisted system capable of retrieving, organizing and analyzing patent information to support future patent validity assessment.
 
-The long-term goal is to support patent validity analysis based on three legal criteria:
+The current implementation focuses on three initial development tasks:
 
-- 35 U.S.C. §101 – Patent eligibility
-- 35 U.S.C. §102 – Novelty
-- 35 U.S.C. §103 – Non-obviousness
-
-The system aims to combine structured patent data, information retrieval and Large Language Models (LLMs) to provide evidence-based patent analysis.
+- Automatic patent collection and claim extraction.
+- Structured database development.
+- Large Language Model integration for technical claim analysis.
 
 ## 2. Project Status
 
-The project is currently under development.
-
 | Task | Description | Status |
 |---|---|---|
-| Task 1 | Patent collection and processing | Completed |
-| Task 2 | Database development and retrieval | Completed |
-| Task 3 | Large Language Model integration | Upcoming |
-| Future work | Legal knowledge integration and RAG | Planned |
-| Future work | Patent validity analysis | Planned |
-| Future work | User interface and evaluation | Planned |
+| Task 1 | Patent collection and preprocessing | Completed |
+| Task 2 | SQLite database and information retrieval | Completed |
+| Task 3 | LLM integration and structured analysis | Implemented and tested |
+| Future phase | Legal knowledge integration and RAG | Planned |
+| Future phase | Patent validity assessment | Planned |
 
-## 3. Implemented Features
-
-### Task 1 – Patent Collection and Processing
+## 3. Main Features
 
 - Automatic patent retrieval from Google Patents.
-- Extraction of patent metadata and abstracts.
-- Automatic extraction of patent claims.
-- Preliminary classification of independent and dependent claims.
-- Identification of claim references.
-- Validation of extracted patent data.
-- Structured JSON storage.
-- Collection of prior-art documents.
-
-### Task 2 – Database Development
-
+- Patent metadata and abstract extraction.
+- Automatic claim extraction and preprocessing.
+- Preliminary independent and dependent claim classification.
+- Direct and indirect claim dependency identification.
+- Structured JSON data storage.
 - SQLite relational database.
-- Automatic database initialization.
-- Import of patent documents from JSON files.
-- Storage of patent metadata and claims.
-- Management of claim dependency relationships.
-- Patent and claim retrieval.
-- Keyword-based claim search.
-- Prior-art retrieval.
+- Keyword-based patent claim retrieval.
 - Recursive claim dependency retrieval.
-- Complete claim context reconstruction.
-- Database integrity validation.
-- Duplicate prevention during repeated imports.
-
-### Task 3 – LLM Integration (Upcoming)
-
-- Integration with the OpenRouter API.
-- Selection and testing of free LLMs.
-- Connection between the LLM and the patent database.
-- Prompt engineering for patent analysis.
-- Structured AI-generated responses.
-- Evaluation of response accuracy and reliability.
+- OpenRouter free LLM integration.
+- Evidence-based prompt construction.
+- Textual and structured JSON claim analysis.
+- Automatic retries for empty or incomplete LLM responses.
+- Deterministic JSON response validation.
+- Automated software testing using pytest.
 
 ## 4. Dataset
 
-The initial dataset contains one target patent and three prior-art documents.
+The initial dataset consists of one target patent and three prior-art documents.
 
 | Patent ID | Category | Claims |
 |---|---|---:|
@@ -79,350 +54,258 @@ The initial dataset contains one target patent and three prior-art documents.
 
 ### Dataset Statistics
 
-| Metric | Value |
-|---|---:|
-| Total patent documents | 4 |
-| Target patents | 1 |
-| Prior-art documents | 3 |
-| Extracted claims | 61 |
-| Preliminary independent claims | 11 |
-| Claims containing references | 50 |
-| Stored claim relationships | 50 |
+- Total patent documents: 4
+- Target patents: 1
+- Prior-art documents: 3
+- Total claims: 61
+- Independent claim candidates: 11
+- Claims containing references: 50
+- Stored claim dependency relationships: 50
 
-### Target Patent
-
-- Patent ID: US9692528B2
-- Title: Device, terminal, method and storage medium for improving radio frequency link receiving and transmitting performance
-- Assignee: ZTE Corporation
-- Priority date: December 26, 2013
-- Publication date: June 27, 2017
-- Number of claims: 20
-
-Source: https://patents.google.com/patent/US9692528B2/en
+Claim classification is based on explicit textual references and should be considered preliminary rather than a definitive legal classification.
 
 ## 5. System Architecture
 
-The current implementation follows a modular architecture.
+The implemented system follows a modular architecture.
 
-```mermaid
-flowchart TD
-    A[Google Patents] --> B[Patent Loader]
-    B --> C[Claim Analyzer]
-    C --> D[JSON Storage]
-    D --> E[SQLite Database]
-    E --> F[Patent and Claim Retrieval]
-    F --> G[Claim Context Reconstruction]
-    G -. Planned .-> H[LLM Integration]
-    H -. Planned .-> I[AI-Assisted Patent Analysis]
-```
+Google Patents → Patent Loader → Claim Analyzer → JSON Storage → SQLite Database → Patent AI Analyzer → Prompt Builder → OpenRouter LLM → Response Validator → Structured Analysis.
 
-The first two tasks establish the data collection and retrieval foundation required for future AI integration.
+Each component has a specific responsibility, allowing the system to be maintained, tested and extended independently.
 
-## 6. Database Architecture
+## 6. Database Design
 
-The SQLite database contains three main tables:
+The SQLite database contains three main tables.
 
-- patents: stores patent metadata and abstracts.
-- claims: stores patent claims and preliminary claim classifications.
-- claim_dependencies: stores relationships between claims.
+| Table | Description |
+|---|---|
+| patents | Patent metadata and abstracts |
+| claims | Patent claim texts and preliminary classifications |
+| claim_dependencies | Relationships between referencing and referenced claims |
 
-```mermaid
-erDiagram
-    PATENTS ||--o{ CLAIMS : contains
-    CLAIMS ||--o{ CLAIM_DEPENDENCIES : references
-    CLAIMS ||--o{ CLAIM_DEPENDENCIES : referenced_by
+The database supports patent retrieval, claim retrieval, keyword search, direct dependencies, recursive dependencies and complete claim context generation.
 
-    PATENTS {
-        TEXT patent_id PK
-        TEXT title
-        TEXT abstract
-        TEXT assignee
-        TEXT inventors
-        TEXT priority_date
-        TEXT filing_date
-        TEXT publication_date
-        TEXT source_url
-        TEXT category
-    }
+## 7. LLM Integration
 
-    CLAIMS {
-        INTEGER claim_id PK
-        TEXT patent_id FK
-        INTEGER claim_number
-        TEXT raw_claim_text
-        TEXT claim_text
-        TEXT claim_type
-    }
+The system uses OpenRouter through its free model router.
 
-    CLAIM_DEPENDENCIES {
-        INTEGER claim_id PK, FK
-        INTEGER referenced_claim_id PK, FK
-    }
-```
+The LLM receives the selected patent claim together with its complete dependency context and structured analysis instructions.
 
-### Claim Dependency Example
+### Current Configuration
 
-For patent US9692528B2:
+| Parameter | Value |
+|---|---|
+| Provider | OpenRouter |
+| Router | openrouter/free |
+| Temperature | 0.1 |
+| Maximum completion tokens | 4096 |
+| Request timeout | 120 seconds |
+| Maximum attempts | 3 |
+| Retry delay | 3 seconds |
 
-```mermaid
-flowchart LR
-    A[Claim 16] --> B[Claim 15]
-    B --> C[Claim 14]
-```
+The actual LLM model may vary depending on availability.
 
-When Claim 16 is selected, the system retrieves Claims 14 and 15 together with Claim 16.
+### Structured Analysis
 
-This provides additional technical context for future LLM-based analysis.
+The generated analysis contains five main fields:
 
-## 7. Project Structure
+- technical_summary
+- technical_features
+- introduced_features
+- inherited_features
+- missing_information
 
-```text
-FractusPatentAnalysis/
-│
-├── data/
-│   ├── patents/
-│   │   └── US9692528B2.json
-│   └── prior_art/
-│       ├── US20090232251A1.json
-│       ├── US20100158088A1.json
-│       └── US20100248641A1.json
-│
-├── database/
-│   └── fractus.db
-│
-├── src/
-│   ├── __init__.py
-│   ├── patent_loader.py
-│   ├── claim_analyzer.py
-│   ├── patent_storage.py
-│   └── patent_database.py
-│
-├── tests/
-│   ├── test_patent_loader.py
-│   ├── test_claim_analyzer.py
-│   ├── test_patent_storage.py
-│   ├── test_dataset.py
-│   ├── test_patent_database.py
-│   └── test_real_database.py
-│
-├── main.py
-├── collect_prior_art.py
-├── init_database.py
-├── import_database.py
-├── query_database.py
-├── query_dependencies.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
+The response validator checks JSON structure, required fields, data types and basic claim dependency consistency.
 
-The SQLite database is generated locally and is not included in the GitHub repository.
-
-## 8. Technologies Used
+## 8. Technologies
 
 | Technology | Purpose |
 |---|---|
 | Python 3.12 | Main programming language |
-| Requests | HTTP requests and patent retrieval |
-| BeautifulSoup | HTML parsing and data extraction |
-| JSON | Structured patent data storage |
+| Requests | HTTP communication |
+| BeautifulSoup | Patent information extraction |
 | SQLite | Relational database |
+| JSON | Structured data storage |
+| Python-dotenv | Environment configuration |
+| OpenRouter | LLM integration |
 | Pytest | Automated testing |
-| PyCharm | Development environment |
 | Git and GitHub | Version control |
-| OpenRouter | Planned LLM integration |
+| PyCharm | Development environment |
 
 ## 9. Installation
 
-### Prerequisites
+Clone the repository:
 
-- Python 3.12
-- Git
-- Access to the GitHub repository
+`git clone https://github.com/younesguerfi-upc/FractusPatentAnalysis.git`
 
-### Clone the repository
+`cd FractusPatentAnalysis`
 
-```bash
-git clone https://github.com/younesguerfi-upc/FractusPatentAnalysis.git
-cd FractusPatentAnalysis
-```
+Create a Python virtual environment:
 
-### Create a virtual environment
-
-```bash
-python -m venv .venv
-```
+`python -m venv .venv`
 
 Activate the environment on Windows:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+`.\.venv\Scripts\Activate.ps1`
 
-### Install dependencies
+Install dependencies:
 
-```bash
-pip install -r requirements.txt
-```
+`python -m pip install -r requirements.txt`
 
-## 10. Running the Project
+## 10. API Configuration
 
-### Retrieve a patent
+Create a local `.env` file containing the following environment variables:
 
-```bash
-python main.py
-```
+`OPENROUTER_API_KEY=your_api_key_here`
 
-Enter a US patent identifier when requested.
+`OPENROUTER_MODEL=openrouter/free`
 
-Example:
+A valid OpenRouter API key is required for live LLM analysis.
 
-```text
-US9692528B2
-```
+The `.env` file must never be committed to GitHub.
 
-### Collect prior-art documents
+## 11. Running the Application
 
-```bash
-python collect_prior_art.py
-```
+### Collect a Target Patent
 
-### Initialize the database
+`python main.py`
 
-```bash
-python init_database.py
-```
+### Collect Prior-Art Documents
 
-### Import patent data
+`python collect_prior_art.py`
 
-```bash
-python import_database.py
-```
+### Initialize the Database
 
-Expected database statistics:
+`python init_database.py`
 
-```text
-Patents: 4
-Claims: 61
-Claim dependencies: 50
-```
+### Import the Patent Dataset
 
-### Test database queries
+`python import_database.py`
 
-```bash
-python query_database.py
-```
+### Test Database Queries
 
-### Test claim dependency retrieval
+`python query_database.py`
 
-```bash
-python query_dependencies.py
-```
+### Test Claim Dependencies
 
-## 11. Testing and Validation
+`python query_dependencies.py`
 
-The project includes automated tests covering patent processing, data storage, database operations and data integrity.
+### Test the LLM Connection
 
-Before running the complete test suite, initialize and populate the database:
+`python test_llm_connection.py`
 
-```bash
-python import_database.py
-```
+### Test Database and LLM Integration
 
-Run all tests:
+`python test_llm_database.py`
 
-```bash
-python -m pytest tests/ -v
-```
+### Perform Textual Patent Analysis
 
-### Latest Test Results
+`python analyze_patent.py`
 
-| Test Module | Passed Tests |
-|---|---:|
-| Patent loader | 3 |
-| Claim analyzer | 7 |
-| Patent storage | 4 |
-| Dataset validation | 4 |
-| Patent database | 18 |
-| Real database validation | 9 |
-| Total | 45 |
+### Perform Structured Patent Analysis
 
-Latest recorded result:
+`python test_structured_analysis.py`
 
-```text
-45 passed in 2.23s
-```
+Example input:
 
-All 45 tests passed during the latest validation.
+- Patent ID: US9692528B2
+- Claim number: 16
 
-The tests cover:
+## 12. Automated Testing
 
-- Patent metadata extraction.
-- Claim extraction and classification.
-- JSON storage and retrieval.
-- Database creation and initialization.
-- Duplicate prevention.
-- Keyword-based search.
-- Direct and recursive claim dependencies.
-- Database integrity.
-- Consistency between JSON files and database records.
-- Invalid data and error handling.
+The system currently contains 105 automated test cases.
 
-## 12. Future Development
+| Component | Tests | Passed |
+|---|---:|---:|
+| Patent Loader | 3 | 3 |
+| Claim Analyzer | 7 | 7 |
+| Patent Storage | 4 | 4 |
+| Dataset Validation | 4 | 4 |
+| Patent Database | 18 | 18 |
+| Real Database | 9 | 9 |
+| Response Validator | 15 | 15 |
+| Prompt Builder | 13 | 13 |
+| LLM Client | 14 | 14 |
+| Patent AI Analyzer | 18 | 18 |
+| Total | 105 | 105 |
 
-The next development phase will focus on LLM integration.
+Before running the complete test suite on a fresh installation, initialize and import the database.
 
-- [x] Project initialization
-- [x] Patent retrieval
-- [x] Claim extraction
-- [x] Claim reference identification
-- [x] JSON storage
-- [x] Prior-art collection
-- [x] SQLite database implementation
-- [x] Patent and claim retrieval
-- [x] Recursive dependency retrieval
-- [x] Automated testing
-- [x] Initial GitHub commit
-- [ ] OpenRouter API integration
-- [ ] Free LLM evaluation
-- [ ] Prompt engineering
-- [ ] AI-assisted claim analysis
-- [ ] Structured LLM responses
-- [ ] MPEP legal knowledge integration
-- [ ] Semantic information retrieval
-- [ ] Retrieval-Augmented Generation (RAG)
-- [ ] Patent eligibility analysis (§101)
-- [ ] Novelty analysis (§102)
-- [ ] Non-obviousness analysis (§103)
-- [ ] System evaluation
-- [ ] User interface
+`python import_database.py`
 
-## 13. Current Limitations
+Run all automated tests:
 
-- The dataset is currently limited to four patent documents.
-- Claim classification is based on textual claim references and is preliminary.
-- Extracted claim text has not yet been independently verified against official patent documents.
-- Information retrieval currently relies on SQL queries and keyword matching.
-- LLM integration has not yet been implemented.
-- Legal reasoning and patent validity assessment are planned for future development.
-- Passing automated tests does not establish legal accuracy or complete code coverage.
+`python -m pytest tests/ -v`
 
-## 14. References
+All 105 tests passed during local development.
+
+Mocked LLM responses are used for automated testing without consuming external API quota.
+
+## 13. Experimental Evaluation
+
+Two structured analysis experiments were performed using patent US9692528B2.
+
+| Metric | Claim 14 | Claim 16 |
+|---|---:|---:|
+| Claim type | Independent | Dependent |
+| Context claims | 1 | 3 |
+| API attempts | 2 | 2 |
+| Introduced features listed | 9 | 5 |
+| Inherited features listed | 0 | 9 |
+| Total tokens across attempts | 8,214 | 9,657 |
+| Reported API cost | $0 | $0 |
+| JSON validation | Passed | Passed |
+
+Both experiments successfully generated structured responses after an automatic retry.
+
+The total reported token consumption was 17,871 tokens, with zero reported API cost.
+
+Additional evaluation details are available in `docs/EVALUATION.md`.
+
+## 14. Current Limitations
+
+- The initial dataset contains only four patent documents.
+- Claim classification relies on textual references.
+- Patent extraction depends on the Google Patents HTML structure.
+- Free LLM availability and response quality may vary.
+- Some reasoning models may exhaust their completion token budget.
+- HTTP errors and network timeouts are not automatically retried.
+- Response validation does not guarantee factual or legal correctness.
+- Token usage returned by the application covers the successful attempt rather than all attempts.
+- The system does not currently perform automated legal patent validity assessment.
+
+## 15. Future Development
+
+The next development phase will investigate:
+
+- Integration of the Manual of Patent Examining Procedure (MPEP).
+- Semantic search and document embeddings.
+- Retrieval-Augmented Generation (RAG).
+- Automated prior-art comparison.
+- Claim-to-evidence mapping.
+- Evidence-based legal reasoning.
+- Patent eligibility analysis under 35 U.S.C. §101.
+- Novelty analysis under 35 U.S.C. §102.
+- Nonobviousness analysis under 35 U.S.C. §103.
+- Extended experimental evaluation.
+- Interactive user interface.
+
+## 16. References
 
 - Google Patents: https://patents.google.com/
-- United States Patent and Trademark Office: https://www.uspto.gov/
-- Manual of Patent Examining Procedure: https://www.uspto.gov/web/offices/pac/mpep/
-- SQLite Documentation: https://www.sqlite.org/docs.html
-- Python Documentation: https://docs.python.org/3/
-- Pytest Documentation: https://docs.pytest.org/
 - OpenRouter: https://openrouter.ai/
-- OpenRouter Free Models: https://openrouter.ai/openrouter/free
+- OpenRouter Free Router: https://openrouter.ai/openrouter/free
+- USPTO MPEP: https://www.uspto.gov/web/offices/pac/mpep/
+- SQLite: https://www.sqlite.org/
+- Pytest: https://docs.pytest.org/
 
-## 15. Academic Context
+## 17. Academic Context
 
-- Project: FRACTUS Challenge
-- University: Universitat Politècnica de Catalunya (UPC)
-- Master's program: Artificial Intelligence for the Connected Industry (AI4CI)
-- Development status: Work in progress
+FRACTUS Challenge
 
-This project is an academic research prototype intended to support patent analysis. It is not a substitute for professional legal assessment.
+Master's degree in Artificial Intelligence for the Connected Industry (AI4CI)
+
+Universitat Politècnica de Catalunya (UPC)
+
+Academic Year 2026–2027
+
+This project is an academic research prototype. Its generated analyses are intended to support technical patent investigation and do not constitute professional legal opinions.
