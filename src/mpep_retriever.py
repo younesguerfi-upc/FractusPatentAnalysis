@@ -1,0 +1,223 @@
+
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass
+from html.parser import HTMLParser
+from pathlib import Path
+
+
+MPEP_URL = "https://www.uspto.gov/web/offices/pac/mpep/s{}.html"
+
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by",
+    "for", "from", "in", "is", "it", "of", "on",
+    "or", "that", "the", "to", "under", "was",
+    "what", "when", "which", "with",
+}
+
+BLOCK_TAGS = {"p", "h1", "h2", "h3", "h4"}
+SKIP_TAGS = {"script", "style", "nav", "footer", "header"}
+
+
+@dataclass(frozen=True)
+class Passage:
+    section: str
+    text: str
+    source_url: str
+
+
+class MPEPHTMLParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.blocks = []
+        self.current = []
+        self.active_tag = None
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in SKIP_TAGS:
+            self.skip_depth += 1
+            return
+
+        if self.skip_depth:
+            return
+
+        if tag in BLOCK_TAGS:
+            if self.active_tag is None:
+                self.active_tag = tag
+                self.current = []
+
+    def handle_data(self, data):
+        if not self.skip_depth and self.active_tag:
+            self.current.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in SKIP_TAGS:
+            self.skip_depth = max(0, self.skip_depth - 1)
+            return
+
+        if self.skip_depth:
+            return
+
+        if tag == self.active_tag:
+            text = " ".join("".join(self.current).split())
+
+            if len(text) >= 50:
+                self.blocks.append(text)
+
+            self.current = []
+            self.active_tag = None
+
+
+def tokenize(text: str) -> list[str]:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return [
+        word for word in words
+        if word not in STOPWORDS and len(word) > 1
+    ]
+
+
+def load_passages(
+    directory: Path,
+    chunk_size: int = 900,
+) -> list[Passage]:
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+
+    passages = []
+
+    for path in sorted(directory.glob("*.html")):
+        section = path.stem
+
+        parser = MPEPHTMLParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+
+        url = MPEP_URL.format(section)
+
+        for block in parser.blocks:
+            words = block.split()
+
+            # Split long paragraphs into smaller passages.
+            current = []
+            size = 0
+            if re.match(
+                r"^\d{4}(?:\.\d+)?\s*[-–]\s*",
+                block,
+            ):
+                continue
+
+            for word in words:
+                if current and size + len(word) + 1 > chunk_size:
+                    passages.append(
+                        Passage(section, " ".join(current), url)
+                    )
+                    current = []
+                    size = 0
+
+                current.append(word)
+                size += len(word) + 1
+
+            if current:
+                passages.append(
+                    Passage(section, " ".join(current), url)
+                )
+
+    return passages
+
+
+class MPEPRetriever:
+    def __init__(self, directory: Path):
+        self.passages = load_passages(directory)
+
+        if not self.passages:
+            raise ValueError("No MPEP passages found")
+
+        self.documents = [
+            Counter(tokenize(p.text))
+            for p in self.passages
+        ]
+
+        document_frequency = Counter()
+
+        for doc in self.documents:
+            document_frequency.update(doc.keys())
+
+        total = len(self.documents)
+
+        self.idf = {
+            word: math.log(
+                (total + 1) / (freq + 1)
+            ) + 1
+            for word, freq in document_frequency.items()
+        }
+
+        self.norms = [
+            math.sqrt(sum(
+                (count * self.idf[word]) ** 2
+                for word, count in doc.items()
+            ))
+            for doc in self.documents
+        ]
+
+    def search(self, query: str, top_k: int = 5):
+        if top_k <= 0:
+            return []
+
+        query_terms = Counter(tokenize(query))
+
+        query_vector = {
+            word: count * self.idf[word]
+            for word, count in query_terms.items()
+            if word in self.idf
+        }
+
+        query_norm = math.sqrt(sum(
+            value ** 2 for value in query_vector.values()
+        ))
+
+        if query_norm == 0:
+            return []
+
+        results = []
+
+        for passage, doc, norm in zip(
+            self.passages, self.documents, self.norms
+        ):
+            if norm == 0:
+                continue
+
+            dot = sum(
+                weight * doc.get(word, 0) * self.idf[word]
+                for word, weight in query_vector.items()
+            )
+
+            score = dot / (query_norm * norm)
+
+            if score > 0:
+                results.append((passage, score))
+
+        results.sort(key=lambda item: item[1], reverse=True)
+        return results[:top_k]
+
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parents[1]
+    retriever = MPEPRetriever(root / "data/mpep")
+
+    print(f"Indexed {len(retriever.passages)} passages")
+
+    queries = [
+        "patent subject matter eligibility abstract idea",
+        "anticipation every element of a claim",
+        "obviousness combining prior art references",
+    ]
+
+    for query in queries:
+        print(f"\nQUERY: {query}")
+
+        for passage, score in retriever.search(query, top_k=3):
+            print(f"\nSection: {passage.section}")
+            print(f"Score: {score:.4f}")
+            print(f"Source: {passage.source_url}")
+            print(f"Text: {passage.text[:350]}...")
