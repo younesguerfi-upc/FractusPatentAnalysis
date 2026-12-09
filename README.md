@@ -20,7 +20,7 @@ The current implementation focuses on three initial development tasks:
 | Task 2 | SQLite database and information retrieval | Completed |
 | Task 3 | LLM integration and structured analysis | Implemented and tested |
 | RAG Task 1 | Patent RAG: claim-to-prior-art retrieval with cited LLM answers | Implemented; evaluation preliminary (see docs/RAG_EVALUATION.md) |
-| Future phase | Legal knowledge integration (MPEP §101) | Planned |
+| MPEP Task 2 | Preliminary MPEP §2106 (Alice/Mayo) eligibility reading with cited excerpts | Research prototype; mocked tests only so far |
 | Future phase | Patent validity assessment | Planned |
 
 ## 3. Main Features
@@ -219,6 +219,44 @@ Example input:
 
 `python rag_analyze.py --question "How is a loop switch used in test mode?"`
 
+### Preliminary MPEP §2106 Eligibility Analysis (Alice/Mayo)
+
+`python mpep_analyze.py --claim 1 --retrieval-only` (no API key needed; the LLM is not called)
+
+`python mpep_analyze.py --claim 1 --save results/mpep_claim1.json` (uses the OpenRouter API)
+
+`python mpep_analyze.py --patent US9692528B2 --claim 16 --top-k 2`
+
+How it works (`src/mpep_eligibility.py`):
+
+1. The selected claim and the claims it depends on are read from SQLite (`PatentDatabase.get_claim_context`).
+2. `MPEPRetriever` runs one fixed query per step (Step 1, Step 2A Prong One, Step 2A Prong Two, Step 2B) plus one query with the claim text. Only MPEP §2106 passages are kept. They are numbered `M1..Mn`, and each keeps its subsection (for example `2106.04(d)`) when a numbered heading identifies it reliably. Otherwise the subsection is `null`.
+3. The LLM gets the claim text and the numbered excerpts. Both are marked as untrusted data, and the excerpts are the only legal guidance it may use. It must return JSON with a status for each step: `applicable`, `not_applicable` or `insufficient_information`. An applicable step also needs a preliminary indication and at least one `M` citation.
+4. The answer is validated. Exact fields are required, enum values and citation ids are checked, duplicate ids are rejected, and the step order is enforced (Prong One is reached only if Step 1 finds a statutory category, Prong Two only if a judicial exception is recited, Step 2B only if it is not integrated). Every `[Mx]` written in an explanation must also appear in that step's `mpep_source_ids`. Citations are never added automatically.
+5. If validation fails, the model gets one correction request (`MAX_REPAIR_ATTEMPTS = 1`). The request contains its previous answer and the exact validation error, and it tells the model to either list the excerpt it relies on or switch the step to `insufficient_information` rather than add a citation. The schema is not relaxed. The result's `llm_calls` lists each call, and a warning notes when an answer passed only after a correction. At most 2 `LLMClient` calls are made per analysis (each can retry empty or truncated output internally).
+6. The code, not the LLM, writes a one-line "preliminary pathway" summary (for example, "Ended at Step 2A Prong One: no judicial exception recited"). Wording such as "eligible" or "patentable" in the LLM text is flagged as a warning for human review.
+
+If no §2106 excerpt is retrieved, the LLM is not called and every step is reported as `insufficient_information`.
+
+Failure types and CLI exit codes:
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | Input or retrieval error (for example, unknown patent or claim, or missing API key) |
+| 2 | Validation failure: the LLM answered, but its JSON was rejected, including after the correction request. The last raw answer is printed. |
+| 3 | Generation failure: no usable LLM output (HTTP or network error, empty or truncated output such as `finish_reason: length` from a reasoning model, or filtered content). JSON validation was not reached, and no correction request is sent. |
+
+Assumptions and limitations:
+
+- Research prototype only. Its output is not a legal opinion and not an eligibility determination.
+- Guidance is limited to the locally stored MPEP §2106 page (`data/mpep/2106.html`, revision as downloaded). Case law, USPTO examples and later guidance updates are not included.
+- Retrieval is lexical (TF-IDF) with fixed queries, so relevant passages can be missed.
+- The streamlined analysis (MPEP 2106.06) is not modelled.
+- Passing citation validation only means the cited ids exist in the retrieved set. It does not show that an excerpt supports the statement (groundedness is not verified) or that the analysis is legally correct.
+- Only the claim text is analysed. The specification, prosecution history and claim construction are not available.
+- Free OpenRouter models vary in quality. Small reasoning models can use all 4096 completion tokens on reasoning (generation failure), and the long prompt makes this more likely. The automated tests use mocked LLM responses only, and no real LLM evaluation has been performed yet.
+
 ### Evaluate Patent RAG
 
 `python evaluate_rag.py` (retrieval metrics; labels are unreviewed, so results are preliminary)
@@ -239,7 +277,7 @@ UI helper logic (no Streamlit needed) is tested in `tests/test_ui_helpers.py`.
 
 ## 12. Automated Testing
 
-The system currently contains 105 automated test cases.
+The table below is the Task 3 snapshot (105 tests). Later work added RAG, UI-helper and MPEP tests. The full suite now has 216 tests, including 37 in `tests/test_mpep_eligibility.py` and 4 in `tests/test_mpep_retriever.py`.
 
 | Component | Tests | Passed |
 |---|---:|---:|
@@ -262,6 +300,10 @@ Before running the complete test suite on a fresh installation, initialize and i
 Run all automated tests:
 
 `python -m pytest tests/ -v`
+
+With `uv`, without creating a project environment:
+
+`uv run --no-project --python 3.12 --with-requirements requirements.txt python -m pytest tests/ -v`
 
 All 105 tests passed during local development.
 
@@ -298,7 +340,7 @@ Additional evaluation details are available in `docs/EVALUATION.md`.
 - HTTP errors and network timeouts are not automatically retried.
 - Response validation does not guarantee factual or legal correctness.
 - Token usage returned by the application covers the successful attempt rather than all attempts.
-- The system does not currently perform automated legal patent validity assessment.
+- The system does not perform automated legal patent validity assessment. The MPEP §2106 module gives only a preliminary, unreviewed reading of each step.
 
 ## 15. Future Development
 

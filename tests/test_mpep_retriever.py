@@ -68,3 +68,42 @@ def test_navigation_is_not_indexed(tmp_path: Path):
         "Patent subject matter eligibility" in passage.text
         for passage in retriever.passages
     )
+
+
+def test_subsection_is_taken_from_numbered_headings(tmp_path: Path):
+    html = """
+    <html><body>
+      <p>Introductory text about subject matter eligibility before
+      any numbered subsection heading appears.</p>
+      <h1 class="page-title">2106.04(d)  Integration of a Judicial
+      Exception Into A Practical Application</h1>
+      <p>Prong Two asks whether the claim integrates the judicial
+      exception into a practical application of that exception.</p>
+      <h1 class="page-title">¶ 7.05  Rejection, 35 U.S.C. 101</h1>
+      <p>Form paragraph text that follows an unnumbered heading and
+      therefore has no reliable subsection.</p>
+      <h1 class="page-title">2131.01  Heading of another section</h1>
+      <p>A heading numbered for a different section is not trusted
+      as a subsection of this file.</p>
+    </body></html>
+    """
+
+    (tmp_path / "2106.html").write_text(html, encoding="utf-8")
+
+    by_text = {
+        passage.text[:12]: passage.subsection
+        for passage in MPEPRetriever(tmp_path).passages
+    }
+
+    assert by_text["Introductory"] is None
+    assert by_text["Prong Two as"] == "2106.04(d)"
+    assert by_text["Form paragra"] is None
+    assert by_text["A heading nu"] is None
+
+
+def test_passage_subsection_is_optional():
+    from src.mpep_retriever import Passage
+
+    passage = Passage("2106", "text", "https://example.com")
+
+    assert passage.subsection is None
