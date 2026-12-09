@@ -227,6 +227,16 @@ Example input:
 
 Design, safeguards and preliminary results: `docs/RAG_EVALUATION.md`.
 
+### Streamlit Interface
+
+Initialize and import the database first (`python init_database.py`, `python import_database.py`), then run from the repository root:
+
+`python -m streamlit run app.py`
+
+The app opens at http://localhost:8501 with tabs for Overview, Patent Explorer, Claims, Data Quality, Prior Art, Patent RAG and Export. Retrieval runs locally. The LLM is called only when you click "Analyze with LLM" or "Ask", and needs `OPENROUTER_API_KEY` in `.env`. Results stay in the browser session, so ordinary page reruns do not repeat LLM calls. Exports never include credentials. After changing `.env`, restart the app.
+
+UI helper logic (no Streamlit needed) is tested in `tests/test_ui_helpers.py`.
+
 ## 12. Automated Testing
 
 The system currently contains 105 automated test cases.
