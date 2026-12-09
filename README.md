@@ -267,17 +267,29 @@ Design, safeguards and preliminary results: `docs/RAG_EVALUATION.md`.
 
 ### Streamlit Interface
 
-Initialize and import the database first (`python init_database.py`, `python import_database.py`), then run from the repository root:
+From the repository root, install the dependencies, initialize and import the SQLite database if needed, and launch the app.
 
-`python -m streamlit run app.py`
+```bash
+python -m pip install -r requirements.txt
+python init_database.py
+python import_database.py
+python -m streamlit run app.py
+```
 
-The app opens at http://localhost:8501 with tabs for Overview, Patent Explorer, Claims, Data Quality, Prior Art, Patent RAG and Export. Retrieval runs locally. The LLM is called only when you click "Analyze with LLM" or "Ask", and needs `OPENROUTER_API_KEY` in `.env`. Results stay in the browser session, so ordinary page reruns do not repeat LLM calls. Exports never include credentials. After changing `.env`, restart the app.
+Open http://localhost:8501. In **MPEP §101 Analysis**, select a patent and claim from SQLite. The tab shows the claim text and any claims it depends on.
 
-UI helper logic (no Streamlit needed) is tested in `tests/test_ui_helpers.py`.
+- **Retrieve MPEP Guidance** searches the local MPEP §2106 corpus. You can inspect numbered excerpts, section and subsection numbers where available, relevance scores, and source links. This action needs no API key.
+- **Analyze with LLM** performs its own retrieval and sends the claim context and excerpts to OpenRouter. It requires `OPENROUTER_API_KEY` in `.env` and runs only when clicked. Review the preliminary Alice/Mayo steps, citations, uncertainty, and any correction history. **Download MPEP analysis JSON** exports the returned result with credential redaction after the action completes successfully.
+
+The tab keeps the latest result of each action during the Streamlit session and shows it when its patent and claim are selected. Reruns and selection changes do not repeat LLM calls. Restart the app after changing `.env`.
+
+The MPEP tab is a research aid and provides no legal opinion or eligibility determination. It uses a local copy of §2106 and lexical retrieval, which may miss relevant guidance. The model sees claims and their dependencies without the specification or prosecution history. Citation validation checks excerpt IDs and leaves substantive groundedness for human review.
+
+The existing Overview, Patent Explorer, Claims, Data Quality, Prior Art, Patent RAG, and Export tabs remain available. UI helpers are tested in `tests/test_ui_helpers.py`, and `tests/test_mpep_streamlit.py` uses Streamlit AppTest and fake LLM responses.
 
 ## 12. Automated Testing
 
-The table below is the Task 3 snapshot (105 tests). Later work added RAG, UI-helper and MPEP tests. The full suite now has 216 tests, including 37 in `tests/test_mpep_eligibility.py` and 4 in `tests/test_mpep_retriever.py`.
+The table below is the Task 3 snapshot (105 tests). The full suite also covers RAG, UI helpers, MPEP retrieval and eligibility validation, and the MPEP Streamlit tab.
 
 | Component | Tests | Passed |
 |---|---:|---:|

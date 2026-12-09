@@ -14,6 +14,14 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from src.mpep_eligibility import (
+    DISCLAIMER,
+    STEPS,
+    STEP_LABELS,
+    EligibilityGenerationError,
+    EligibilityValidationError,
+    MPEPEligibilityAnalyzer,
+)
 from src.patent_database import PatentDatabase
 from src.patent_rag import (
     LEGAL_NOTICE,
@@ -32,10 +40,13 @@ from src.ui_helpers import (
     is_stale,
     load_source_json,
     mapping_rows,
+    mpep_error,
     overview_rows,
     passage_counts,
     quality_rows,
     redact,
+    safe_mpep_result,
+    sanitize_for_export,
     source_rows,
     to_export_json,
 )
@@ -151,7 +162,7 @@ st.warning(
 
 tabs = st.tabs([
     "Overview", "Patent Explorer", "Claims", "Data Quality",
-    "Prior Art", "Patent RAG", "Export",
+    "Prior Art", "Patent RAG", "Export", "MPEP §101 Analysis",
 ])
 
 
@@ -629,3 +640,160 @@ with tabs[6]:
         "Exports are research data, not a patentability, validity or "
         "infringement opinion."
     )
+
+
+def show_mpep_sources(sources):
+    st.markdown("**Retrieved MPEP excerpts**")
+    if not sources:
+        st.info("No MPEP §2106 excerpts were retrieved.")
+    for source in sources:
+        heading = f"[{source['source_id']}] MPEP §{source['section']}"
+        if source["subsection"]:
+            heading += f" · Subsection {source['subsection']}"
+        with st.expander(f"{heading} · Score {source['best_score']:.4f}"):
+            st.write(source["text"])
+            st.markdown(f"[USPTO source]({source['source_url']})")
+
+
+def show_mpep_analysis(result):
+    if result["preliminary_pathway"]:
+        st.caption(result["preliminary_pathway"])
+    if result["steps"]:
+        for step in STEPS:
+            item = result["steps"][step]
+            with st.container(border=True):
+                st.markdown(f"**{STEP_LABELS[step]}**")
+                st.write("Status", item["status"].replace("_", " "))
+                indication = item["indication"]
+                st.write("Indication", indication.replace("_", " ") if indication else "—")
+                if item.get("category"):
+                    st.write("Category", item["category"].replace("_", " "))
+                st.text(item["explanation"])
+                st.write("Citations", ", ".join(item["mpep_source_ids"]) or "None")
+
+    analysis = result["analysis"]
+    if analysis:
+        st.markdown("**Claim summary**")
+        st.text(analysis["claim_summary"])
+        st.markdown("**Missing information**")
+        for item in analysis["missing_information"]:
+            st.text(item)
+        if not analysis["missing_information"]:
+            st.caption("None reported.")
+        st.write("Model-reported confidence", analysis["confidence"])
+        st.markdown("**Uncertainty**")
+        st.text(analysis["uncertainty_note"])
+
+    st.write("Citation ID validation", result["citation_validation"])
+    if result["citation_validation"] == "PASSED":
+        st.caption(result["citation_scope_note"])
+    st.write("Groundedness", result["groundedness"])
+    if result["model"]:
+        st.text(f"Model: {result['model']}")
+    if result["llm_calls"]:
+        with st.expander("LLM calls and corrections"):
+            for call in result["llm_calls"]:
+                st.text(
+                    f"Call {call['call']} ({call['kind']}) · "
+                    f"Model: {call['model']} · Validation: {call['validation']}"
+                )
+    for warning in result["warnings"]:
+        st.warning(warning)
+
+
+def show_mpep_tab():
+    st.subheader("Preliminary Alice/Mayo analysis")
+    st.warning(DISCLAIMER)
+    st.caption(
+        "Guidance comes from the local MPEP §2106 corpus. Lexical retrieval "
+        "can miss relevant passages. The analysis uses claim text and "
+        "dependencies, without the specification or prosecution history."
+    )
+    st.caption(
+        "Retrieval runs locally. Analysis sends the claim context and "
+        "retrieved excerpts to OpenRouter and may request one correction."
+    )
+    patent_id = st.selectbox(
+        "Patent", patent_ids, index=default_index(patent_ids), key="mpep_patent",
+    )
+    st.text(f"{patent_id} · {redact(patents_by_id[patent_id]['title'])}")
+    claims = {
+        claim["claim_number"]: claim for claim in claims_by_patent[patent_id]
+    }
+    if not claims:
+        st.info("No claims stored for this patent.")
+        return
+    number = st.selectbox(
+        "Claim", list(claims), key="mpep_claim",
+        format_func=lambda n: claim_label(claims[n]),
+    )
+    try:
+        context = get_database().get_claim_context(patent_id, number)
+    except Exception as error:  # noqa: BLE001
+        st.error(mpep_error(error))
+        return
+    if context is None:
+        st.error("The selected claim is no longer available in the database.")
+        return
+    st.text_area(
+        "Original claim text", redact(context["selected_claim"]["claim_text"]),
+        height=150, disabled=True,
+    )
+    if context["all_dependencies"]:
+        with st.expander("Dependent claim context"):
+            for claim in context["all_dependencies"]:
+                st.markdown(f"**Claim {claim['claim_number']}**")
+                st.text(redact(claim["claim_text"]))
+
+    state = st.session_state.setdefault("mpep", {})
+    retrieve, analyze = st.columns(2)
+    actions = (
+        ("retrieval", "Retrieve MPEP Guidance", retrieve),
+        ("analysis", "Analyze with LLM", analyze),
+    )
+    for mode, label, column in actions:
+        if column.button(label, key=f"mpep_{mode}"):
+            entry = {"patent_id": patent_id, "claim_number": number}
+            try:
+                with st.spinner(label + "…"):
+                    analyzer = MPEPEligibilityAnalyzer(
+                        database=get_database(), retriever=get_mpep_retriever(),
+                    )
+                    if mode == "retrieval":
+                        data = analyzer.retrieve(patent_id, number)
+                        entry["sources"] = sanitize_for_export(data["sources"])
+                    else:
+                        entry["result"] = safe_mpep_result(
+                            analyzer.analyze(patent_id, number)
+                        )
+            except (EligibilityGenerationError, EligibilityValidationError) as error:
+                entry["error"] = mpep_error(error)
+                if error.result:
+                    entry["result"] = safe_mpep_result(error.result)
+            except Exception as error:  # noqa: BLE001
+                entry["error"] = mpep_error(error)
+            state[mode] = entry
+
+    for mode, title in (("retrieval", "Local retrieval"), ("analysis", "LLM analysis")):
+        entry = state.get(mode)
+        if not entry or is_stale(entry, patent_id, number):
+            continue
+        st.divider()
+        st.markdown(f"### {title}")
+        if entry.get("error"):
+            st.error(entry["error"])
+        if "sources" in entry:
+            show_mpep_sources(entry["sources"])
+        if result := entry.get("result"):
+            show_mpep_sources(result["sources"])
+            show_mpep_analysis(result)
+            if not entry.get("error"):
+                st.download_button(
+                    "Download MPEP analysis JSON", data=to_export_json(result),
+                    file_name=f"mpep_{patent_id}_claim_{number}.json",
+                    mime="application/json", key="mpep_export",
+                )
+
+
+with tabs[7]:
+    show_mpep_tab()
