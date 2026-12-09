@@ -19,7 +19,8 @@ The current implementation focuses on three initial development tasks:
 | Task 1 | Patent collection and preprocessing | Completed |
 | Task 2 | SQLite database and information retrieval | Completed |
 | Task 3 | LLM integration and structured analysis | Implemented and tested |
-| Future phase | Legal knowledge integration and RAG | Planned |
+| RAG Task 1 | Patent RAG: claim-to-prior-art retrieval with cited LLM answers | Implemented; evaluation preliminary (see docs/RAG_EVALUATION.md) |
+| Future phase | Legal knowledge integration (MPEP §101) | Planned |
 | Future phase | Patent validity assessment | Planned |
 
 ## 3. Main Features
@@ -209,6 +210,22 @@ Example input:
 
 - Patent ID: US9692528B2
 - Claim number: 16
+
+### Patent RAG (claim-to-prior-art evidence with citations)
+
+`python rag_analyze.py --claim 1 --retrieval-only` (no API key needed)
+
+`python rag_analyze.py --claim 16 --save results/rag_claim16.json`
+
+`python rag_analyze.py --question "How is a loop switch used in test mode?"`
+
+### Evaluate Patent RAG
+
+`python evaluate_rag.py` (retrieval metrics; labels are unreviewed, so results are preliminary)
+
+`python evaluate_rag.py --generation --save results/rag_eval.json` (uses the API)
+
+Design, safeguards and preliminary results: `docs/RAG_EVALUATION.md`.
 
 ## 12. Automated Testing
 

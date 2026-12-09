@@ -79,3 +79,76 @@ def test_multiple_evidence_results():
     assert first_element[0]["Claim Number"] == 1
     assert first_element[0]["Page"] == 2
     assert first_element[0]["Evidence Status"] == "Candidate - not reviewed"
+
+
+# ==================================================
+# Task 1 (RAG) additions
+# ==================================================
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.claim_matrix import ClaimElement, split_claim_elements
+
+
+TARGET_JSON = (
+    Path(__file__).resolve().parents[1]
+    / "data/patents/US9692528B2.json"
+)
+
+
+def test_split_is_lossless_for_every_target_claim():
+    claims = json.loads(TARGET_JSON.read_text(encoding="utf-8"))["claims"]
+
+    for claim in claims:
+        elements = split_claim_elements(claim["claim_text"])
+        rebuilt = " ".join(element.description for element in elements)
+
+        # No limitation removed, reordered or rewritten.
+        assert rebuilt == " ".join(claim["claim_text"].split())
+
+
+def test_split_real_claim_1():
+    claims = json.loads(TARGET_JSON.read_text(encoding="utf-8"))["claims"]
+    elements = split_claim_elements(claims[0]["claim_text"])
+
+    assert len(elements) >= 4
+    assert [e.element_id for e in elements][:2] == ["E1", "E2"]
+    assert all(e.origin == "auto_split" for e in elements)
+    assert all(e.query for e in elements)
+    assert "ground via a resistor" in elements[-1].description
+
+
+def test_split_prefix_and_dependent_claim():
+    elements = split_claim_elements(
+        "The device according to claim 1, wherein the switch "
+        "is grounded; and the filter is tunable.",
+        id_prefix="C2.E",
+    )
+
+    assert [e.element_id for e in elements] == ["C2.E1", "C2.E2", "C2.E3"]
+    assert elements[0].description == "The device according to claim 1,"
+    assert elements[1].description.startswith("wherein")
+
+
+def test_split_rejects_empty_text():
+    with pytest.raises(ValueError):
+        split_claim_elements("   ")
+
+
+def test_manual_elements_keep_default_origin():
+    assert all(e.origin == "manual" for e in CLAIM_1_ELEMENTS)
+
+
+def test_custom_elements_and_source_file_column():
+    elements = [ClaimElement("X1", "custom element", "custom query")]
+
+    matrix = build_claim_matrix(FakeRetriever(), elements=elements)
+
+    assert len(matrix) == 1
+    assert matrix[0]["Element"] == "X1"
+    assert matrix[0]["Claim Limitation"] == "custom element"
+    # FakeRetriever passages have no source_file attribute.
+    assert matrix[0]["Source File"] is None
