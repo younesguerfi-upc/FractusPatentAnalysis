@@ -1,0 +1,167 @@
+{
+  "description": "Candidate relevance labels for evaluating patent RAG retrieval and generation. A label is a prior-art passage identified by (patent_id, section, claim_number); for abstracts claim_number is null.",
+  "label_policy": "Labels were drafted by reading the prior-art abstracts and claims, NOT from retriever output. Every entry stays 'unreviewed' until a team member checks it and sets review_status to 'reviewed' and fills 'reviewer'. Metrics computed on unreviewed labels are preliminary and must not be reported as verified benchmark results.",
+  "target_patent": "US9692528B2",
+  "entries": [
+    {
+      "id": "C1.E1",
+      "type": "claim_element",
+      "claim_number": 1,
+      "text": "A device for improving receiving and transmitting performance of a radio frequency link, the device comprising",
+      "manual_query": null,
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20090232251A1", "section": "abstract", "claim_number": null},
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 9}
+      ],
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "Preamble only; candidates are devices that test both transmit and receive paths."
+    },
+    {
+      "id": "C1.E2",
+      "type": "claim_element",
+      "claim_number": 1,
+      "text": "a radio frequency transmitting link configured to transmit a signal, a radio frequency receiving link configured to receive a signal transmitted by a base station and a test link configured to test the radio frequency transmitting link and the radio frequency receiving link,",
+      "manual_query": "radio frequency transmitting receiving link",
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 11},
+        {"patent_id": "US20090232251A1", "section": "abstract", "claim_number": null},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 10},
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 9}
+      ],
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "Loop switch connecting transmitter and receiver in test mode (US20090232251A1); separate transmit and receive RF paths with switch unit (US20100158088A1 claim 10)."
+    },
+    {
+      "id": "C1.E3",
+      "type": "claim_element",
+      "claim_number": 1,
+      "text": "wherein, a first node is set between a power amplifier and a contact spring of a first antenna in the radio frequency transmitting link, and the first node is connected to a first on-off port of a radio frequency main switch in the test link;",
+      "manual_query": "first node power amplifier antenna contact spring switch",
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 9}
+      ],
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "At most partial: no prior-art text mentions a power amplifier or contact spring. Transmitter coupled to first end of a loop switch (US20090232251A1 claim 1)."
+    },
+    {
+      "id": "C1.E4",
+      "type": "claim_element",
+      "claim_number": 1,
+      "text": "a second node is set between a receiving filter and a contact spring of a second antenna in the radio frequency receiving link, and the second node is connected to a third on-off port of the radio frequency main switch in the test link;",
+      "manual_query": "second node receiving filter antenna contact spring",
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 10}
+      ],
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "At most partial: receiver coupled to second end of loop switch; receiving filter plus switch unit to receiving antennas."
+    },
+    {
+      "id": "C1.E5",
+      "type": "claim_element",
+      "claim_number": 1,
+      "text": "and a second on-off port of the radio frequency main switch in the test link is connected to ground via a resistor.",
+      "manual_query": "radio frequency switch port ground resistor",
+      "relevant": [],
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "No prior-art abstract or claim mentions 'ground' or 'resistor'. Expected: no relevant passage in this corpus (corpus has no descriptions)."
+    },
+    {
+      "id": "Q1",
+      "type": "question",
+      "text": "How is a loop switch used to test a transmitter and a receiver in a test mode?",
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "abstract", "claim_number": null},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 11}
+      ],
+      "expect_insufficient": false,
+      "review_status": "unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "Q2",
+      "type": "question",
+      "text": "How is the correlation between multiple antennas calculated?",
+      "relevant": [
+        {"patent_id": "US20100158088A1", "section": "abstract", "claim_number": null},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 2},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 3},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 13},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 14},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 15}
+      ],
+      "expect_insufficient": false,
+      "review_status": "unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "Q3",
+      "type": "question",
+      "text": "How is test equipment connected to the antenna test ports of a mobile radio device?",
+      "relevant": [
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 7},
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 9},
+        {"patent_id": "US20100248641A1", "section": "claim", "claim_number": 2}
+      ],
+      "expect_insufficient": false,
+      "review_status": "unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "Q4",
+      "type": "question",
+      "text": "How is a coefficient of a tunable compensation filter adjusted?",
+      "relevant": [
+        {"patent_id": "US20090232251A1", "section": "abstract", "claim_number": null},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 1},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 4},
+        {"patent_id": "US20090232251A1", "section": "claim", "claim_number": 11}
+      ],
+      "expect_insufficient": false,
+      "review_status": "unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "Q5",
+      "type": "question",
+      "text": "Which components filter and down-convert the received radio frequency signal?",
+      "relevant": [
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 10},
+        {"patent_id": "US20100158088A1", "section": "claim", "claim_number": 12}
+      ],
+      "expect_insufficient": false,
+      "review_status": "unreviewed",
+      "reviewer": null
+    },
+    {
+      "id": "X1",
+      "type": "question",
+      "text": "What cathode material composition is used in a lithium-ion battery?",
+      "relevant": [],
+      "expect_insufficient": true,
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "Off-topic control: the LLM should report insufficient evidence."
+    },
+    {
+      "id": "X2",
+      "type": "question",
+      "text": "What tablet dosage is recommended for treating hypertension?",
+      "relevant": [],
+      "expect_insufficient": true,
+      "review_status": "unreviewed",
+      "reviewer": null,
+      "notes": "Off-topic control: the LLM should report insufficient evidence."
+    }
+  ]
+}

@@ -124,3 +124,187 @@ class ResponseValidator:
             )
 
         return True
+
+    # ==================================================
+    # RAG RESPONSE VALIDATION
+    #
+    # These checks verify STRUCTURE and CITATION IDS only.
+    # A valid source id does NOT prove that the cited passage
+    # supports the statement (groundedness). Groundedness must be
+    # reviewed separately.
+    # ==================================================
+
+    RAG_CLAIM_FIELDS = {
+        "claim_summary",
+        "element_mapping",
+        "missing_information"
+    }
+
+    RAG_MAPPING_FIELDS = {
+        "element_id",
+        "support",
+        "source_ids",
+        "explanation"
+    }
+
+    RAG_SUPPORT_VALUES = ("explicit", "partial", "not_found")
+
+    RAG_QUESTION_FIELDS = {
+        "answer",
+        "source_ids",
+        "insufficient_evidence"
+    }
+
+    @staticmethod
+    def _check_fields(obj, required, name):
+
+        if not isinstance(obj, dict):
+            raise ValueError(f"{name} must be a JSON object.")
+
+        missing = required - set(obj.keys())
+
+        if missing:
+            raise ValueError(
+                f"{name}: missing fields: {sorted(missing)}"
+            )
+
+        unexpected = set(obj.keys()) - required
+
+        if unexpected:
+            raise ValueError(
+                f"{name}: unexpected fields: {sorted(unexpected)}"
+            )
+
+    @staticmethod
+    def _check_source_ids(values, allowed_ids, name):
+
+        if not isinstance(values, list):
+            raise ValueError(f"{name}: source_ids must be a list.")
+
+        for value in values:
+
+            if not isinstance(value, str):
+                raise ValueError(
+                    f"{name}: source ids must be strings."
+                )
+
+            if value not in allowed_ids:
+                raise ValueError(
+                    f"{name}: cites unknown source id {value!r}; "
+                    f"retrieved ids are {sorted(allowed_ids)}."
+                )
+
+        if len(set(values)) != len(values):
+            raise ValueError(f"{name}: duplicate source ids.")
+
+    @classmethod
+    def validate_rag_claim_response(
+        cls, response, source_ids, element_ids
+    ):
+
+        allowed_ids = set(source_ids)
+
+        cls._check_fields(
+            response, cls.RAG_CLAIM_FIELDS, "RAG response"
+        )
+
+        summary = response["claim_summary"]
+
+        if not isinstance(summary, str) or not summary.strip():
+            raise ValueError("Invalid claim summary.")
+
+        missing_information = response["missing_information"]
+
+        if not isinstance(missing_information, list) or not all(
+            isinstance(item, str) and item.strip()
+            for item in missing_information
+        ):
+            raise ValueError(
+                "missing_information must be a list of strings."
+            )
+
+        mapping = response["element_mapping"]
+
+        if not isinstance(mapping, list):
+            raise ValueError("element_mapping must be a list.")
+
+        returned_ids = []
+
+        for item in mapping:
+
+            cls._check_fields(
+                item, cls.RAG_MAPPING_FIELDS, "element_mapping item"
+            )
+
+            element_id = item["element_id"]
+            name = f"Element {element_id}"
+
+            returned_ids.append(element_id)
+
+            if item["support"] not in cls.RAG_SUPPORT_VALUES:
+                raise ValueError(
+                    f"{name}: invalid support value "
+                    f"{item['support']!r}."
+                )
+
+            cls._check_source_ids(item["source_ids"], allowed_ids, name)
+
+            if item["support"] == "not_found" and item["source_ids"]:
+                raise ValueError(
+                    f"{name}: 'not_found' must not cite sources."
+                )
+
+            if item["support"] != "not_found" and not item["source_ids"]:
+                raise ValueError(
+                    f"{name}: '{item['support']}' requires "
+                    "at least one source id."
+                )
+
+            explanation = item["explanation"]
+
+            if not isinstance(explanation, str) or not explanation.strip():
+                raise ValueError(f"{name}: invalid explanation.")
+
+        if sorted(returned_ids) != sorted(element_ids):
+            raise ValueError(
+                "element_mapping must contain each element exactly "
+                f"once. Expected {list(element_ids)}, "
+                f"got {returned_ids}."
+            )
+
+        return True
+
+    @classmethod
+    def validate_rag_question_response(cls, response, source_ids):
+
+        cls._check_fields(
+            response, cls.RAG_QUESTION_FIELDS, "RAG response"
+        )
+
+        answer = response["answer"]
+
+        if not isinstance(answer, str) or not answer.strip():
+            raise ValueError("Invalid answer.")
+
+        insufficient = response["insufficient_evidence"]
+
+        if not isinstance(insufficient, bool):
+            raise ValueError(
+                "insufficient_evidence must be true or false."
+            )
+
+        cls._check_source_ids(
+            response["source_ids"], set(source_ids), "Answer"
+        )
+
+        if insufficient and response["source_ids"]:
+            raise ValueError(
+                "An insufficient-evidence answer must not cite sources."
+            )
+
+        if not insufficient and not response["source_ids"]:
+            raise ValueError(
+                "An answer must cite at least one source id."
+            )
+
+        return True
