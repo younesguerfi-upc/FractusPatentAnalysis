@@ -12,6 +12,7 @@ from pathlib import Path
 
 import requests
 
+from src.mpep_eligibility import EligibilityGenerationError, EligibilityValidationError
 from src.patent_rag import RAGValidationError
 
 
@@ -81,6 +82,19 @@ def to_export_json(value, environ=None) -> str:
     )
 
 
+def safe_mpep_result(result):
+    """Keep validation outcomes without diagnostics derived from rejected text."""
+
+    safe = sanitize_for_export(result)
+    for call in safe["llm_calls"]:
+        if (call["validation"] or "").startswith("FAILED:"):
+            call["validation"] = "FAILED"
+    safe["warnings"] = [
+        warning.split(" First error:", 1)[0] for warning in safe["warnings"]
+    ]
+    return safe
+
+
 # ----------------------------------------------
 # Errors
 # ----------------------------------------------
@@ -122,6 +136,29 @@ def friendly_error(error, environ=None) -> str:
     if isinstance(error, ValueError):
         return redact(error, environ)
     return f"Unexpected error ({type(error).__name__}): {redact(error, environ)}"
+
+
+def mpep_error(error) -> str:
+    """Describe MPEP failures without exposing provider or validator details."""
+
+    if isinstance(error, EligibilityValidationError):
+        return "The model response failed MPEP validation after the allowed correction."
+    if isinstance(error, EligibilityGenerationError):
+        cause = error.__cause__
+        if isinstance(cause, ValueError) and str(cause) == "OpenRouter API key is missing.":
+            return "Set OPENROUTER_API_KEY in .env to run LLM analysis."
+        if isinstance(cause, requests.RequestException) and not isinstance(
+            cause, requests.exceptions.InvalidJSONError
+        ):
+            return friendly_error(cause)
+        return "The LLM could not generate a usable response. Please try again."
+    if isinstance(error, sqlite3.Error):
+        return "The patent database could not be read."
+    if isinstance(error, requests.RequestException):
+        return friendly_error(error)
+    if isinstance(error, ValueError):
+        return "Check that the selected patent, claim text, and local MPEP guidance are available."
+    return "MPEP processing failed. The data or model response may be incomplete."
 
 
 # ----------------------------------------------
