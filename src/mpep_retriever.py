@@ -17,6 +17,12 @@ STOPWORDS = {
 }
 
 BLOCK_TAGS = {"p", "h1", "h2", "h3", "h4"}
+
+# An MPEP page-title heading starts with its section number, e.g.
+# "2106.04(d)  Integration of a Judicial Exception ...".
+SUBSECTION_PATTERN = re.compile(
+    r"^(\d{4}(?:\.\d{2})?(?:\([a-z0-9]{1,3}\))*)\s"
+)
 SKIP_TAGS = {"script", "style", "nav", "footer", "header"}
 
 
@@ -25,12 +31,35 @@ class Passage:
     section: str
     text: str
     source_url: str
+    # Most recent numbered <h1> heading, e.g. "2106.04(d)". None when
+    # no heading identifies the subsection reliably.
+    subsection: str | None = None
+
+
+def parse_subsection(heading: str, section: str) -> str | None:
+    """Return "2106.04(d)" from a heading of section 2106, else None."""
+
+    match = SUBSECTION_PATTERN.match(heading)
+
+    if match is None:
+        return None
+
+    number = match.group(1)
+
+    if number == section or number.startswith(section + "."):
+        return number
+
+    return None
 
 
 class MPEPHTMLParser(HTMLParser):
-    def __init__(self):
+    def __init__(self, section: str = ""):
         super().__init__()
+        self.section = section
+        self.subsection = None
         self.blocks = []
+        # Parallel to blocks: the subsection each block belongs to.
+        self.block_subsections = []
         self.current = []
         self.active_tag = None
         self.skip_depth = 0
@@ -63,8 +92,14 @@ class MPEPHTMLParser(HTMLParser):
         if tag == self.active_tag:
             text = " ".join("".join(self.current).split())
 
+            if tag == "h1":
+                # Unnumbered headings (e.g. form paragraphs) reset the
+                # subsection to None instead of guessing.
+                self.subsection = parse_subsection(text, self.section)
+
             if len(text) >= 50:
                 self.blocks.append(text)
+                self.block_subsections.append(self.subsection)
 
             self.current = []
             self.active_tag = None
@@ -90,12 +125,14 @@ def load_passages(
     for path in sorted(directory.glob("*.html")):
         section = path.stem
 
-        parser = MPEPHTMLParser()
+        parser = MPEPHTMLParser(section)
         parser.feed(path.read_text(encoding="utf-8"))
 
         url = MPEP_URL.format(section)
 
-        for block in parser.blocks:
+        for block, subsection in zip(
+            parser.blocks, parser.block_subsections
+        ):
             words = block.split()
 
             # Split long paragraphs into smaller passages.
@@ -110,7 +147,9 @@ def load_passages(
             for word in words:
                 if current and size + len(word) + 1 > chunk_size:
                     passages.append(
-                        Passage(section, " ".join(current), url)
+                        Passage(
+                            section, " ".join(current), url, subsection
+                        )
                     )
                     current = []
                     size = 0
@@ -120,7 +159,7 @@ def load_passages(
 
             if current:
                 passages.append(
-                    Passage(section, " ".join(current), url)
+                    Passage(section, " ".join(current), url, subsection)
                 )
 
     return passages
