@@ -90,7 +90,17 @@ def test_explicit_analysis_persists_and_exports_safely(app, monkeypatch):
     client.assert_called_once()
     assert generate.call_count == 2
     assert "CORRECTION REQUEST" in generate.call_args.args[0]
-    assert any("Step 2B" in item.value for item in app.markdown)
+    workflow = [item.value for item in app.markdown]
+    assert any("Step 2B" in item for item in workflow)
+    assert workflow.count("↓") == 3
+    assert len([item for item in app.expander
+                if item.label.startswith("Explanation and citations · ")]) == 4
+    assert any("1 applicable · 2 not applicable · 1 insufficient information" in item.value
+               for item in app.caption)
+    for badge in (":blue-badge[Applicable]", ":gray-badge[Not applicable]",
+                  ":orange-badge[Insufficient information]"):
+        assert badge in workflow
+    assert any("[M1] MPEP §2106" in item.value for item in app.text)
 
     app.run()
     assert not app.exception

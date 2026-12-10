@@ -265,7 +265,7 @@ Assumptions and limitations:
 
 Design, safeguards and preliminary results: `docs/RAG_EVALUATION.md`.
 
-### Streamlit Interface
+### FRACTUS Patent Intelligence Dashboard (Streamlit)
 
 From the repository root, install the dependencies, initialize and import the SQLite database if needed, and launch the app.
 
@@ -276,7 +276,16 @@ python import_database.py
 python -m streamlit run app.py
 ```
 
-Open http://localhost:8501. In **MPEP §101 Analysis**, select a patent and claim from SQLite. The tab shows the claim text and any claims it depends on.
+Open http://localhost:8501. The dashboard follows Streamlit's light or dark theme.
+
+- **Overview** shows six totals from SQLite. Stacked bars compare independent and dependent claims by patent, ordered by total claims with patent ID as the tie-breaker. The donut shows the count and share of each type. Hover for exact values. The dependency distribution counts claims by their number of direct parents, including zero. The ranked chart shows up to eight parent claims with the most direct dependents.
+- **Patent Dataset Insights** reports claims divided by patents, stored dependency records divided by claims (including claims with zero parents), dependent claims divided by all claims, and the patent IDs tied for the most claims. Claim-based averages and percentages are omitted when there are no claims. Data-quality bars count one passed, failed, or unavailable outcome per patent per check, using SQLite and source JSON validation records.
+- **Claims** keeps the layered dependency graph and the claim details panel. Click a node or use the selector to inspect claim text, direct parents, and the full dependency chain. Hover for the claim type and direct parent and dependent counts. A gold outline marks the selected claim and gold lines mark its direct relationships. Scroll to zoom, drag to pan, and use **Reset graph view** to restore the viewport while keeping the selected claim.
+- **Patent RAG** shows a source-only evidence heatmap. Hover for passage details, citation or retrieval context, and element-query TF-IDF similarity when recorded. Click a status in the legend to emphasize it. Where multiple source patents are available, **Filter sources by patent** narrows the heatmap and the ranked relevance chart together. Relevance uses the best TF-IDF similarity for each passage across the retrieval queries. The coverage table counts distinct retrieved source IDs per element.
+- **Evidence status by element** shows counts for explicit support, partial support, not found, and not evaluated across the full RAG result. Only cited source cells inherit explicit or partial judgments from validated model output. Uncited pairs and retrieval-only results remain unevaluated. “Not found” is an element-level judgment limited to the retrieved set. Similarity scores measure text relevance and do not establish legal support or confidence.
+- **MPEP §101 Analysis** shows the four Alice/Mayo stages in order, with a summary of the model-reported stage statuses. Expand each stage for its explanation and citation references, and open the retrieved excerpts by source ID. The workflow retains the uncertainty information and legal disclaimer.
+
+In **MPEP §101 Analysis**, the two actions are:
 
 - **Retrieve MPEP Guidance** searches the local MPEP §2106 corpus. You can inspect numbered excerpts, section and subsection numbers where available, relevance scores, and source links. This action needs no API key.
 - **Analyze with LLM** performs its own retrieval and sends the claim context and excerpts to OpenRouter. It requires `OPENROUTER_API_KEY` in `.env` and runs only when clicked. Review the preliminary Alice/Mayo steps, citations, uncertainty, and any correction history. **Download MPEP analysis JSON** exports the returned result with credential redaction after the action completes successfully.
@@ -285,7 +294,7 @@ The tab keeps the latest result of each action during the Streamlit session and 
 
 The MPEP tab is a research aid and provides no legal opinion or eligibility determination. It uses a local copy of §2106 and lexical retrieval, which may miss relevant guidance. The model sees claims and their dependencies without the specification or prosecution history. Citation validation checks excerpt IDs and leaves substantive groundedness for human review.
 
-The existing Overview, Patent Explorer, Claims, Data Quality, Prior Art, Patent RAG, and Export tabs remain available. UI helpers are tested in `tests/test_ui_helpers.py`, and `tests/test_mpep_streamlit.py` uses Streamlit AppTest and fake LLM responses.
+The existing Overview, Patent Explorer, Claims, Data Quality, Prior Art, Patent RAG, and Export tabs remain available. Dashboard helpers and UI flows are tested in `tests/test_dashboard.py`. Streamlit tests use local data and fake LLM responses.
 
 ## 12. Automated Testing
 

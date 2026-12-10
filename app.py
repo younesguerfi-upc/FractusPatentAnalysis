@@ -14,6 +14,24 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from src.dashboard import (
+    CLAIM_COLORS,
+    EVIDENCE_COLORS,
+    STAGE_COLORS,
+    claim_graph,
+    claims_chart,
+    claim_type_chart,
+    count_chart,
+    dataset_insights,
+    dependency_counts,
+    evidence_data,
+    evidence_heatmap,
+    quality_chart,
+    quality_counts,
+    ranked_parent_claims,
+    relevance_chart,
+    source_scores,
+)
 from src.mpep_eligibility import (
     DISCLAIMER,
     STEPS,
@@ -52,7 +70,7 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="Fractus | Patent Explorer", page_icon="📄", layout="wide"
+    page_title="FRACTUS | Patent Intelligence", layout="wide"
 )
 
 DB_PATH = PROJECT_ROOT / "database" / "fractus.db"
@@ -98,7 +116,17 @@ def load_database_snapshot():
     db = get_database()
     patents = db.get_all_patents()
     claims = {p["patent_id"]: db.get_claims(p["patent_id"]) for p in patents}
-    return db.get_statistics(), patents, claims
+    parents = {
+        patent_id: {
+            claim["claim_number"]: [
+                parent["claim_number"] for parent in
+                db.get_direct_dependencies(patent_id, claim["claim_number"])
+            ]
+            for claim in patent_claims
+        }
+        for patent_id, patent_claims in claims.items()
+    }
+    return db.get_statistics(), patents, claims, parents
 
 
 @st.cache_data
@@ -124,7 +152,7 @@ def show_error(error):
 # Header and database check
 # ==================================================
 
-st.title("Fractus Challenge | Patent Explorer")
+st.title("FRACTUS Patent Intelligence")
 st.caption(
     "UPC AI4CI · Patent database, prior-art retrieval and RAG · "
     "No legal conclusions are generated"
@@ -136,7 +164,7 @@ if problem:
     st.stop()
 
 try:
-    statistics, patents, claims_by_patent = load_database_snapshot()
+    statistics, patents, claims_by_patent, parents_by_patent = load_database_snapshot()
 except Exception as error:  # noqa: BLE001 - shown to the user safely
     show_error(error)
     st.stop()
@@ -144,15 +172,6 @@ except Exception as error:  # noqa: BLE001 - shown to the user safely
 patent_ids = [p["patent_id"] for p in patents]
 patents_by_id = {p["patent_id"]: p for p in patents}
 source_json = load_json_documents()
-
-a, b, c, d = st.columns(4)
-a.metric("Patents", statistics["patents"])
-b.metric("Claims", statistics["claims"])
-c.metric("Claim dependencies", statistics["claim_dependencies"])
-d.metric(
-    "Prior-art documents",
-    sum(p["category"] == "prior_art" for p in patents),
-)
 
 st.warning(
     "Research aid only. Retrieved documents and LLM output are not proof "
@@ -173,12 +192,73 @@ tabs = st.tabs([
 with tabs[0]:
     st.subheader("Dataset overview")
     rows = overview_rows(patents, claims_by_patent)
-    show_table(rows)
-    st.subheader("Claims per patent")
-    st.bar_chart(
-        pd.DataFrame(rows).set_index("Patent")[["Independent", "Dependent"]]
-    )
-    st.caption("Counts come from the SQLite database.")
+    quality = quality_rows(patents, claims_by_patent, source_json)
+    claim_types = {kind: sum(row[kind] for row in rows) for kind in CLAIM_COLORS}
+    metrics = [
+        ("Total patents", statistics["patents"]),
+        ("Total claims", statistics["claims"]),
+        ("Independent claims", claim_types["Independent"]),
+        ("Dependent claims", claim_types["Dependent"]),
+        ("Claim dependencies", statistics["claim_dependencies"]),
+        ("Prior-art documents", sum(p.get("category") == "prior_art" for p in patents)),
+    ]
+    for offset in range(0, len(metrics), 3):
+        for column, (label, value) in zip(st.columns(3), metrics[offset:offset + 3]):
+            column.metric(label, value, border=True)
+
+    left, right = st.columns([3, 2])
+    with left:
+        st.subheader("Claims per patent")
+        st.altair_chart(claims_chart(rows), width="stretch")
+    with right:
+        st.subheader("Claim type distribution")
+        if statistics["claims"]:
+            st.altair_chart(claim_type_chart(claim_types), width="stretch")
+        else:
+            st.info("No claims stored.")
+
+    st.subheader("Claim dependencies")
+    left, right = st.columns([2, 3])
+    with left:
+        st.markdown("**Direct parents per claim**")
+        counts = dependency_counts(claims_by_patent, parents_by_patent)
+        if counts:
+            st.altair_chart(count_chart(counts, "Direct parents", "Claims"), width="stretch")
+            st.caption("Includes claims with zero direct parents.")
+        else:
+            st.info("No claims stored.")
+    with right:
+        st.markdown("**Most referenced claims**")
+        ranking = ranked_parent_claims(parents_by_patent)
+        if ranking:
+            st.altair_chart(count_chart(
+                ranking, "Label", "Direct dependents", details=("Patent", "Claim"),
+            ), width="stretch")
+            st.caption("Up to eight claims ranked by the number of claims that directly reference them.")
+        else:
+            st.info("No direct dependencies stored.")
+
+    st.subheader("Data quality checks")
+    checks = quality_counts(quality)
+    if checks:
+        st.altair_chart(quality_chart(checks), width="stretch")
+        st.caption("Each check counts one outcome per patent from SQLite and source JSON.")
+
+    st.subheader("Patent Dataset Insights")
+    insights = dataset_insights(rows, statistics["claim_dependencies"])
+    average = insights["average_dependencies"]
+    share = insights["dependent_share"]
+    with st.container(border=True):
+        st.write(f"**{insights['average_claims']:.1f}** claims per patent on average")
+        if average is not None:
+            st.write(f"**{average:.2f}** direct dependencies per claim on average")
+        if share is not None:
+            st.write(f"**{share:.1%}** of claims are dependent")
+        if insights["most_claims"]:
+            leaders = ", ".join(insights["most_claims"])
+            st.write(f"Most claims recorded **{insights['maximum']}** · {leaders}")
+    with st.expander("Patent inventory"):
+        show_table(rows)
 
 
 # ==================================================
@@ -228,11 +308,36 @@ with tabs[2]:
         st.info("No claims stored for this patent.")
     else:
         numbers = [cl["claim_number"] for cl in claims]
-        number = st.selectbox(
-            "Claim", numbers, key="claims_number",
+        claim_key = f"claims_number_{claims_patent}"
+        view_key = f"claim_graph_view_{claims_patent}"
+
+        def reset_graph_view():
+            st.session_state[view_key] = st.session_state.get(view_key, 0) + 1
+
+        st.subheader("Claim dependencies")
+        controls, reset = st.columns([3, 1], vertical_alignment="bottom")
+        number = controls.selectbox(
+            "Claim", numbers, key=claim_key, on_change=reset_graph_view,
             format_func=lambda n: claim_label(
                 next(cl for cl in claims if cl["claim_number"] == n)
             ),
+        )
+        reset.button("Reset graph view", key="reset_claim_graph", on_click=reset_graph_view)
+        graph_key = f"dependency_graph_{claims_patent}_{st.session_state.get(view_key, 0)}"
+
+        def select_graph_claim():
+            selected = st.session_state[graph_key]["selection"]["claim_node"]
+            if selected and selected[0]["Claim"] in numbers:
+                st.session_state[claim_key] = selected[0]["Claim"]
+
+        st.caption(
+            "Select a node to inspect it. The gold outline marks the selected claim, "
+            "and gold lines connect its direct parents and dependents. Scroll to zoom and drag to pan."
+        )
+        st.altair_chart(
+            claim_graph(claims, parents_by_patent[claims_patent], number),
+            key=graph_key, on_select=select_graph_claim, selection_mode="claim_node",
+            width="stretch",
         )
         db = get_database()
         claim = db.get_claim(claims_patent, number)
@@ -249,14 +354,14 @@ with tabs[2]:
             height=220, disabled=True,
         )
         with st.expander("Raw claim text as collected"):
-            st.write(claim["raw_claim_text"])
+            st.write(claim.get("raw_claim_text") or "—")
 
         st.markdown(
             "**Depends directly on:** "
             + (", ".join(
                 str(cl["claim_number"])
                 for cl in context["direct_dependencies"]
-            ) or "none (independent)")
+            ) or "none recorded")
         )
         st.markdown(
             "**Full dependency chain:** "
@@ -391,11 +496,63 @@ def show_elements(elements):
     st.markdown(
         "**Provisional elements** (automatic split, not legal construction)"
     )
-    show_table([
-        {"Element": e["element_id"], "Text": e["text"],
-         "Sources": ", ".join(e["retrieved_source_ids"]) or "-"}
-        for e in elements
-    ])
+    rows = []
+    for element in elements:
+        ids = list(dict.fromkeys(element.get("retrieved_source_ids") or []))
+        rows.append({
+            "Element": element["element_id"], "Text": element["text"],
+            "Retrieved sources": len(ids), "Source IDs": ", ".join(ids) or "—",
+        })
+    show_table(rows)
+    if rows:
+        without_sources = sum(row["Retrieved sources"] == 0 for row in rows)
+        st.caption(f"{without_sources} of {len(rows)} elements had no retrieved source.")
+
+
+def show_relevance(scores):
+    if scores:
+        st.markdown("**Source relevance**")
+        st.altair_chart(relevance_chart(scores, patent_ids), width="stretch")
+        st.caption(
+            "Each passage is ranked by its best TF-IDF similarity across the retrieval queries. "
+            "Evidence support is assessed separately."
+        )
+
+
+def show_evidence(result, mode):
+    cells, scores, distribution = evidence_data(result)
+    if not any(row["Elements"] for row in distribution):
+        st.info("No claim elements are available to visualize.")
+        return
+    st.markdown("**Claim element-to-source evidence**")
+    if cells:
+        source_patents = sorted({cell["Patent"] for cell in cells})
+        if len(source_patents) > 1:
+            selected_patent = st.selectbox(
+                "Filter sources by patent", [None, *source_patents],
+                format_func=lambda value: value or "All source patents",
+                key=f"rag_source_filter_{mode}_{result.get('patent_id')}_{result.get('claim_number')}",
+            )
+            if selected_patent:
+                cells = [cell for cell in cells if cell["Patent"] == selected_patent]
+                scores = [row for row in scores if row["Patent"] == selected_patent]
+        st.altair_chart(evidence_heatmap(cells), width="stretch")
+        st.caption(
+            "Click a legend entry to emphasize that status. Hover for citation, passage, "
+            "and retrieval details. Not evaluated is a support status. The tooltip also shows "
+            "whether the passage was retrieved for that element."
+        )
+    else:
+        st.info("No retrieved sources to compare.")
+    st.markdown("**Evidence status by element**")
+    st.altair_chart(count_chart(distribution, "Status", "Elements", EVIDENCE_COLORS),
+                    width="stretch")
+    st.caption(
+        "An element marked Not found had no reported support in the retrieved set. "
+        "Uncited pairs and retrieval-only results remain Not evaluated. "
+        "Counts cover all elements in this result."
+    )
+    show_relevance(scores)
 
 
 def show_analysis(result):
@@ -436,7 +593,7 @@ with tabs[5]:
         "Patent", patent_ids,
         index=default_index(patent_ids), key="rag_patent",
     )
-    rag_numbers = [cl["claim_number"] for cl in claims_by_patent[rag_patent]]
+    rag_numbers = [cl["claim_number"] for cl in claims_by_patent.get(rag_patent, [])]
     rag_claim = col2.selectbox("Claim", rag_numbers, key="rag_claim")
     top_k = col3.number_input("Top-k", 1, 10, 3, key="rag_top_k")
 
@@ -447,7 +604,7 @@ with tabs[5]:
         )
 
     b1, b2 = st.columns(2)
-    if b1.button("Retrieve evidence (no LLM)", key="btn_retrieve"):
+    if b1.button("Retrieve evidence (no LLM)", key="btn_retrieve", disabled=rag_claim is None):
         try:
             with st.spinner("Retrieving..."):
                 data = get_rag(int(top_k)).retrieve_for_claim(
@@ -474,17 +631,17 @@ with tabs[5]:
                 "data": None, "error": friendly_error(error),
             }
 
-    if b2.button("Analyze with LLM", key="btn_analyze", type="primary"):
+    if b2.button("Analyze with LLM", key="btn_analyze", type="primary", disabled=rag_claim is None):
         entry = {"patent_id": rag_patent, "claim_number": rag_claim,
                  "result": None, "error": None, "raw_response": None}
         try:
             with st.spinner("Calling the LLM (may take a minute)..."):
-                entry["result"] = get_rag(int(top_k)).analyze_claim(
-                    rag_patent, rag_claim
+                entry["result"] = sanitize_for_export(
+                    get_rag(int(top_k)).analyze_claim(rag_patent, rag_claim)
                 )
         except RAGValidationError as error:
             entry["error"] = friendly_error(error)
-            entry["result"] = error.result
+            entry["result"] = sanitize_for_export(error.result)
             entry["raw_response"] = redact(error.raw_response or "")
         except Exception as error:  # noqa: BLE001
             entry["error"] = friendly_error(error)
@@ -502,11 +659,12 @@ with tabs[5]:
         if retrieval["error"]:
             st.error(retrieval["error"])
         else:
-            data = retrieval["data"]
+            data = sanitize_for_export(retrieval["data"])
             st.text_area(
                 "Original claim text", data["original_claim_text"],
                 height=150, disabled=True, key="rag_retrieval_claim",
             )
+            show_evidence(data, "retrieval")
             show_elements(data["elements"])
             show_sources(data["sources"], data["excluded_target_passages"])
             st.caption(
@@ -531,6 +689,7 @@ with tabs[5]:
                 "Original claim text", result["original_claim_text"],
                 height=150, disabled=True, key="rag_analysis_claim",
             )
+            show_evidence(result, "analysis")
             show_elements(result["elements"])
             show_sources(result["sources"], result["excluded_target_passages"])
             show_analysis(result)
@@ -551,8 +710,8 @@ with tabs[5]:
         else:
             try:
                 with st.spinner("Calling the LLM..."):
-                    entry["result"] = get_rag(int(top_k)).ask(
-                        question, exclude_patent_id=TARGET_PATENT_ID
+                    entry["result"] = sanitize_for_export(
+                        get_rag(int(top_k)).ask(question, exclude_patent_id=TARGET_PATENT_ID)
                     )
             except RAGValidationError as error:
                 entry["error"] = friendly_error(error)
@@ -579,6 +738,7 @@ with tabs[5]:
                 f"insufficient evidence: {result['insufficient_evidence']}"
             )
             show_sources(result["sources"], result["excluded_target_passages"])
+            show_relevance(source_scores(result.get("sources") or []))
             for warning in result["warnings"]:
                 st.warning(warning)
             st.caption(f"Groundedness: {result['groundedness']}")
@@ -647,29 +807,59 @@ def show_mpep_sources(sources):
     if not sources:
         st.info("No MPEP §2106 excerpts were retrieved.")
     for source in sources:
-        heading = f"[{source['source_id']}] MPEP §{source['section']}"
-        if source["subsection"]:
-            heading += f" · Subsection {source['subsection']}"
-        with st.expander(f"{heading} · Score {source['best_score']:.4f}"):
-            st.write(source["text"])
-            st.markdown(f"[USPTO source]({source['source_url']})")
+        heading = mpep_citation(source)
+        score = source.get("best_score")
+        if isinstance(score, (int, float)):
+            heading += f" · Score {score:.4f}"
+        with st.expander(heading):
+            st.write(source.get("text") or "Excerpt unavailable.")
+            if source.get("source_url"):
+                st.markdown(f"[USPTO source]({source['source_url']})")
+
+
+def mpep_citation(source):
+    citation = f"[{source.get('source_id', '—')}] MPEP §{source.get('section') or '—'}"
+    if source.get("subsection"):
+        citation += f" · Subsection {source['subsection']}"
+    return citation
 
 
 def show_mpep_analysis(result):
     if result["preliminary_pathway"]:
         st.caption(result["preliminary_pathway"])
-    if result["steps"]:
-        for step in STEPS:
-            item = result["steps"][step]
+    if result.get("steps"):
+        steps = result["steps"]
+        stages = [steps.get(step) or {} for step in STEPS]
+        totals = [
+            f"{sum(item.get('status') == status for item in stages)} {status.replace('_', ' ')}"
+            for status in STAGE_COLORS
+        ]
+        unevaluated = sum(item.get("status") not in STAGE_COLORS for item in stages)
+        if unevaluated:
+            totals.append(f"{unevaluated} not evaluated")
+        st.caption("Stage status summary · " + " · ".join(totals))
+        sources = {source.get("source_id"): source for source in result.get("sources") or []}
+        for index, (step, item) in enumerate(zip(STEPS, stages)):
+            if index:
+                st.markdown("↓")
             with st.container(border=True):
                 st.markdown(f"**{STEP_LABELS[step]}**")
-                st.write("Status", item["status"].replace("_", " "))
-                indication = item["indication"]
-                st.write("Indication", indication.replace("_", " ") if indication else "—")
-                if item.get("category"):
-                    st.write("Category", item["category"].replace("_", " "))
-                st.text(item["explanation"])
-                st.write("Citations", ", ".join(item["mpep_source_ids"]) or "None")
+                status = item.get("status")
+                badge = status.replace("_", " ").capitalize() if status in STAGE_COLORS else "Not evaluated"
+                st.badge(badge, color=STAGE_COLORS.get(status, "gray"))
+                if indication := item.get("indication"):
+                    st.caption(indication.replace("_", " ").capitalize())
+                with st.expander(f"Explanation and citations · {STEP_LABELS[step]}"):
+                    if item.get("category"):
+                        st.write("Category", item["category"].replace("_", " "))
+                    st.write(item.get("explanation") or "No explanation available.")
+                    citations = item.get("mpep_source_ids") or []
+                    if citations:
+                        for source_id in citations:
+                            source = sources.get(source_id)
+                            st.text(mpep_citation(source) if source else source_id)
+                    else:
+                        st.caption("No excerpts cited.")
 
     analysis = result["analysis"]
     if analysis:
@@ -785,8 +975,8 @@ def show_mpep_tab():
         if "sources" in entry:
             show_mpep_sources(entry["sources"])
         if result := entry.get("result"):
-            show_mpep_sources(result["sources"])
             show_mpep_analysis(result)
+            show_mpep_sources(result["sources"])
             if not entry.get("error"):
                 st.download_button(
                     "Download MPEP analysis JSON", data=to_export_json(result),
