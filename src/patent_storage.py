@@ -6,12 +6,15 @@ from pathlib import Path
 
 class PatentStorage:
 
-    def __init__(self, category="patents"):
+    def __init__(self, category="patents", *, project_root=None):
 
         if category not in ("patents", "prior_art"):
             raise ValueError("Invalid storage category.")
 
-        self.project_root = Path(__file__).resolve().parent.parent
+        self.project_root = (
+            Path(__file__).resolve().parent.parent
+            if project_root is None else Path(project_root)
+        )
 
         self.storage_dir = (
             self.project_root / "data" / category
