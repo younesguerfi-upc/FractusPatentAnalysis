@@ -3,6 +3,7 @@ import json
 import sqlite3
 from types import SimpleNamespace
 
+import pytest
 import requests
 
 from src.patent_rag import RAGValidationError
@@ -100,34 +101,77 @@ def test_friendly_error_for_validation_missing_module_and_file():
 # Database checks
 # ==================================================
 
+@pytest.fixture
+def database_path(tmp_path):
+    path = tmp_path / "fractus #1.db"
+    with sqlite3.connect(path) as conn:
+        for table, count in (("patents", 4), ("claims", 61), ("claim_dependencies", 50)):
+            conn.execute(f"CREATE TABLE {table} (id INTEGER PRIMARY KEY)")
+            conn.executemany(f"INSERT INTO {table} (id) VALUES (?)",
+                             ((number,) for number in range(1, count + 1)))
+    return path
+
+
 def test_database_problem_missing_file_is_not_created(tmp_path):
     path = tmp_path / "missing.db"
 
     message = database_problem(path)
 
     assert "not found" in message
-    assert "init_database.py" in message
+    assert "bootstraps a missing database" in message
     assert not path.exists()
 
 
-def test_database_problem_empty_and_ok(tmp_path):
-    path = tmp_path / "f.db"
-    with sqlite3.connect(path) as conn:
-        conn.execute("CREATE TABLE patents (patent_id TEXT)")
-        conn.execute("CREATE TABLE claims (claim_id INTEGER)")
+def test_database_problem_missing_claim_dependencies(database_path):
+    with sqlite3.connect(database_path) as conn:
+        conn.execute("DROP TABLE claim_dependencies")
+        conn.execute("CREATE VIEW claim_dependencies AS SELECT id FROM claims")
 
-    assert "no patents" in database_problem(path)
-
-    with sqlite3.connect(path) as conn:
-        conn.execute("INSERT INTO patents VALUES ('US1')")
-
-    assert database_problem(path) is None
+    message = database_problem(database_path)
+    assert "Missing required database tables: claim_dependencies." in message
+    assert "restart Streamlit" in message
 
 
 def test_database_problem_without_tables(tmp_path):
     path = tmp_path / "f.db"
     sqlite3.connect(path).close()
-    assert "no patent tables" in database_problem(path)
+    assert "Missing required database tables: patents, claims, claim_dependencies." in database_problem(path)
+
+
+@pytest.mark.parametrize(("table", "expected"), [
+    ("patents", 4), ("claims", 61), ("claim_dependencies", 50),
+])
+def test_database_problem_rejects_incorrect_counts(database_path, table, expected):
+    with sqlite3.connect(database_path) as conn:
+        conn.execute(f"DELETE FROM {table} WHERE id = 1")
+    before = database_path.read_bytes()
+
+    message = database_problem(database_path)
+
+    for name, count in (("patents", 4), ("claims", 61), ("claim_dependencies", 50)):
+        actual = expected - 1 if name == table else count
+        assert f"{name} expected {count}, found {actual}" in message
+    assert database_path.read_bytes() == before
+
+
+def test_database_problem_accepts_valid_database_read_only(database_path, monkeypatch):
+    connect = sqlite3.connect
+
+    def read_only_connection(database, *, uri):
+        assert database.endswith("?mode=ro")
+        assert uri is True
+        return connect(database, uri=uri)
+
+    monkeypatch.setattr(sqlite3, "connect", read_only_connection)
+    assert database_problem(database_path) is None
+
+
+def test_database_problem_unreadable_error_is_safe(tmp_path):
+    path = tmp_path / "fractus.db"
+    path.write_text("invalid SQLite file")
+    message = database_problem(path)
+    assert "could not be read" in message
+    assert str(path) not in message
 
 
 def test_default_index():

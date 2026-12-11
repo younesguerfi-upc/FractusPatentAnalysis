@@ -33,7 +33,7 @@ def test_missing_database_displays_setup_message(app, monkeypatch, tmp_path):
     monkeypatch.setattr(patent_rag, "PROJECT_ROOT", tmp_path)
     app.run()
     assert not app.exception
-    assert any("Database not found" in item.value for item in app.error)
+    assert any("Restore data/patents/US9692528B2.json" in item.value for item in app.error)
     assert not (tmp_path / "database" / "fractus.db").exists()
 
 

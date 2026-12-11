@@ -1,6 +1,7 @@
 """Verify dashboard chart semantics and the Streamlit entry point."""
 
 import json
+import shutil
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -28,6 +29,7 @@ from src.dashboard import (
     source_scores,
 )
 from src.patent_database import PatentDatabase
+from src.patent_storage import PatentStorage
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -246,7 +248,7 @@ def test_overview_metrics_match_sqlite_and_claim_details_change(app):
     assert any(item.value == other_patent["title"] for item in app.subheader)
 
 
-def test_empty_claims_keep_dashboard_and_exports_available(app, monkeypatch, tmp_path):
+def test_incomplete_database_is_rejected_without_overwriting(app, monkeypatch, tmp_path):
     (tmp_path / "database").mkdir()
     db = PatentDatabase(tmp_path / "database/fractus.db")
     db.create_tables()
@@ -256,12 +258,15 @@ def test_empty_claims_keep_dashboard_and_exports_available(app, monkeypatch, tmp
             VALUES ('P1', 'A patent', '', '', 'target')
         """)
     monkeypatch.setattr(patent_rag, "PROJECT_ROOT", tmp_path)
+    before = db.db_path.read_bytes()
+
     app.run()
+
     assert not app.exception
-    assert any(metric.label == "Total claims" and metric.value == "0" for metric in app.metric)
-    assert app.button(key="btn_retrieve").disabled
-    assert app.button(key="btn_analyze").disabled
-    assert len(app.get("download_button")) == 2
+    assert any("claims expected 61, found 0" in item.value for item in app.error)
+    assert not app.tabs
+    assert not app.get("download_button")
+    assert db.db_path.read_bytes() == before
 
 
 def test_rag_charts_and_exports_with_mocked_analysis(app, monkeypatch):
@@ -350,3 +355,84 @@ def test_row_charts_serialize_with_empty_data(chart):
     assert spec["autosize"] == {"type": "fit-x", "contains": "padding"}
     assert spec["height"] >= 95
     assert all(not dataset for dataset in spec["datasets"].values())
+
+
+@pytest.fixture
+def bundled_project(monkeypatch, tmp_path):
+    for folder in ("patents", "prior_art", "mpep"):
+        shutil.copytree(ROOT / "data" / folder, tmp_path / "data" / folder)
+    monkeypatch.setattr(patent_rag, "PROJECT_ROOT", tmp_path)
+    return tmp_path
+
+
+def test_first_startup_imports_exact_bundled_database(app, bundled_project):
+    db_path = bundled_project / "database" / "fractus.db"
+    assert not db_path.exists()
+
+    app.run()
+
+    assert not app.exception
+    assert not app.error
+    database = PatentDatabase(db_path)
+    assert database.get_statistics() == {
+        "patents": 4, "claims": 61, "claim_dependencies": 50,
+    }
+    assert {patent["patent_id"]: patent["category"] for patent in database.get_all_patents()} == {
+        "US9692528B2": "target",
+        "US20090232251A1": "prior_art",
+        "US20100158088A1": "prior_art",
+        "US20100248641A1": "prior_art",
+    }
+    assert len(app.tabs) == 8
+
+
+def test_repeated_startup_skips_the_import(app, bundled_project, monkeypatch):
+    app.run()
+    assert not app.exception
+    assert not app.error
+    db_path = bundled_project / "database" / "fractus.db"
+    before = db_path.stat()
+    load_patent = Mock(side_effect=AssertionError("Existing database must not be reimported"))
+    monkeypatch.setattr(PatentStorage, "load_patent", load_patent)
+
+    app.run()
+    fresh_session = AppTest.from_file(str(ROOT / "app.py")).run()
+
+    assert not app.exception and not app.error
+    assert not fresh_session.exception and not fresh_session.error
+    load_patent.assert_not_called()
+    after = db_path.stat()
+    assert (after.st_ino, after.st_mtime_ns) == (before.st_ino, before.st_mtime_ns)
+
+
+def test_missing_source_leaves_no_database_and_allows_retry(app, bundled_project):
+    source = bundled_project / "data" / "prior_art" / "US20100248641A1.json"
+    backup = source.with_suffix(".backup")
+    source.rename(backup)
+    db_path = bundled_project / "database" / "fractus.db"
+
+    app.run()
+
+    assert not app.exception
+    assert any("Restore data/prior_art/US20100248641A1.json" in item.value
+               for item in app.error)
+    assert not db_path.exists()
+
+    backup.rename(source)
+    app.run()
+    assert not app.exception
+    assert not app.error
+    assert PatentDatabase(db_path).get_statistics()["claim_dependencies"] == 50
+
+
+def test_unverified_database_is_not_published(app, bundled_project):
+    source = bundled_project / "data" / "patents" / "US9692528B2.json"
+    patent = json.loads(source.read_text(encoding="utf-8"))
+    next(claim for claim in patent["claims"] if claim["depends_on"])["depends_on"].pop()
+    source.write_text(json.dumps(patent), encoding="utf-8")
+
+    app.run()
+
+    assert not app.exception
+    assert any("49 claim dependencies" in item.value for item in app.error)
+    assert not list((bundled_project / "database").iterdir())

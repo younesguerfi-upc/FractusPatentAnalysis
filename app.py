@@ -14,6 +14,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from src.database_bootstrap import initialize_bundled_database
 from src.dashboard import (
     CLAIM_COLORS,
     EVIDENCE_COLORS,
@@ -84,8 +85,8 @@ MPEP_DIR = PROJECT_ROOT / "data" / "mpep"
 # ==================================================
 
 @st.cache_resource
-def get_database():
-    return PatentDatabase(DB_PATH)
+def get_database(db_path):
+    return PatentDatabase(db_path)
 
 
 @st.cache_resource
@@ -106,14 +107,14 @@ def get_rag(top_k: int):
     # The LLM client is created lazily by PatentRAG on first analysis.
     return PatentRAG(
         retriever=get_prior_art_retriever(),
-        database=get_database(),
+        database=get_database(DB_PATH),
         top_k=top_k,
     )
 
 
 @st.cache_data
-def load_database_snapshot():
-    db = get_database()
+def load_database_snapshot(db_path):
+    db = get_database(db_path)
     patents = db.get_all_patents()
     claims = {p["patent_id"]: db.get_claims(p["patent_id"]) for p in patents}
     parents = {
@@ -158,13 +159,21 @@ st.caption(
     "No legal conclusions are generated"
 )
 
+if not DB_PATH.exists():
+    try:
+        if initialize_bundled_database(DB_PATH, PROJECT_ROOT):
+            load_database_snapshot.clear(DB_PATH)
+    except Exception as error:  # noqa: BLE001 - shown to the user safely
+        st.error(f"Could not initialize the bundled database. {friendly_error(error)}")
+        st.stop()
+
 problem = database_problem(DB_PATH)
 if problem:
     st.error(problem)
     st.stop()
 
 try:
-    statistics, patents, claims_by_patent, parents_by_patent = load_database_snapshot()
+    statistics, patents, claims_by_patent, parents_by_patent = load_database_snapshot(DB_PATH)
 except Exception as error:  # noqa: BLE001 - shown to the user safely
     show_error(error)
     st.stop()
@@ -270,7 +279,7 @@ with tabs[1]:
         "Choose a patent", patent_ids,
         index=default_index(patent_ids), key="explorer_patent",
     )
-    patent = get_database().get_patent(selected_id)
+    patent = get_database(DB_PATH).get_patent(selected_id)
     st.subheader(patent["title"])
     st.caption(f"Category: {patent['category']}")
 
@@ -339,7 +348,7 @@ with tabs[2]:
             key=graph_key, on_select=select_graph_claim, selection_mode="claim_node",
             width="stretch",
         )
-        db = get_database()
+        db = get_database(DB_PATH)
         claim = db.get_claim(claims_patent, number)
         context = db.get_claim_context(claims_patent, number)
         dependents = db.get_dependent_claims(claims_patent, number)
@@ -418,7 +427,7 @@ with tabs[4]:
         "dates, §102 anticipation and §103 obviousness have not been "
         "established."
     )
-    for doc in get_database().get_prior_art():
+    for doc in get_database(DB_PATH).get_prior_art():
         with st.expander(f"{doc['patent_id']} — {doc['title'][:95]}"):
             st.write(f"**Assignee:** {doc.get('assignee') or '—'}")
             st.write(f"**Priority date:** {doc.get('priority_date') or '—'}")
@@ -763,7 +772,7 @@ with tabs[6]:
     st.download_button(
         "Download patent and claims",
         data=to_export_json({
-            "patent": get_database().get_patent(export_id),
+            "patent": get_database(DB_PATH).get_patent(export_id),
             "claims": claims_by_patent.get(export_id, []),
         }),
         file_name=f"{export_id}.json",
@@ -918,7 +927,7 @@ def show_mpep_tab():
         format_func=lambda n: claim_label(claims[n]),
     )
     try:
-        context = get_database().get_claim_context(patent_id, number)
+        context = get_database(DB_PATH).get_claim_context(patent_id, number)
     except Exception as error:  # noqa: BLE001
         st.error(mpep_error(error))
         return
@@ -947,7 +956,7 @@ def show_mpep_tab():
             try:
                 with st.spinner(label + "…"):
                     analyzer = MPEPEligibilityAnalyzer(
-                        database=get_database(), retriever=get_mpep_retriever(),
+                        database=get_database(DB_PATH), retriever=get_mpep_retriever(),
                     )
                     if mode == "retrieval":
                         data = analyzer.retrieve(patent_id, number)

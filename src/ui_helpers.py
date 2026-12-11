@@ -8,10 +8,12 @@ import json
 import os
 import re
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import requests
 
+from src.database_bootstrap import EXPECTED_COUNTS
 from src.mpep_eligibility import EligibilityGenerationError, EligibilityValidationError
 from src.patent_rag import RAGValidationError
 
@@ -166,34 +168,42 @@ def mpep_error(error) -> str:
 # ----------------------------------------------
 
 def database_problem(db_path) -> str | None:
-    """None if the database is usable, otherwise a message.
-
-    Checked BEFORE opening it, because sqlite3.connect would silently
-    create an empty database file at a missing path.
-    """
-
+    """Check that the existing SQLite file contains the complete FRACTUS dataset."""
     path = Path(db_path)
-    setup = (
-        "Run `python init_database.py` and `python import_database.py` "
-        "from the repository root."
-    )
-
     if not path.is_file():
-        return f"Database not found at {path.name}. {setup}"
+        return (
+            f"Database not found at {redact(path.name)}. "
+            "Streamlit bootstraps a missing database from the bundled JSON files."
+        )
 
+    recovery = (
+        "Restore a complete copy, or move the existing database aside and restart "
+        "Streamlit to rebuild it from the bundled JSON files."
+    )
     try:
-        with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as conn:
             tables = {
                 row[0] for row in conn.execute(
                     "SELECT name FROM sqlite_master WHERE type = 'table'"
                 )
             }
-            if "patents" not in tables or "claims" not in tables:
-                return f"Database has no patent tables. {setup}"
-            if not conn.execute("SELECT COUNT(*) FROM patents").fetchone()[0]:
-                return f"Database contains no patents. {setup}"
-    except sqlite3.Error as error:
-        return f"Database could not be read: {error}"
+            missing = [table for table in EXPECTED_COUNTS if table not in tables]
+            if missing:
+                return f"Missing required database tables: {', '.join(missing)}. {recovery}"
+
+            counts_query = ", ".join(
+                f'(SELECT COUNT(*) FROM "{table}")' for table in EXPECTED_COUNTS
+            )
+            actual = dict(zip(EXPECTED_COUNTS, conn.execute(f"SELECT {counts_query}").fetchone()))
+    except (OSError, sqlite3.Error):
+        return f"The FRACTUS database could not be read. {recovery}"
+
+    if actual != EXPECTED_COUNTS:
+        details = ". ".join(
+            f"{table} expected {expected}, found {actual[table]}"
+            for table, expected in EXPECTED_COUNTS.items()
+        )
+        return f"FRACTUS database counts do not match. {details}. {recovery}"
 
     return None
 

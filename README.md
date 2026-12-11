@@ -174,13 +174,9 @@ The `.env` file must never be committed to GitHub.
 
 `python collect_prior_art.py`
 
-### Initialize the Database
+### Prepare the Database
 
-`python init_database.py`
-
-### Import the Patent Dataset
-
-`python import_database.py`
+Start Streamlit to bootstrap a missing database from the bundled JSON files. The manual CLI commands `python init_database.py` and `python import_database.py` are available for standalone use.
 
 ### Test Database Queries
 
@@ -267,16 +263,16 @@ Design, safeguards and preliminary results: `docs/RAG_EVALUATION.md`.
 
 ### FRACTUS Patent Intelligence Dashboard (Streamlit)
 
-From the repository root, install the dependencies, initialize and import the SQLite database if needed, and launch the app.
+From the repository root, install the dependencies and launch the app.
 
 ```bash
 python -m pip install -r requirements.txt
-python init_database.py
-python import_database.py
 python -m streamlit run app.py
 ```
 
 Open http://localhost:8501. The dashboard follows Streamlit's light or dark theme.
+
+If `database/fractus.db` is missing, Streamlit builds it from the four bundled JSON files in `data/patents` and `data/prior_art`. It verifies 4 patents, 61 claims, and 50 claim dependencies before publishing the database. Existing databases are checked against the same table and row counts. If validation fails, restore a complete copy or move the database aside before restarting Streamlit. If a bundled JSON file is missing, restore the file named in the startup message and rerun the app.
 
 - **Overview** shows six totals from SQLite. Stacked bars compare independent and dependent claims by patent, ordered by total claims with patent ID as the tie-breaker. The donut shows the count and share of each type. Hover for exact values. The dependency distribution counts claims by their number of direct parents, including zero. The ranked chart shows up to eight parent claims with the most direct dependents.
 - **Patent Dataset Insights** reports claims divided by patents, stored dependency records divided by claims (including claims with zero parents), dependent claims divided by all claims, and the patent IDs tied for the most claims. Claim-based averages and percentages are omitted when there are no claims. Data-quality bars count one passed, failed, or unavailable outcome per patent per check, using SQLite and source JSON validation records.
