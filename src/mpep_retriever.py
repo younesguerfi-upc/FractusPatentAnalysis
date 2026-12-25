@@ -199,7 +199,7 @@ class MPEPRetriever:
             for doc in self.documents
         ]
 
-    def search(self, query: str, top_k: int = 5):
+    def search(self, query: str, top_k: int = 5, *, sections=None):
         if top_k <= 0:
             return []
 
@@ -223,6 +223,8 @@ class MPEPRetriever:
         for passage, doc, norm in zip(
             self.passages, self.documents, self.norms
         ):
+            if sections is not None and passage.section not in sections:
+                continue
             if norm == 0:
                 continue
 

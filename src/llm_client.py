@@ -11,7 +11,11 @@ class LLMClient:
 
     BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-    def __init__(self):
+    def __init__(self, *, max_tokens=4096, max_attempts=3):
+
+        self.max_tokens = max_tokens
+        self.max_attempts = max_attempts
+        self.attempts = []
 
         project_root = Path(__file__).resolve().parent.parent
 
@@ -57,15 +61,17 @@ class LLMClient:
                 }
             ],
             "temperature": 0.1,
-            "max_tokens": 4096
+            "max_tokens": self.max_tokens
         }
 
-        max_attempts = 3
+        max_attempts = self.max_attempts
+        self.attempts = []
 
         for attempt in range(1, max_attempts + 1):
 
             print(f"\nLLM request attempt: {attempt}/{max_attempts}")
 
+            started = time.perf_counter()
             response = requests.post(
                 self.BASE_URL,
                 headers=headers,
@@ -90,6 +96,11 @@ class LLMClient:
             finish_reason = choice.get("finish_reason")
 
             usage = result.get("usage") or {}
+            self.attempts.append({
+                "model": result.get("model"), "usage": usage,
+                "finish_reason": finish_reason,
+                "seconds": round(time.perf_counter() - started, 3),
+            })
 
             print("Actual model:", actual_model)
             print("Finish reason:", finish_reason)
@@ -120,5 +131,5 @@ class LLMClient:
 
         raise ValueError(
             "The LLM failed to return a complete response "
-            "after 3 attempts."
+            f"after {max_attempts} attempts."
         )

@@ -21,7 +21,7 @@ class ResponseValidator:
     ]
 
     @staticmethod
-    def parse_json(response):
+    def parse_json(response, *, reject_duplicates=False):
 
         if not isinstance(response, str):
             raise ValueError("LLM response must be a string.")
@@ -45,7 +45,15 @@ class ResponseValidator:
 
         try:
 
-            result = json.loads(cleaned_response)
+            def unique_object(pairs):
+                obj = dict(pairs)
+                if len(obj) != len(pairs):
+                    raise ValueError("Repeated JSON field")
+                return obj
+
+            result = json.loads(cleaned_response, object_pairs_hook=(
+                unique_object if reject_duplicates else None
+            ))
 
         except json.JSONDecodeError as error:
 
