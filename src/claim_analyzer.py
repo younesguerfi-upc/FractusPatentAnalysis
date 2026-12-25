@@ -22,15 +22,19 @@ class ClaimAnalyzer:
             )
 
             # Find references to other claims
-            references = re.findall(
-                r"\bclaim\s+(\d+)\b",
-                clean_text,
-                re.IGNORECASE
-            )
-
-            dependencies = sorted(
-                set(int(ref) for ref in references)
-            )
+            references = set()
+            for group in re.findall(
+                r"\bclaims?\s+(\d+(?:\s*(?:[-–—,]|\bto\b|\bthrough\b|\band\b|\bor\b)\s*(?:(?:and|or)\s+)?\d+)*)",
+                clean_text, re.I,
+            ):
+                for first, last in re.findall(
+                    r"(\d+)(?:\s*(?:[-–—]|to|through)\s*(\d+))?", group, re.I
+                ):
+                    start, end = int(first), int(last or first)
+                    if end < start or end - start > 1000:
+                        raise ValueError("Invalid claim range")
+                    references.update(range(start, end + 1))
+            dependencies = sorted(references)
 
             # Preliminary classification
             if dependencies:

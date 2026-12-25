@@ -9,7 +9,7 @@ class PatentLoader:
 
     BASE_URL = "https://patents.google.com/patent"
 
-    def fetch_patent(self, patent_id):
+    def fetch_patent(self, patent_id, *, extended=False):
 
         patent_id = patent_id.strip().upper()
 
@@ -67,6 +67,25 @@ class PatentLoader:
 
         }
 
+        if extended:
+            if not soup.title or not soup.title.get_text(strip=True).startswith(patent_id + " "):
+                raise ValueError("Unexpected publication identity")
+            rows = soup.select('tr[itemprop="backwardReferencesOrig"]')
+            patent_data["backward_us"] = list(dict.fromkeys(
+                match[0] for row in rows
+                if (match := re.match(r"US\d+[AB]\d\b", row.get_text(" ", strip=True)))
+            ))
+            patent_data["description"] = "\n".join(
+                p.get_text(" ", strip=True) for p in soup.select("div.description-paragraph")
+            )
+            if not patent_data["description"]:
+                description = soup.select_one('section[itemprop="description"], div.description')
+                if description:
+                    patent_data["description"] = description.get_text(" ", strip=True)
+            leaves = [node for node in soup.select("div.claims div.claim")
+                      if not node.select_one("div.claim")]
+            if not leaves or len(leaves) != len(patent_data["claims"]):
+                raise ValueError("Claim missing text or number")
         return patent_data
 
     @staticmethod
