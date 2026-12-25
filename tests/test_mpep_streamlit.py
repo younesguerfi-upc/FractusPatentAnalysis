@@ -43,8 +43,9 @@ def test_local_retrieval_and_existing_tabs(app, monkeypatch):
     app.run()
     assert not app.exception
     assert [tab.label for tab in app.tabs] == [
-        "Overview", "Patent Explorer", "Claims", "Data Quality",
-        "Prior Art", "Patent RAG", "Export", "MPEP §101 Analysis",
+        "Home", "Library", "Patents", "Claims", "Prior art", "Data quality",
+        "Analysis", "Evidence search", "§101 Eligibility", "§102 Novelty", "§103 Obviousness",
+        "Reports", "Research overview", "Export data",
     ]
     assert len(app.get("download_button")) == 2
 

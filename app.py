@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
+from src.dashboard_style import apply_dashboard_style, masthead, action_intro
 
 from src.database_bootstrap import initialize_bundled_database
 from src.dashboard import (
@@ -71,8 +72,9 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="FRACTUS | Patent Intelligence", layout="wide"
+    page_title="FRACTUS | Patent Intelligence", page_icon=":material/hub:", layout="wide"
 )
+apply_dashboard_style()
 
 DB_PATH = PROJECT_ROOT / "database" / "fractus.db"
 PATENT_DIR = PROJECT_ROOT / "data" / "patents"
@@ -90,9 +92,9 @@ def get_database(db_path):
 
 
 @st.cache_resource
-def get_prior_art_retriever():
-    from src.prior_art_retriever import PriorArtRetriever
-    return PriorArtRetriever(PRIOR_ART_DIR)
+def get_prior_art_retriever(ids=None):
+    from src.prior_art_retriever import PRIOR_ART_PATENTS, PriorArtRetriever
+    return PriorArtRetriever(PRIOR_ART_DIR, patent_ids=ids or PRIOR_ART_PATENTS)
 
 
 @st.cache_resource
@@ -102,12 +104,12 @@ def get_mpep_retriever():
 
 
 @st.cache_resource
-def get_rag(top_k: int):
+def get_rag(top_k: int, db_path, ids=None):
     # Reuses the cached retriever so the TF-IDF index is built once.
     # The LLM client is created lazily by PatentRAG on first analysis.
     return PatentRAG(
-        retriever=get_prior_art_retriever(),
-        database=get_database(DB_PATH),
+        retriever=get_prior_art_retriever(ids),
+        database=get_database(db_path),
         top_k=top_k,
     )
 
@@ -153,11 +155,28 @@ def show_error(error):
 # Header and database check
 # ==================================================
 
-st.title("FRACTUS Patent Intelligence")
-st.caption(
-    "UPC AI4CI · Patent database, prior-art retrieval and RAG · "
-    "No legal conclusions are generated"
-)
+st.sidebar.markdown("## :material/hub: FRACTUS")
+st.sidebar.caption("PATENT INTELLIGENCE  ·  UPC AI4CI")
+st.sidebar.divider()
+st.sidebar.markdown("**Document collection**")
+
+from src.database_bootstrap import EXPECTED_COUNTS
+from src.expanded_dataset import build_expanded, dataset_plan
+from src.prior_art_retriever import PRIOR_ART_PATENTS
+from src.validity_ui import overview_tab, review_tab
+
+links = {TARGET_PATENT_ID: list(PRIOR_ART_PATENTS)}
+expected = EXPECTED_COUNTS
+if (PROJECT_ROOT / "data/expansion.json").exists() and st.sidebar.toggle(
+    "Expanded RF dataset (24 documents)", key="expanded_rf"
+):
+    try:
+        extra_links, _, expected = dataset_plan(PROJECT_ROOT)
+        DB_PATH = build_expanded(PROJECT_ROOT)
+        links.update(extra_links)
+    except Exception as error:
+        st.error(friendly_error(error))
+        st.stop()
 
 if not DB_PATH.exists():
     try:
@@ -167,7 +186,7 @@ if not DB_PATH.exists():
         st.error(f"Could not initialize the bundled database. {friendly_error(error)}")
         st.stop()
 
-problem = database_problem(DB_PATH)
+problem = database_problem(DB_PATH, expected)
 if problem:
     st.error(problem)
     st.stop()
@@ -182,50 +201,99 @@ patent_ids = [p["patent_id"] for p in patents]
 patents_by_id = {p["patent_id"]: p for p in patents}
 source_json = load_json_documents()
 
-st.warning(
-    "Research aid only. Retrieved documents and LLM output are not proof "
-    "of novelty, validity, infringement or obviousness, and LLM output "
-    "is unreviewed."
-)
+with st.sidebar:
+    st.caption(f"{len(links)} target patents · {len(patents) - len(links)} candidate references")
+    st.divider()
+    st.markdown("**Quick guide**")
+    st.markdown(
+        "**Library**  \nRead patents and see how claims connect.\n\n"
+        "**Analysis**  \nCompare a claim with earlier documents.\n\n"
+        "**Reports**  \nReview findings and download data."
+    )
+    with st.expander("What do the terms mean?"):
+        st.write("A claim describes what the patent seeks to protect.")
+        st.write("Prior art is earlier information that may be relevant to a claim.")
+        st.write("MPEP is the US patent examination manual.")
+    st.divider()
+    st.caption("Local previews use no AI. AI analysis sends selected text to OpenRouter.")
 
-tabs = st.tabs([
-    "Overview", "Patent Explorer", "Claims", "Data Quality",
-    "Prior Art", "Patent RAG", "Export", "MPEP §101 Analysis",
-])
+masthead()
+st.sidebar.caption("Research use only · Verify AI findings and citations before drawing legal conclusions.")
+
+
+def open_tool(area, tool):
+    st.session_state.workspace = area
+    st.session_state[area.lower() + "_tool"] = tool
+
+
+home, library, analysis, reports = st.tabs(
+    ["Home", "Library", "Analysis", "Reports"], key="workspace", on_change="rerun",
+)
+with library:
+    explorer, claims_view, prior_art, quality_view = st.tabs(
+        ["Patents", "Claims", "Prior art", "Data quality"], key="library_tool", on_change="rerun",
+    )
+with analysis:
+    evidence, eligibility, novelty, obviousness = st.tabs(
+        ["Evidence search", "§101 Eligibility", "§102 Novelty", "§103 Obviousness"],
+        key="analysis_tool", on_change="rerun",
+    )
+with reports:
+    summary, exports = st.tabs(["Research overview", "Export data"])
 
 
 # ==================================================
 # Overview
 # ==================================================
 
-with tabs[0]:
-    st.subheader("Dataset overview")
+with home:
+    st.subheader("Start your research")
+    shortcuts = [
+        ("Library", "Patents", "folder_open", "Find a patent", "Read the abstract, inventors and key dates."),
+        ("Library", "Claims", "account_tree", "Explore claims", "Follow a claim back to the claims it references."),
+        ("Analysis", "Evidence search", "manage_search", "Compare evidence", "Find passages related to a claim, without AI."),
+    ]
+    for column, (area, tool, icon, label, hint) in zip(st.columns(3), shortcuts):
+        with column.container(key=f"card_{icon}", border=False):
+            action_intro(icon, label, hint)
+            st.button(f"Open {tool.lower()}", key=f"start_{icon}", width="stretch",
+                      icon=":material/arrow_forward:", icon_position="right",
+                      on_click=open_tool, args=(area, tool))
+    st.subheader("Collection at a glance")
     rows = overview_rows(patents, claims_by_patent)
     quality = quality_rows(patents, claims_by_patent, source_json)
     claim_types = {kind: sum(row[kind] for row in rows) for kind in CLAIM_COLORS}
     metrics = [
         ("Total patents", statistics["patents"]),
         ("Total claims", statistics["claims"]),
-        ("Independent claims", claim_types["Independent"]),
-        ("Dependent claims", claim_types["Dependent"]),
-        ("Claim dependencies", statistics["claim_dependencies"]),
         ("Prior-art documents", sum(p.get("category") == "prior_art" for p in patents)),
+        ("Claim dependencies", statistics["claim_dependencies"]),
     ]
-    for offset in range(0, len(metrics), 3):
-        for column, (label, value) in zip(st.columns(3), metrics[offset:offset + 3]):
-            column.metric(label, value, border=True)
+    with st.container(key="totals"):
+        for column, (label, value) in zip(st.columns(4), metrics):
+            column.metric(label, value)
 
     left, right = st.columns([3, 2])
-    with left:
+    with left.container(border=True, key="plot_volume"):
         st.subheader("Claims per patent")
-        st.altair_chart(claims_chart(rows), width="stretch")
-    with right:
-        st.subheader("Claim type distribution")
+        with st.container(height=320 if len(rows) > 7 else "content", border=False):
+            st.altair_chart(claims_chart(rows), width="stretch", alt="Claim counts by publication and detected type. See patent inventory for exact counts.")
+    with right.container(border=True, key="plot_types"):
+        st.subheader("Claim types")
         if statistics["claims"]:
-            st.altair_chart(claim_type_chart(claim_types), width="stretch")
+            st.altair_chart(claim_type_chart(claim_types), width="stretch",
+                            alt=f"{claim_types['Independent']} independent and {claim_types['Dependent']} dependent claims.")
         else:
             st.info("No claims stored.")
 
+    st.caption("Claim types are estimated from references in the text. They require human review.")
+    with st.expander("Patent inventory"):
+        show_table(rows)
+    details = st.expander("More statistics and data quality")
+
+with details:
+    for column, kind in zip(st.columns(2), ("Independent", "Dependent")):
+        column.metric(f"{kind} claims", claim_types[kind])
     st.subheader("Claim dependencies")
     left, right = st.columns([2, 3])
     with left:
@@ -266,15 +334,13 @@ with tabs[0]:
         if insights["most_claims"]:
             leaders = ", ".join(insights["most_claims"])
             st.write(f"Most claims recorded **{insights['maximum']}** · {leaders}")
-    with st.expander("Patent inventory"):
-        show_table(rows)
 
 
 # ==================================================
 # Patent Explorer
 # ==================================================
 
-with tabs[1]:
+with explorer:
     selected_id = st.selectbox(
         "Choose a patent", patent_ids,
         index=default_index(patent_ids), key="explorer_patent",
@@ -306,7 +372,7 @@ with tabs[1]:
 # Claims
 # ==================================================
 
-with tabs[2]:
+with claims_view:
     claims_patent = st.selectbox(
         "Patent", patent_ids,
         index=default_index(patent_ids), key="claims_patent",
@@ -393,7 +459,7 @@ with tabs[2]:
 # Data Quality
 # ==================================================
 
-with tabs[3]:
+with quality_view:
     st.subheader("Collection and validation checks")
     st.caption(
         "From the `validation` block of each source JSON and from database "
@@ -420,7 +486,7 @@ with tabs[3]:
 # Prior Art
 # ==================================================
 
-with tabs[4]:
+with prior_art:
     st.subheader("Prior-art documents (database)")
     st.info(
         "These are candidate source documents only. Relevance, applicable "
@@ -439,7 +505,7 @@ with tabs[4]:
 
     st.subheader("Local prior-art passages")
     try:
-        retriever = get_prior_art_retriever()
+        retriever = get_prior_art_retriever(tuple(pid for refs in links.values() for pid in refs))
         st.caption(
             f"{len(retriever.passages)} passages indexed from "
             "data/prior_art (TF-IDF)."
@@ -588,8 +654,8 @@ def show_analysis(result):
         st.caption(f"Model: {result['model']} · usage: {result.get('usage')}")
 
 
-with tabs[5]:
-    st.subheader("Claim-to-prior-art RAG")
+with evidence:
+    st.subheader("Find evidence for a claim")
     st.caption(
         "Retrieval runs locally. 'Analyze with LLM' sends the claim and the "
         "retrieved passages to the configured LLM (needs OPENROUTER_API_KEY "
@@ -606,7 +672,8 @@ with tabs[5]:
     rag_claim = col2.selectbox("Claim", rag_numbers, key="rag_claim")
     top_k = col3.number_input("Top-k", 1, 10, 3, key="rag_top_k")
 
-    if rag_patent != TARGET_PATENT_ID:
+    rag_ids = tuple(links.get(rag_patent, PRIOR_ART_PATENTS))
+    if rag_patent not in links:
         st.caption(
             "Note: the prior-art corpus is fixed to the target patent's "
             "three prior-art documents."
@@ -616,7 +683,7 @@ with tabs[5]:
     if b1.button("Retrieve evidence (no LLM)", key="btn_retrieve", disabled=rag_claim is None):
         try:
             with st.spinner("Retrieving..."):
-                data = get_rag(int(top_k)).retrieve_for_claim(
+                data = get_rag(int(top_k), DB_PATH, rag_ids).retrieve_for_claim(
                     rag_patent, rag_claim
                 )
             state["retrieval"] = {
@@ -646,7 +713,7 @@ with tabs[5]:
         try:
             with st.spinner("Calling the LLM (may take a minute)..."):
                 entry["result"] = sanitize_for_export(
-                    get_rag(int(top_k)).analyze_claim(rag_patent, rag_claim)
+                    get_rag(int(top_k), DB_PATH, rag_ids).analyze_claim(rag_patent, rag_claim)
                 )
         except RAGValidationError as error:
             entry["error"] = friendly_error(error)
@@ -720,7 +787,7 @@ with tabs[5]:
             try:
                 with st.spinner("Calling the LLM..."):
                     entry["result"] = sanitize_for_export(
-                        get_rag(int(top_k)).ask(question, exclude_patent_id=TARGET_PATENT_ID)
+                        get_rag(int(top_k), DB_PATH, rag_ids).ask(question, exclude_patent_id=rag_patent)
                     )
             except RAGValidationError as error:
                 entry["error"] = friendly_error(error)
@@ -758,7 +825,7 @@ with tabs[5]:
 # Export
 # ==================================================
 
-with tabs[6]:
+with exports:
     st.subheader("Download data as JSON")
     st.caption(
         "Exports contain database content and analysis results only. "
@@ -994,5 +1061,11 @@ def show_mpep_tab():
                 )
 
 
-with tabs[7]:
+with eligibility:
     show_mpep_tab()
+
+for view, section in ((novelty, "102"), (obviousness, "103")):
+    with view:
+        review_tab(section, get_database(DB_PATH), get_mpep_retriever, links, claims_by_patent, PRIOR_ART_DIR)
+with summary:
+    overview_tab(links)

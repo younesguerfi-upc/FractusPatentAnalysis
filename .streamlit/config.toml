@@ -1,0 +1,24 @@
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "12px"
+buttonRadius = "8px"
+headingFontSizes = ["32px", "24px", "19px", "17px", "16px", "15px"]
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+
+base = "light"
+primaryColor = "#1459C2"
+linkColor = "#00655F"
+textColor = "#162C43"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F6F7"
+borderColor = "#CEDDE2"
+chartCategoricalColors = ["#087C80", "#6252B1", "#B45527", "#42628C"]
+
+[theme.sidebar]
+primaryColor = "#51E0CE"
+backgroundColor = "#102A49"
+secondaryBackgroundColor = "#1E4160"
+textColor = "#EEF6FF"
+borderColor = "#476480"

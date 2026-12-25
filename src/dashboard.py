@@ -7,7 +7,7 @@ from math import isfinite
 import altair as alt
 import pandas as pd
 
-CLAIM_COLORS = {"Independent": "#168EA1", "Dependent": "#8662CF"}
+CLAIM_COLORS = {"Independent": "#087E78", "Dependent": "#3866D5"}
 EVIDENCE_COLORS = {
     "Explicit support": "#168EA1",
     "Partial support": "#8662CF",
@@ -74,7 +74,7 @@ def claims_chart(rows):
     data = pd.DataFrame(ordered, columns=["Patent", "Claims", *CLAIM_COLORS])
     return row_chart(data).transform_fold(
         list(CLAIM_COLORS), as_=["Type", "Count"],
-    ).mark_bar(size=24).encode(
+    ).mark_bar(size=21, cornerRadiusEnd=6).encode(
         x=alt.X("Count:Q", title="Claims", stack="zero",
                 axis=alt.Axis(tickMinStep=1, tickCount=6)),
         y=alt.Y("Patent:N", sort=list(data["Patent"]), title=None, axis=chart_row_axis()),
@@ -93,7 +93,7 @@ def claim_type_chart(claim_types):
         rows.append({"Type": kind, "Claims": count, "Share": share,
                      "Label": f"{kind}  {count:,} ({share:.1%})"})
     base = alt.Chart(pd.DataFrame(rows))
-    segments = base.mark_arc(innerRadius=45, outerRadius=69).encode(
+    segments = base.mark_arc(innerRadius=48, outerRadius=70, padAngle=0.035, cornerRadius=4).encode(
         theta="Claims:Q",
         color=alt.Color("Label:N", scale=alt.Scale(
             domain=[row["Label"] for row in rows],

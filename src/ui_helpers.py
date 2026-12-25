@@ -167,7 +167,7 @@ def mpep_error(error) -> str:
 # Database
 # ----------------------------------------------
 
-def database_problem(db_path) -> str | None:
+def database_problem(db_path, expected_counts=EXPECTED_COUNTS) -> str | None:
     """Check that the existing SQLite file contains the complete FRACTUS dataset."""
     path = Path(db_path)
     if not path.is_file():
@@ -198,10 +198,10 @@ def database_problem(db_path) -> str | None:
     except (OSError, sqlite3.Error):
         return f"The FRACTUS database could not be read. {recovery}"
 
-    if actual != EXPECTED_COUNTS:
+    if actual != expected_counts:
         details = ". ".join(
             f"{table} expected {expected}, found {actual[table]}"
-            for table, expected in EXPECTED_COUNTS.items()
+            for table, expected in expected_counts.items()
         )
         return f"FRACTUS database counts do not match. {details}. {recovery}"
 

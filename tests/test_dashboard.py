@@ -383,7 +383,19 @@ def test_first_startup_imports_exact_bundled_database(app, bundled_project):
         "US20100158088A1": "prior_art",
         "US20100248641A1": "prior_art",
     }
-    assert len(app.tabs) == 8
+    assert len(app.tabs) == 14
+
+
+@pytest.mark.parametrize("button, area, tool", [
+    ("folder_open", "Library", "Patents"),
+    ("account_tree", "Library", "Claims"),
+    ("manage_search", "Analysis", "Evidence search"),
+])
+def test_home_shortcuts(app, button, area, tool):
+    app.run().button(key=f"start_{button}").click().run()
+    assert not app.exception
+    assert app.session_state["workspace"] == area
+    assert app.session_state[area.lower() + "_tool"] == tool
 
 
 def test_repeated_startup_skips_the_import(app, bundled_project, monkeypatch):
