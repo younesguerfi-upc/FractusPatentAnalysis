@@ -1,5 +1,9 @@
 # FRACTUS — Patent RAG (Task 1): Design and Evaluation
 
+See the [expanded collection evaluation](VALIDITY_EVALUATION.md) for all-target
+retrieval diagnostics and a comparison using the same three labeled queries
+for automatic, manual and whole-claim searches.
+
 ## 1. What was built
 
 A retrieval-augmented generation (RAG) layer that reuses the existing modules:

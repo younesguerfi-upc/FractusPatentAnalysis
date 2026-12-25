@@ -1,12 +1,32 @@
 # FRACTUS — AI-Assisted Patent Analysis System
 
+## Preliminary evidence review
+
+Run `python -m streamlit run app.py` from the project root to load the dashboard theme.
+Start on **Home** for shortcuts and collection statistics. Open **Library** for patents,
+claims, prior art and data quality. Under **Analysis**, choose **Evidence search**,
+**§101 Eligibility**, **§102 Novelty** or **§103 Obviousness**.
+Preview local passages first. The separate analysis button sends selected public
+excerpts through OpenRouter. Under **Reports**, **Research overview** compares session findings
+and provides a JSON export. Explicit coverage measures reported evidence only.
+
+Enable **Expanded RF dataset** in the sidebar for 24 documents, 462 claims and
+390 dependency links. The original four-document database remains available.
+See [evaluation and reproduction instructions](docs/VALIDITY_EVALUATION.md)
+and [novelty architecture](docs/NOVELTY_ANALYSIS.md).
+
+Run `python evaluate_validity.py --expanded` for the offline collection check.
+It compares SQLite with the local source documents and evaluates every target
+claim against its linked references. The [saved report](docs/collection_review.json)
+lists empty element searches and comparisons that require manual review.
+
 ## 1. Project Overview
 
 This project is developed in the context of the FRACTUS Challenge, as part of the Master's degree in Artificial Intelligence for the Connected Industry (AI4CI) at Universitat Politècnica de Catalunya (UPC).
 
 The main objective is to develop an AI-assisted system capable of retrieving, organizing and analyzing patent information to support future patent validity assessment.
 
-The current implementation focuses on three initial development tasks:
+The initial development tasks were:
 
 - Automatic patent collection and claim extraction.
 - Structured database development.
@@ -21,7 +41,9 @@ The current implementation focuses on three initial development tasks:
 | Task 3 | LLM integration and structured analysis | Implemented and tested |
 | RAG Task 1 | Patent RAG: claim-to-prior-art retrieval with cited LLM answers | Implemented; evaluation preliminary (see docs/RAG_EVALUATION.md) |
 | MPEP Task 2 | Preliminary MPEP §2106 (Alice/Mayo) eligibility reading with cited excerpts | Research prototype; mocked tests only so far |
-| Future phase | Patent validity assessment | Planned |
+| §102 | Single-publication evidence and arrangement review | Research prototype |
+| §103 | Selected reference pair and combination reasoning | Research prototype |
+| RF expansion | Four additional targets and sixteen citations | Optional local dataset |
 
 ## 3. Main Features
 
@@ -274,14 +296,14 @@ Open http://localhost:8501. The dashboard follows Streamlit's light or dark them
 
 If `database/fractus.db` is missing, Streamlit builds it from the four bundled JSON files in `data/patents` and `data/prior_art`. It verifies 4 patents, 61 claims, and 50 claim dependencies before publishing the database. Existing databases are checked against the same table and row counts. If validation fails, restore a complete copy or move the database aside before restarting Streamlit. If a bundled JSON file is missing, restore the file named in the startup message and rerun the app.
 
-- **Overview** shows six totals from SQLite. Stacked bars compare independent and dependent claims by patent, ordered by total claims with patent ID as the tie-breaker. The donut shows the count and share of each type. Hover for exact values. The dependency distribution counts claims by their number of direct parents, including zero. The ranked chart shows up to eight parent claims with the most direct dependents.
+- **Home** shows four collection totals and charts comparing detected claim types across publications. Open **More statistics and data quality** for the two claim-type totals, dependency distribution, most referenced claims and quality checks.
 - **Patent Dataset Insights** reports claims divided by patents, stored dependency records divided by claims (including claims with zero parents), dependent claims divided by all claims, and the patent IDs tied for the most claims. Claim-based averages and percentages are omitted when there are no claims. Data-quality bars count one passed, failed, or unavailable outcome per patent per check, using SQLite and source JSON validation records.
 - **Claims** keeps the layered dependency graph and the claim details panel. Click a node or use the selector to inspect claim text, direct parents, and the full dependency chain. Hover for the claim type and direct parent and dependent counts. A gold outline marks the selected claim and gold lines mark its direct relationships. Scroll to zoom, drag to pan, and use **Reset graph view** to restore the viewport while keeping the selected claim.
 - **Patent RAG** shows a source-only evidence heatmap. Hover for passage details, citation or retrieval context, and element-query TF-IDF similarity when recorded. Click a status in the legend to emphasize it. Where multiple source patents are available, **Filter sources by patent** narrows the heatmap and the ranked relevance chart together. Relevance uses the best TF-IDF similarity for each passage across the retrieval queries. The coverage table counts distinct retrieved source IDs per element.
 - **Evidence status by element** shows counts for explicit support, partial support, not found, and not evaluated across the full RAG result. Only cited source cells inherit explicit or partial judgments from validated model output. Uncited pairs and retrieval-only results remain unevaluated. “Not found” is an element-level judgment limited to the retrieved set. Similarity scores measure text relevance and do not establish legal support or confidence.
 - **MPEP §101 Analysis** shows the four Alice/Mayo stages in order, with a summary of the model-reported stage statuses. Expand each stage for its explanation and citation references, and open the retrieved excerpts by source ID. The workflow retains the uncertainty information and legal disclaimer.
 
-In **MPEP §101 Analysis**, the two actions are:
+In **Analysis → §101 Eligibility**, the two actions are:
 
 - **Retrieve MPEP Guidance** searches the local MPEP §2106 corpus. You can inspect numbered excerpts, section and subsection numbers where available, relevance scores, and source links. This action needs no API key.
 - **Analyze with LLM** performs its own retrieval and sends the claim context and excerpts to OpenRouter. It requires `OPENROUTER_API_KEY` in `.env` and runs only when clicked. Review the preliminary Alice/Mayo steps, citations, uncertainty, and any correction history. **Download MPEP analysis JSON** exports the returned result with credential redaction after the action completes successfully.
@@ -322,7 +344,7 @@ With `uv`, without creating a project environment:
 
 `uv run --no-project --python 3.12 --with-requirements requirements.txt python -m pytest tests/ -v`
 
-All 105 tests passed during local development.
+The original 105-test snapshot is historical. The latest full regression run passed 286 tests.
 
 Mocked LLM responses are used for automated testing without consuming external API quota.
 
@@ -357,23 +379,17 @@ Additional evaluation details are available in `docs/EVALUATION.md`.
 - HTTP errors and network timeouts are not automatically retried.
 - Response validation does not guarantee factual or legal correctness.
 - Token usage returned by the application covers the successful attempt rather than all attempts.
-- The system does not perform automated legal patent validity assessment. The MPEP §2106 module gives only a preliminary, unreviewed reading of each step.
+- The §101, §102 and §103 modules provide preliminary research findings requiring human review.
 
 ## 15. Future Development
 
-The next development phase will investigate:
+Further research priorities include:
 
-- Integration of the Manual of Patent Examining Procedure (MPEP).
+- Verification and versioning of local MPEP guidance.
 - Semantic search and document embeddings.
-- Retrieval-Augmented Generation (RAG).
-- Automated prior-art comparison.
-- Claim-to-evidence mapping.
-- Evidence-based legal reasoning.
-- Patent eligibility analysis under 35 U.S.C. §101.
-- Novelty analysis under 35 U.S.C. §102.
-- Nonobviousness analysis under 35 U.S.C. §103.
+- Expert review of RAG evidence, claim mappings and preliminary §101, §102 and §103 assessments.
 - Extended experimental evaluation.
-- Interactive user interface.
+- Interactive review of ambiguous dependency paths.
 
 ## 16. References
 

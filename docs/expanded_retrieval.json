@@ -1,0 +1,558 @@
+{
+  "database": {
+    "patents": 24,
+    "claims": 462,
+    "claim_dependencies": 390
+  },
+  "top_k": 2,
+  "targets": {
+    "US9692528B2": {
+      "claims": 20,
+      "references": 3,
+      "packets": 60,
+      "element_rows": 504,
+      "empty_rows": 7,
+      "passages": 312,
+      "no_passages": 0,
+      "missing_guidance": 0,
+      "over_budget": 0,
+      "ambiguous": 0
+    },
+    "US10979154B1": {
+      "claims": 20,
+      "references": 4,
+      "packets": 80,
+      "element_rows": 672,
+      "empty_rows": 0,
+      "passages": 656,
+      "no_passages": 0,
+      "missing_guidance": 0,
+      "over_budget": 0,
+      "ambiguous": 0
+    },
+    "US8995926B2": {
+      "claims": 15,
+      "references": 4,
+      "packets": 60,
+      "element_rows": 520,
+      "empty_rows": 0,
+      "passages": 591,
+      "no_passages": 0,
+      "missing_guidance": 0,
+      "over_budget": 0,
+      "ambiguous": 0
+    },
+    "US8774729B2": {
+      "claims": 9,
+      "references": 4,
+      "packets": 36,
+      "element_rows": 392,
+      "empty_rows": 0,
+      "passages": 337,
+      "no_passages": 0,
+      "missing_guidance": 0,
+      "over_budget": 0,
+      "ambiguous": 0
+    },
+    "US8665741B2": {
+      "claims": 20,
+      "references": 4,
+      "packets": 80,
+      "element_rows": 700,
+      "empty_rows": 16,
+      "passages": 1003,
+      "no_passages": 0,
+      "missing_guidance": 0,
+      "over_budget": 0,
+      "ambiguous": 0
+    }
+  },
+  "totals": {
+    "claims": 84,
+    "references": 19,
+    "packets": 316,
+    "element_rows": 2788,
+    "empty_rows": 23,
+    "passages": 2899,
+    "no_passages": 0,
+    "missing_guidance": 0,
+    "over_budget": 0,
+    "ambiguous": 0
+  },
+  "review": [
+    {
+      "target": "US9692528B2",
+      "claim": 10,
+      "reference": "US20090232251A1",
+      "missing": [
+        "C10.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 13,
+      "reference": "US20090232251A1",
+      "missing": [
+        "C13.E1"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 20,
+      "reference": "US20090232251A1",
+      "missing": [
+        "C20.E1"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 10,
+      "reference": "US20100158088A1",
+      "missing": [
+        "C10.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 10,
+      "reference": "US20100248641A1",
+      "missing": [
+        "C10.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 13,
+      "reference": "US20100248641A1",
+      "missing": [
+        "C13.E1"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US9692528B2",
+      "claim": 20,
+      "reference": "US20100248641A1",
+      "missing": [
+        "C20.E1"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 6,
+      "reference": "US7899489B2",
+      "missing": [
+        "C6.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 18,
+      "reference": "US7899489B2",
+      "missing": [
+        "C18.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 6,
+      "reference": "US20110003563A1",
+      "missing": [
+        "C6.E3",
+        "C6.E4",
+        "C6.E5"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 18,
+      "reference": "US20110003563A1",
+      "missing": [
+        "C18.E3",
+        "C18.E4",
+        "C18.E5"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 6,
+      "reference": "US20100061279A1",
+      "missing": [
+        "C6.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 18,
+      "reference": "US20100061279A1",
+      "missing": [
+        "C18.E4"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 6,
+      "reference": "US20090116510A1",
+      "missing": [
+        "C6.E3",
+        "C6.E4",
+        "C6.E5"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    },
+    {
+      "target": "US8665741B2",
+      "claim": 18,
+      "reference": "US20090116510A1",
+      "missing": [
+        "C18.E3",
+        "C18.E4",
+        "C18.E5"
+      ],
+      "over_budget": false,
+      "ambiguous": false
+    }
+  ],
+  "original_labels": {
+    "claim_element": {
+      "label_status": "PRELIMINARY - computed on unreviewed candidate labels; not a verified benchmark result.",
+      "evaluated": 4,
+      "aggregate": {
+        "mrr": 0.5,
+        "hit@1": 0.5,
+        "recall@1": 0.175,
+        "hit@3": 0.5,
+        "recall@3": 0.175,
+        "hit@5": 0.5,
+        "recall@5": 0.175
+      },
+      "per_entry": [
+        {
+          "id": "C1.E1",
+          "review_status": "unreviewed",
+          "mrr": 0.0,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0
+        },
+        {
+          "id": "C1.E2",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.2,
+          "hit@3": 1.0,
+          "recall@3": 0.2,
+          "hit@5": 1.0,
+          "recall@5": 0.2
+        },
+        {
+          "id": "C1.E3",
+          "review_status": "unreviewed",
+          "mrr": 0.0,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0
+        },
+        {
+          "id": "C1.E4",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.5,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 0.5
+        }
+      ],
+      "no_relevant_entries": [
+        {
+          "id": "C1.E5",
+          "returned": 5,
+          "review_status": "unreviewed"
+        }
+      ]
+    },
+    "paired_auto": {
+      "label_status": "PRELIMINARY - computed on unreviewed candidate labels; not a verified benchmark result.",
+      "evaluated": 3,
+      "aggregate": {
+        "mrr": 0.667,
+        "hit@1": 0.667,
+        "recall@1": 0.233,
+        "hit@3": 0.667,
+        "recall@3": 0.233,
+        "hit@5": 0.667,
+        "recall@5": 0.233
+      },
+      "per_entry": [
+        {
+          "id": "C1.E2",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.2,
+          "hit@3": 1.0,
+          "recall@3": 0.2,
+          "hit@5": 1.0,
+          "recall@5": 0.2
+        },
+        {
+          "id": "C1.E3",
+          "review_status": "unreviewed",
+          "mrr": 0.0,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0
+        },
+        {
+          "id": "C1.E4",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.5,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 0.5
+        }
+      ],
+      "no_relevant_entries": [
+        {
+          "id": "C1.E5",
+          "returned": 5,
+          "review_status": "unreviewed"
+        }
+      ]
+    },
+    "paired_manual": {
+      "label_status": "PRELIMINARY - computed on unreviewed candidate labels; not a verified benchmark result.",
+      "evaluated": 3,
+      "aggregate": {
+        "mrr": 0.778,
+        "hit@1": 0.667,
+        "recall@1": 0.233,
+        "hit@3": 1.0,
+        "recall@3": 0.4,
+        "hit@5": 1.0,
+        "recall@5": 0.567
+      },
+      "per_entry": [
+        {
+          "id": "C1.E2",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.2,
+          "hit@3": 1.0,
+          "recall@3": 0.2,
+          "hit@5": 1.0,
+          "recall@5": 0.2
+        },
+        {
+          "id": "C1.E3",
+          "review_status": "unreviewed",
+          "mrr": 0.3333333333333333,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 1.0
+        },
+        {
+          "id": "C1.E4",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.5,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 0.5
+        }
+      ],
+      "no_relevant_entries": [
+        {
+          "id": "C1.E5",
+          "returned": 5,
+          "review_status": "unreviewed"
+        }
+      ]
+    },
+    "paired_whole": {
+      "label_status": "PRELIMINARY - computed on unreviewed candidate labels; not a verified benchmark result.",
+      "evaluated": 3,
+      "aggregate": {
+        "mrr": 0.667,
+        "hit@1": 0.667,
+        "recall@1": 0.233,
+        "hit@3": 0.667,
+        "recall@3": 0.233,
+        "hit@5": 0.667,
+        "recall@5": 0.233
+      },
+      "per_entry": [
+        {
+          "id": "C1.E2",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.2,
+          "hit@3": 1.0,
+          "recall@3": 0.2,
+          "hit@5": 1.0,
+          "recall@5": 0.2
+        },
+        {
+          "id": "C1.E3",
+          "review_status": "unreviewed",
+          "mrr": 0.0,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 0.0,
+          "recall@3": 0.0,
+          "hit@5": 0.0,
+          "recall@5": 0.0
+        },
+        {
+          "id": "C1.E4",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.5,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 0.5
+        }
+      ],
+      "no_relevant_entries": [
+        {
+          "id": "C1.E5",
+          "returned": 5,
+          "review_status": "unreviewed"
+        }
+      ]
+    },
+    "question": {
+      "label_status": "PRELIMINARY - computed on unreviewed candidate labels; not a verified benchmark result.",
+      "evaluated": 5,
+      "aggregate": {
+        "mrr": 0.667,
+        "hit@1": 0.4,
+        "recall@1": 0.129,
+        "hit@3": 1.0,
+        "recall@3": 0.586,
+        "hit@5": 1.0,
+        "recall@5": 0.636
+      },
+      "per_entry": [
+        {
+          "id": "Q1",
+          "review_status": "unreviewed",
+          "mrr": 0.5,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 0.6666666666666666,
+          "hit@5": 1.0,
+          "recall@5": 0.6666666666666666
+        },
+        {
+          "id": "Q2",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.14285714285714285,
+          "hit@3": 1.0,
+          "recall@3": 0.42857142857142855,
+          "hit@5": 1.0,
+          "recall@5": 0.42857142857142855
+        },
+        {
+          "id": "Q3",
+          "review_status": "unreviewed",
+          "mrr": 0.3333333333333333,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 0.3333333333333333,
+          "hit@5": 1.0,
+          "recall@5": 0.3333333333333333
+        },
+        {
+          "id": "Q4",
+          "review_status": "unreviewed",
+          "mrr": 0.5,
+          "hit@1": 0.0,
+          "recall@1": 0.0,
+          "hit@3": 1.0,
+          "recall@3": 0.5,
+          "hit@5": 1.0,
+          "recall@5": 0.75
+        },
+        {
+          "id": "Q5",
+          "review_status": "unreviewed",
+          "mrr": 1.0,
+          "hit@1": 1.0,
+          "recall@1": 0.5,
+          "hit@3": 1.0,
+          "recall@3": 1.0,
+          "hit@5": 1.0,
+          "recall@5": 1.0
+        }
+      ],
+      "no_relevant_entries": [
+        {
+          "id": "X1",
+          "returned": 5,
+          "review_status": "unreviewed"
+        },
+        {
+          "id": "X2",
+          "returned": 0,
+          "review_status": "unreviewed"
+        }
+      ]
+    }
+  },
+  "seconds": 6.381
+}

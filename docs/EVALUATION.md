@@ -1,5 +1,7 @@
 # FRACTUS Patent Analysis System — Initial Evaluation
 
+This historical evaluation predates the [expanded dataset and validity pilot](VALIDITY_EVALUATION.md).
+
 ## 1. Evaluation Objective
 
 The objective of this evaluation is to assess the initial implementation of the patent collection, database management and LLM-assisted patent analysis pipeline.
